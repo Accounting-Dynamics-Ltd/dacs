@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run in order - Running DACS automatically - DACS services guide</title>
+<meta name="description" content="Select each document and run it, one after another, then close the window when the last one has finished.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../automation.html">&larr; Running DACS automatically</a><span class="brand">Accounting Dynamics</span><h1>Run in order</h1><p>Select each document and run it, one after another, then close the window when the last one has finished.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../automation.html"><b>Running DACS automatically</b></a></p><p class="intro">A run script selects each document in turn, presses Run Document, and closes the window after the last one. Each step is a task that runs once the window is open.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Say that the window may close at the end.</p><div class="code" data-code="global.appclose = 1;"><button class="copy" type="button">Copy</button>global.appclose = 1;</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Select and run each document.</p><div class="code" data-code="autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Run the chart setup&#x27;));
+{ LISTFolderDACSEntityScripts.controlevent(14,&#x27;NEWSELECTION&#x27;); OkRunDacButton.controlevent(0,&#x27;ACCEPTED&#x27;); };"><button class="copy" type="button">Copy</button>autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Run the chart setup'));
+{ LISTFolderDACSEntityScripts.controlevent(14,'NEWSELECTION'); OkRunDacButton.controlevent(0,'ACCEPTED'); };</div></div></div><div class="step"><div class="num">3</div><div class="sb"><p style="margin:6px 0">Close the window.</p><div class="code" data-code="autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Close the window&#x27;));
+{ guidacsentitywindow.close(); };"><button class="copy" type="button">Copy</button>autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Close the window'));
+{ guidacsentitywindow.close(); };</div></div></div><div class="step"><div class="num">4</div><div class="sb"><p style="margin:6px 0">Wait until the last step has finished.</p><div class="code" data-code="autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK EXPRESSION&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Continue when appclose is 1&#x27;));
+{ guidacsentitywindow.task.continue = global.appclose == 1; };"><button class="copy" type="button">Copy</button>autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK EXPRESSION','','','',0,0,'Continue when appclose is 1'));
+{ guidacsentitywindow.task.continue = global.appclose == 1; };</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Each task starts about three seconds after it is added.</li><li>The demonstration run ABCDCODIVS_TwoEntity_Run.txt builds a company chart, posts a PIE dividend and prints a two entity report.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="global.appclose = 1;
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Run the chart setup&#x27;));
+{ LISTFolderDACSEntityScripts.controlevent(14,&#x27;NEWSELECTION&#x27;); OkRunDacButton.controlevent(0,&#x27;ACCEPTED&#x27;); };
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Close the window&#x27;));
+{ guidacsentitywindow.close(); };
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK EXPRESSION&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Continue when appclose is 1&#x27;));
+{ guidacsentitywindow.task.continue = global.appclose == 1; };"><button class="copy" type="button">Copy</button>global.appclose = 1;
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Run the chart setup'));
+{ LISTFolderDACSEntityScripts.controlevent(14,'NEWSELECTION'); OkRunDacButton.controlevent(0,'ACCEPTED'); };
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Close the window'));
+{ guidacsentitywindow.close(); };
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK EXPRESSION','','','',0,0,'Continue when appclose is 1'));
+{ guidacsentitywindow.task.continue = global.appclose == 1; };</div></div>
+<div class="nav"><a href="document-register.html"><small>&larr; Previous</small><b>Document register</b></a><a class="nx" href="run-when-dacs-starts.html"><small>Next &rarr;</small><b>Run when DACS starts</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

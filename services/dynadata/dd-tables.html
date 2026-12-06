@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tables and keys - DACS services guide</title>
+<meta name="description" content="Declare a table, its keys and fields, create it, open it, add and read rows.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Tables and keys</h1><p>Declare a table, its keys and fields, create it, open it, add and read rows.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Dyna Data Group</b></a></p><p class="intro">A table is declared with its name, prefix, driver and file, then its keys and fields. It is created, opened, and used like any data file: clear the record, set fields, add; set, next, read; count the records; close.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="dd-tables/declare.html"><b>&#10133; Declare</b><span>Name, prefix, driver and file, then keys and fields.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="dd-tables/create-and-open.html"><b>&#128190; Create and open</b><span>Create the file, open it, close it.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="dd-tables/add-rows.html"><b>&#9997; Add rows</b><span>Clear, set the fields, add.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="dd-tables/read-rows.html"><b>&#128214; Read rows</b><span>Set, next, read the fields; count the records.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.addtable(&#x27;ORDERS&#x27;,&#x27;ORD&#x27;,&#x27;TOPSPEED&#x27;,&#x27;orders.tps&#x27;);
+dynadict.addkey(&#x27;ORDERS&#x27;,&#x27;KEYORD&#x27;,&#x27;ORD:ORDNO&#x27;,&#x27;PRIMARY&#x27;);
+dynadict.addkey(&#x27;ORDERS&#x27;,&#x27;KEYCUST&#x27;,&#x27;ORD:CUSTID&#x27;,&#x27;DUP&#x27;);
+dynadict.adddbfield(&#x27;ORDERS&#x27;,&#x27;ORDNO&#x27;,&#x27;LONG&#x27;);
+dynadict.adddbfield(&#x27;ORDERS&#x27;,&#x27;CUSTID&#x27;,&#x27;LONG&#x27;);
+dynadict.adddbfield(&#x27;ORDERS&#x27;,&#x27;AMOUNT&#x27;,&#x27;REAL&#x27;);
+dynadict.createtable(&#x27;ORDERS&#x27;);
+dynadict.opentable(&#x27;ORDERS&#x27;);"><button class="copy" type="button">Copy</button>dynadict.addtable('ORDERS','ORD','TOPSPEED','orders.tps');
+dynadict.addkey('ORDERS','KEYORD','ORD:ORDNO','PRIMARY');
+dynadict.addkey('ORDERS','KEYCUST','ORD:CUSTID','DUP');
+dynadict.adddbfield('ORDERS','ORDNO','LONG');
+dynadict.adddbfield('ORDERS','CUSTID','LONG');
+dynadict.adddbfield('ORDERS','AMOUNT','REAL');
+dynadict.createtable('ORDERS');
+dynadict.opentable('ORDERS');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>dynadict.addtable(name, prefix, driver, file)</code></td><td>Declares a table.</td></tr><tr><td><code>dynadict.addkey(table, key, fields, &#x27;PRIMARY&#x27; or &#x27;DUP&#x27;)</code></td><td>A key.</td></tr><tr><td><code>dynadict.adddbfield(table, field, type)</code></td><td>A field.</td></tr><tr><td><code>dynadict.createtable(name) / opentable(name)</code></td><td>Create and open; 0 when done.</td></tr><tr><td><code>dynadict.&lt;table&gt;.clear() / add() / set() / next() / records / close()</code></td><td>Rows.</td></tr></table></details>
+<div class="nav"><a href="dd-dictionary.html"><small>&larr; Previous</small><b>The data dictionary</b></a><a class="nx" href="dd-fields.html"><small>Next &rarr;</small><b>Field types and declarations</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

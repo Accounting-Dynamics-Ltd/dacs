@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unlimited trial balances - What makes DACS different - DACS services guide</title>
+<meta name="description" content="One entity keeps default, CASH, TAX, TAXFILED and any further trial balances side by side, each fed by the same journals according to the journal type.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../why-dacs.html">&larr; What makes DACS different</a><span class="brand">Accounting Dynamics</span><h1>Unlimited trial balances</h1><p>One entity keeps default, CASH, TAX, TAXFILED and any further trial balances side by side, each fed by the same journals according to the journal type.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../why-dacs.html"><b>What makes DACS different</b></a></p><p class="intro">An entity in DACS keeps as many trial balances as it needs, side by side: the default (consolidated) trial balance, CASH, TAX, TAXFILED and any others. Each journal type names the trial balances it posts to, so one posting updates them all.</p><p>The usual approach elsewhere is one set of books per legal entity, with a second view needing a second entity, an extra book or adjusting journals.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Name the trial balances in the journal type.</p><div class="code" data-code="JOURNALTYPE.AddType(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);"><button class="copy" type="button">Copy</button>JOURNALTYPE.AddType('BNKCASHANZ','Bank Cash Anz','CASH','CONSOLIDATED');</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Read any of them.</p><div class="code" data-code="TRIALBALANCE.LOAD(&#x27;TAX&#x27;,&#x27;SETFOCUS&#x27;);
+x = TRIALBALANCE.GETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;181&#x27;,&#x27;YTDCRDR&#x27;,0);"><button class="copy" type="button">Copy</button>TRIALBALANCE.LOAD('TAX','SETFOCUS');
+x = TRIALBALANCE.GETBAL('ABCNO2TRUSTDEMO','2026','181','YTDCRDR',0);</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>See <a href="../trial-balances.html">Trial balances</a>.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="JOURNALTYPE.AddType(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+TRIALBALANCE.LOAD(&#x27;TAX&#x27;,&#x27;SETFOCUS&#x27;);
+x = TRIALBALANCE.GETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;181&#x27;,&#x27;YTDCRDR&#x27;,0);"><button class="copy" type="button">Copy</button>JOURNALTYPE.AddType('BNKCASHANZ','Bank Cash Anz','CASH','CONSOLIDATED');
+TRIALBALANCE.LOAD('TAX','SETFOCUS');
+x = TRIALBALANCE.GETBAL('ABCNO2TRUSTDEMO','2026','181','YTDCRDR',0);</div></div>
+<div class="nav"><a href="../why-dacs.html"><small>&larr; Back to</small><b>What makes DACS different</b></a><a class="nx" href="multi-country-in-one-entity.html"><small>Next &rarr;</small><b>Multi country in one entity</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

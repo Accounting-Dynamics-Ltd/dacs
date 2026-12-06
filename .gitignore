@@ -1,3 +1,6 @@
 make-site.py
 index-template.html
 preview/
+features.py
+__pycache__/
+details.py

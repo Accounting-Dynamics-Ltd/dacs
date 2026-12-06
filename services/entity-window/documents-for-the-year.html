@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documents for the year - The DACS entity window - DACS services guide</title>
+<meta name="description" content="Press Get Documents - for Financial Year to list every document registered for the entity and year: chart setups, Excel imports, journals and reports.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../entity-window.html">&larr; The DACS entity window</a><span class="brand">Accounting Dynamics</span><h1>Documents for the year</h1><p>Press <b>Get Documents - for Financial Year</b> to list every document registered for the entity and year: chart setups, Excel imports, journals and reports.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../entity-window.html"><b>The DACS entity window</b></a></p><p class="intro">The Document Accounting Services tab lists the documents registered for the entity and the financial year: chart setups, Excel workbooks, journal documents and report scripts.</p><p>Each entry shows its entity, year, service, action, name and description, and whether DACS has found the file - Document Exists or Document Not Found.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Start DACS. The entity window opens.</p></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Choose the financial year.</p></div></div><div class="step"><div class="num">3</div><div class="sb"><p style="margin:6px 0">Press <b>Get Documents - for Financial Year</b>. The list fills with the documents registered for that year.</p></div></div><div class="step"><div class="num">4</div><div class="sb"><p style="margin:6px 0">Check the status of each entry. Document Not Found means the file is not in the entity's folder for the year.</p></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Documents are added to the list by registering them - see <a href="../automation/document-register.html">Document register</a>.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Get the documents for the year&#x27;));
+{ BUTTONDacsScriptLoadYear.controlevent(0,&#x27;ACCEPTED&#x27;); };
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Count them&#x27;));
+{ n = guidacdacsdocs.LISTCOUNT(); debug(&#x27;documents &#x27; .. n); };
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Close the window&#x27;));
+{ guidacsentitywindow.close(); };"><button class="copy" type="button">Copy</button>autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Get the documents for the year'));
+{ BUTTONDacsScriptLoadYear.controlevent(0,'ACCEPTED'); };
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Count them'));
+{ n = guidacdacsdocs.LISTCOUNT(); debug('documents ' .. n); };
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Close the window'));
+{ guidacsentitywindow.close(); };</div></div>
+<div class="nav"><a href="../entity-window.html"><small>&larr; Back to</small><b>The DACS entity window</b></a><a class="nx" href="run-a-document.html"><small>Next &rarr;</small><b>Run a document</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

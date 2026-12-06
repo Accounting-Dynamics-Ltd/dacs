@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two streams - Cash and tax side by side - DACS services guide</title>
+<meta name="description" content="Net profit, adjustments and capital are worked out separately for CASH and TAX.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../report-cash-tax.html">&larr; Cash and tax side by side</a><span class="brand">Accounting Dynamics</span><h1>Two streams</h1><p>Net profit, adjustments and capital are worked out separately for CASH and TAX.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../report-cash-tax.html"><b>Cash and tax side by side</b></a></p><p class="intro">Net profit is accumulated separately for CASH and TAX. Tax free income is taken off in the TAX stream only, so the adjusted net profit differs between the columns while the cash position stays as banked.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Net profit: CASH -640.07, TAX -640.07.</p></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Less tax free excluded income: TAX 478.40.</p></div></div><div class="step"><div class="num">3</div><div class="sb"><p style="margin:6px 0">Net profit after adjustments: CASH -640.07, TAX -161.67.</p></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LAYOUT&#x27;,&#x27;CASHTAX&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;,&#x27;CASH&#x27;,&#x27;Cash Basis&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;,&#x27;TAX&#x27;,&#x27;Tax Basis&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;EXCEL&#x27;,&#x27;2&#x27;,&#x27;2&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO2TRUSTDEMO','2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('LAYOUT','CASHTAX');
+TRIALBALANCE.CONSOLIDATED.REPORT('TITLE','CASH','Cash Basis');
+TRIALBALANCE.CONSOLIDATED.REPORT('TITLE','TAX','Tax Basis');
+TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','TRIALBALANCE','EXCEL','2','2');</div></div>
+<div class="nav"><a href="../report-cash-tax.html"><small>&larr; Back to</small><b>Cash and tax side by side</b></a><a class="nx" href="linked-tax-figures.html"><small>Next &rarr;</small><b>Linked tax figures</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

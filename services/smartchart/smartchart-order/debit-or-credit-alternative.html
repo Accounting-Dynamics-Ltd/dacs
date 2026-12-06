@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debit or credit alternative - Report order and account identity - DACS services guide</title>
+<meta name="description" content="An account can move to another section and position when its balance changes side.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../smartchart-order.html">&larr; Report order and account identity</a><span class="brand">Accounting Dynamics</span><h1>Debit or credit alternative</h1><p>An account can move to another section and position when its balance changes side.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../smartchart-order.html"><b>Report order and account identity</b></a></p><p class="intro">An account can have a second identity and position used when its balance is on the other side - a bank account that becomes an overdraft, for example.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Set the condition, identity and order of the alternative.</p><div class="code" data-code="SMARTCHART.ACCOUNTORDER.DRCRCONDITION(&#x27;&lt;code&gt;&#x27;,&#x27;&lt;condition&gt;&#x27;);
+SMARTCHART.ACCOUNTORDER.DRCRACCOUNTID(...);
+SMARTCHART.ACCOUNTORDER.DRCRLIST1ORDER(...);"><button class="copy" type="button">Copy</button>SMARTCHART.ACCOUNTORDER.DRCRCONDITION('&lt;code&gt;','&lt;condition&gt;');
+SMARTCHART.ACCOUNTORDER.DRCRACCOUNTID(...);
+SMARTCHART.ACCOUNTORDER.DRCRLIST1ORDER(...);</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.ACCOUNTORDER.DRCRCONDITION(&#x27;&lt;code&gt;&#x27;,&#x27;&lt;condition&gt;&#x27;);
+SMARTCHART.ACCOUNTORDER.DRCRACCOUNTID(...);
+SMARTCHART.ACCOUNTORDER.DRCRLIST1ORDER(...);"><button class="copy" type="button">Copy</button>SMARTCHART.ACCOUNTORDER.DRCRCONDITION('&lt;code&gt;','&lt;condition&gt;');
+SMARTCHART.ACCOUNTORDER.DRCRACCOUNTID(...);
+SMARTCHART.ACCOUNTORDER.DRCRLIST1ORDER(...);</div></div>
+<div class="nav"><a href="statement-layout.html"><small>&larr; Previous</small><b>Statement layout</b></a><a class="nx" href="groups-of-entities.html"><small>Next &rarr;</small><b>Groups of entities</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

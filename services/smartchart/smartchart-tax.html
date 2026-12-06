@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tax treatment and tax forms - DACS services guide</title>
+<meta name="description" content="How each account is taxed, which tax return line it fills and which trial balance its tax figures reach.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Tax treatment and tax forms</h1><p>How each account is taxed, which tax return line it fills and which trial balance its tax figures reach.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>The smart chart</b></a></p><p class="intro">The smart chart holds the tax treatment of every account, independent of any one country: whether income is taxable, tax free, partly taxable or a tax credit; whether an expense is deductible; which sales tax type applies; and which line of which tax form the account fills.</p><p>Accounts whose transactions carry several parts - for example a dividend with its imputed, excluded and credit amounts - are <b>multi-part</b> accounts. Their parts post to the trial balance named for them, normally TAX.</p></div>
+<div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>AccountTaxable</code></td><td>YES, NO, COMPUTED, PARTIAL</td><td>Whether the account is taxable.</td></tr><tr><td><code>AccountTaxableMask</code></td><td>flags</td><td>Fully taxable, tax free, partly taxable, tax credit only; fully, not or partly deductible; private use portion; computed value; print in the CASH column, the TAX column or both.</td></tr><tr><td><code>MultPartTypeID</code></td><td>for example PIE, DIV</td><td>The kind of multi-part transaction.</td></tr><tr><td><code>MultPartTB</code></td><td>trial balance name</td><td>The trial balance the parts post to, for example TAX.</td></tr><tr><td><code>GstTaxType, VatTaxType</code></td><td>input, output</td><td>The GST or VAT type of the account.</td></tr><tr><td><code>IRTEN, IRDTENTOTALNAME, IRDTENEXPRESSION, IRTENEXPRESSIONTYPE</code></td><td>line, total, expression</td><td>The New Zealand IR10 line - see <a href="../nz/nz-ir10.html">IR10</a>.</td></tr><tr><td><code>Taxform, TaxScheduleform</code></td><td>form, column</td><td>The tax form and schedule column.</td></tr><tr><td><code>TaxformScheduleLogmentItem</code></td><td>field id</td><td>The electronic lodgement field.</td></tr><tr><td><code>TaxScheduleMAPInformation</code></td><td>SINGLE, AGGREGATE, NA, MAP</td><td>Whether one account or several make the schedule line.</td></tr><tr><td><code>TaxScheduleJurdictionInfo</code></td><td>text</td><td>The jurisdiction and sources of the information.</td></tr><tr><td><code>DescriptionTaxAlias</code></td><td>text</td><td>The description used on the tax return as filed.</td></tr></table></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="smartchart-tax/any-country.html"><b>&#127757; Any country</b><span>Treatment, forms and lodgement fields are properties of the account, so a country module adds its forms without changing the chart.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="smartchart-tax/tax-form-map.html"><b>&#128209; Tax form map</b><span>Map accounts to the lines of any form, by country and form.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="smartchart-tax/parallel-tax-figures.html"><b>&#128202; Parallel tax figures</b><span>Multi-part accounts post their tax parts to the TAX trial balance while cash stays in CASH.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="smartchart-tax/cash-or-tax-column.html"><b>&#128424; Cash or tax column</b><span>Print a figure in the cash column, the tax column or both.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;180&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;MultPartTypeID&#x27;,&#x27;DIV&#x27;);
+SMARTCHART.TAXFORMMAP.ADD(&#x27;NZ&#x27;,&#x27;IR10&#x27;,&#x27;8&#x27;,&#x27;180&#x27;);
+SMARTCHART.TAXFORMMAP.ADD(&#x27;NZ&#x27;,&#x27;IR10&#x27;,&#x27;31&#x27;,&#x27;680&#x27;);
+SMARTCHART.SAVE();"><button class="copy" type="button">Copy</button>SMARTCHART.SETPROPERTY('GET','180');
+SMARTCHART.SETPROPERTY('ASSIGN','MultPartTypeID','DIV');
+SMARTCHART.TAXFORMMAP.ADD('NZ','IR10','8','180');
+SMARTCHART.TAXFORMMAP.ADD('NZ','IR10','31','680');
+SMARTCHART.SAVE();</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;MultPartTypeID&#x27;, type)</code></td><td>A multi-part account.</td></tr><tr><td><code>SMARTCHART.TAXFORMMAP.ADD(country, form, line, account)</code></td><td>Adds a line to the tax form map.</td></tr><tr><td><code>SMARTCHART.TAXFORMMAP.GET(country, form, account) / COUNT() / ROW(n) / FIELD(name)</code></td><td>Reads the map.</td></tr><tr><td><code>SMARTCHART.TAXFORMMAP.DELETE / SAVE / LOAD / PATH / FILENAME</code></td><td>Keeps the map.</td></tr></table></details>
+<div class="nav"><a href="smartchart-virtual.html"><small>&larr; Previous</small><b>Virtual accounts and field mapping</b></a><a class="nx" href="smartchart-report-control.html"><small>Next &rarr;</small><b>Printing rules and conditions</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

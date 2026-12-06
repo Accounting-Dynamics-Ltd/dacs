@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>References - Named structures and references - DACS services guide</title>
+<meta name="description" content="&amp;amp;FILE, &amp;amp;VIEW and &amp;amp;QUEUE fields.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../dd-structures.html">&larr; Named structures and references</a><span class="brand">Accounting Dynamics</span><h1>References</h1><p>&amp;FILE, &amp;VIEW and &amp;QUEUE fields.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../dd-structures.html"><b>Named structures and references</b></a></p><p class="intro">Reference fields hold a table, view or queue; queueref sets one and reads it back.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Set three references.</p><div class="code" data-code="dynadict.queueref(&#x27;REFQ&#x27;,&#x27;FILEREF&#x27;,&#x27;CUSTOMER&#x27;);
+dynadict.queueref(&#x27;REFQ&#x27;,&#x27;VIEWREF&#x27;,&#x27;CUSTVIEW&#x27;);
+dynadict.queueref(&#x27;REFQ&#x27;,&#x27;QUEREF&#x27;,&#x27;TARGETQ&#x27;);"><button class="copy" type="button">Copy</button>dynadict.queueref('REFQ','FILEREF','CUSTOMER');
+dynadict.queueref('REFQ','VIEWREF','CUSTVIEW');
+dynadict.queueref('REFQ','QUEREF','TARGETQ');</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.queueref(&#x27;REFQ&#x27;,&#x27;FILEREF&#x27;,&#x27;CUSTOMER&#x27;);
+dynadict.queueref(&#x27;REFQ&#x27;,&#x27;VIEWREF&#x27;,&#x27;CUSTVIEW&#x27;);
+dynadict.queueref(&#x27;REFQ&#x27;,&#x27;QUEREF&#x27;,&#x27;TARGETQ&#x27;);"><button class="copy" type="button">Copy</button>dynadict.queueref('REFQ','FILEREF','CUSTOMER');
+dynadict.queueref('REFQ','VIEWREF','CUSTVIEW');
+dynadict.queueref('REFQ','QUEREF','TARGETQ');</div></div>
+<div class="nav"><a href="group-name-and-like-name.html"><small>&larr; Previous</small><b>GROUP(name) and LIKE(name)</b></a><a class="nx" href="nested-groups.html"><small>Next &rarr;</small><b>Nested groups</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

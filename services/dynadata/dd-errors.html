@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stop on error and clean close - DACS services guide</title>
+<meta name="description" content="A failed command stops an unattended run cleanly.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Stop on error and clean close</h1><p>A failed command stops an unattended run cleanly.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Dyna Data Group</b></a></p><p class="intro">When a command fails in an unattended run, the dictionary logs it with its error text, closes its views, tables and SQL connections, writes its log, and ends the run with exit code 1 - so automation never carries on with bad data.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="dd-errors/stop.html"><b>&#128721; Stop</b><span>The first failed command ends the run.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="dd-errors/clean-close.html"><b>&#129529; Clean close</b><span>Views, tables and connections closed; log written.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="opened = dynadict.opentable(&#x27;NOTDECLARED&#x27;);
+dynadict.log(&#x27;this line is not reached&#x27;);"><button class="copy" type="button">Copy</button>opened = dynadict.opentable('NOTDECLARED');
+dynadict.log('this line is not reached');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>--exit</code></td><td>An unattended run; a failure ends it with exit code 1.</td></tr></table></details>
+<div class="nav"><a href="dd-script-objects.html"><small>&larr; Previous</small><b>Tables as script objects</b></a><a class="nx" href="dd-extended.html"><small>Next &rarr;</small><b>The extended version</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

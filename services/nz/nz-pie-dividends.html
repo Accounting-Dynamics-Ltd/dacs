@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIE and dividend income - DACS services guide</title>
+<meta name="description" content="One dividend advice, seen as cash, gross income, taxable income and excluded income at once.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>PIE and dividend income</h1><p>One dividend advice, seen as cash, gross income, taxable income and excluded income at once.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>New Zealand</b></a></p><p class="intro">A New Zealand PIE dividend carries several parts: the imputed amount, which is taxable; the excluded amount, which is not; and an imputation credit, which reduces tax but is not income. Ordinary dividends carry the gross, net, imputation credit and RWT amounts.</p><p>In DACS the income account is a multi-part account. The parts are entered with the dividend, the cash goes to the bank, the taxable part reaches the TAX trial balance, and the excluded part is shown on a virtual tax free reserve account - all from the one entry.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="nz-pie-dividends/enter-the-parts.html"><b>&#128178; Enter the parts</b><span>Enter PIEDivGross, PIEDivImputed, PIEDIvExcluded and PIEIMPCRDividend with the dividend.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="nz-pie-dividends/separate-cash-and-tax.html"><b>&#128202; Separate CASH and TAX</b><span>The cash figures stay gross; the tax free exclusion applies to the TAX column only.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="nz-pie-dividends/tax-free-reserve.html"><b>&#128065; Tax free reserve</b><span>The excluded income is carried to a virtual account for disclosure.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="nz-pie-dividends/dividend-columns.html"><b>&#128203; Dividend columns</b><span>Print the PIE parts as columns of a group report.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card"><h2>Where to find it</h2><h3>Worked example: a PIE advice of 640.07</h3><p>Imputed 161.67, excluded 478.40, imputation credit 62.87. Cash: bank 640.07. Profit and loss: income 640.07. Tax: taxable income 161.67, so net profit after adjustments is 640.07 in the CASH column and 161.67 in the TAX column. The 478.40 excluded income shows on the virtual account. The 62.87 credit reduces tax and is never added to taxable income.</p></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Mark the income account with MultPartTypeID PIE or DIV in the smart chart.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,&#x27;181&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;-640.07&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27;,&#x27;-640.07&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,&#x27;-161.67&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDIvExcluded&#x27;,&#x27;-478.40&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEIMPCRDividend&#x27;,&#x27;62.87&#x27;);
+AUTOJOURNAL.ADD();
+AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>AUTOJOURNAL.TRANSITEM('Accountcode','181');
+AUTOJOURNAL.TRANSITEM('GrossAmount','-640.07');
+AUTOJOURNAL.TRANSITEM('PIEDivGross','-640.07');
+AUTOJOURNAL.TRANSITEM('PIEDivImputed','-161.67');
+AUTOJOURNAL.TRANSITEM('PIEDIvExcluded','-478.40');
+AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend','62.87');
+AUTOJOURNAL.ADD();
+AUTOJOURNAL.PROCESS();</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;MultPartTypeID&#x27;,&#x27;PIE&#x27;)</code></td><td>A PIE income account.</td></tr><tr><td><code>AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27; / &#x27;PIEDivImputed&#x27; / &#x27;PIEDIvExcluded&#x27; / &#x27;PIEIMPCRDividend&#x27;, amount)</code></td><td>The parts of a PIE dividend.</td></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;FIELDS&#x27;,&#x27;STANDARD&#x27;,&#x27;PIEDIVEXCLUDED&#x27;,&#x27;PIE excluded income&#x27;,&#x27;PIE EXCLUDED&#x27;,7)</code></td><td>A PIE column in a report.</td></tr></table></details>
+<div class="nav"><a href="index.html"><small>&larr; Previous</small><b>New Zealand</b></a><a class="nx" href="nz-ir10.html"><small>Next &rarr;</small><b>IR10 financial statements summary</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

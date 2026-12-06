@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capital - The statement model - DACS services guide</title>
+<meta name="description" content="Opening capital from the capital accounts&#x27; opening balances, retained profit and closing capital, in CASH and TAX.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../report-statement.html">&larr; The statement model</a><span class="brand">Accounting Dynamics</span><h1>Capital</h1><p>Opening capital from the capital accounts' opening balances, retained profit and closing capital, in CASH and TAX.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../report-statement.html"><b>The statement model</b></a></p><p class="intro">Opening capital is the sum of the opening balances of the capital accounts (sub type CAPITAL), worked out from CASH and from TAX separately. Retained profit and closing capital follow: closing capital is the capital movements plus opening plus retained profit.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Set the opening balances of the capital accounts.</p><div class="code" data-code="TRIALBALANCE.LOAD(&#x27;CASH&#x27;,&#x27;SETFOCUS&#x27;);
+TRIALBALANCE.GET(&#x27;500&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;500&#x27;,&#x27;OB&#x27;,&#x27;-1000&#x27;);
+TRIALBALANCE.SAVE(&#x27;ALL&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.LOAD('CASH','SETFOCUS');
+TRIALBALANCE.GET('500');
+TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','500','OB','-1000');
+TRIALBALANCE.SAVE('ALL');</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Print the report; CAPOB, CAPRETAINEDNP and CAPCB print in the capital section.</p></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>A different TAX opening capital is set in the TAX trial balance.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.LOAD(&#x27;CASH&#x27;,&#x27;SETFOCUS&#x27;);
+TRIALBALANCE.GET(&#x27;500&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;500&#x27;,&#x27;OB&#x27;,&#x27;-1000&#x27;);
+TRIALBALANCE.SAVE(&#x27;ALL&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.LOAD('CASH','SETFOCUS');
+TRIALBALANCE.GET('500');
+TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','500','OB','-1000');
+TRIALBALANCE.SAVE('ALL');</div></div>
+<div class="nav"><a href="profit-and-loss.html"><small>&larr; Previous</small><b>Profit and loss</b></a><a class="nx" href="balance-sheet.html"><small>Next &rarr;</small><b>Balance sheet</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

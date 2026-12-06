@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tax Add-in Services - Contents - DACS services guide</title>
+<meta name="description" content="The New Zealand tax services and what they have in common.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Tax Add-in Services - Contents</h1><p>The New Zealand tax services and what they have in common.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <a href="index.html"><b>New Zealand</b></a></p><h3>On this page</h3><ul class="toc"><li><a href="#s0">About this page</a></li><li><a href="#s1">Getting started</a></li><li><a href="#s2">The services</a></li><li><a href="#s3">What the four services have in common</a></li></ul></div>
+<div class="card" id="s0"><h2>About this page</h2>
+<p>The DACS tax add-in gives your scripts five services for preparing New Zealand tax returns. This page tells you what each service is for and which guide to read. Read the guide for a service before you write a script that uses it.</p></div>
+<div class="card" id="s1"><h2>Getting started</h2>
+<p>Every tax script begins by loading the add-in:</p>
+<div class="code" data-code="addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);"><button class="copy" type="button">Copy</button>addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');</div>
+<p>This makes nztaxledger available. Use nztaxledger to create the other four services.</p></div>
+<div class="card" id="s2"><h2>The services</h2>
+<h3>nztaxledger</h3>
+<div class="sub"><p>The starting point. It is ready as soon as the add-in is loaded, and it creates the four services below. Read: <a href="nztaxledger.html">nztaxledger</a></p></div>
+<h3>nztaxstatements</h3>
+<div class="sub"><p>The lines of the tax statement of a return, for each entity and year, plus a consolidated statement. Create it with nztaxledger.createincomestatement(); Read: <a href="nztaxstatements.html">nztaxstatements</a></p></div>
+<h3>nztaxpaymentschedule</h3>
+<div class="sub"><p>The Payment Schedule table of a return, for each entity and year: the cross table, the payment ledger and the report texts. Create it with nztaxledger.createtaxschedule(); Read: <a href="nztaxpaymentschedule.html">nztaxpaymentschedule</a></p></div>
+<h3>nzimputation</h3>
+<div class="sub"><p>A company's imputation credit account for each imputation year (IR4 page 7), with the rules that apply to it. Create it with nztaxledger.createimputation(); Read: <a href="nzimputation.html">nzimputation</a> The rules and the IRD sources they come from are set out in:</p>
+<div class="sub"><p>C:\DACS\CLAADDINS\TAXADDINS\NZTAXRETURNLEDGER\<i>NZ Imputation Rules - IRD Sources and Class Model.md</i></p></div></div>
+<h3>nzgrouptaxledger</h3>
+<div class="sub"><p>One ledger of a group's tax movements across years: losses, tax transfers and balances. Create it with nztaxledger.creategroupledger(); Read: <a href="nzgrouptaxledger.html">nzgrouptaxledger</a></p></div>
+<h3>nztaxfiled</h3>
+<div class="sub"><p>The tax return as filed, one line for each account: amount filed, DACS amount, difference, tax note. Create it with nztaxledger.createtaxfiled(); Read: <a href="nztaxfiled.html">nztaxfiled</a></p></div></div>
+<div class="card" id="s3"><h2>What the four services have in common</h2>
+<h3>Printing a report</h3>
+<div class="sub"><p>printparagraph prints the service's standard report as parts of a report paragraph and returns the next free row. Your script creates the paragraph and generates it.</p></div>
+<h3>Saving and loading</h3>
+<div class="sub"><p>save and load write and read the service's data as XML. A folder path must end with a backslash.</p></div>
+<h3>Setting and reading a field</h3>
+<div class="code" data-code="To set a field:      service.field = value;
+To read a field:     x = service.field();
+                or   x = service.field + 0;
+                or   pass service.field straight in as a value to a command."><button class="copy" type="button">Copy</button>To set a field:      service.field = value;
+To read a field:     x = service.field();
+                or   x = service.field + 0;
+                or   pass service.field straight in as a value to a command.</div>
+<div class="sub"><p>Be careful: x = service.field; (with no brackets) does not give you the field's value. It gives you the service itself.</p></div>
+<h3>Repeating steps</h3>
+<div class="code" data-code="Use the loop command: loop(count) { }. Inside the loop, key is the pass number, starting at 0.
+Do not use a for statement."><button class="copy" type="button">Copy</button>Use the loop command: loop(count) { }. Inside the loop, key is the pass number, starting at 0.
+Do not use a for statement.</div>
+<h3>Comments</h3>
+<div class="sub"><p>Scripts must not contain comment lines.</p></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
+nztaxledger.createincomestatement();
+nztaxledger.createtaxschedule();
+nztaxledger.createimputation();
+nztaxledger.creategroupledger();
+nztaxledger.createtaxfiled();"><button class="copy" type="button">Copy</button>addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');
+nztaxledger.createincomestatement();
+nztaxledger.createtaxschedule();
+nztaxledger.createimputation();
+nztaxledger.creategroupledger();
+nztaxledger.createtaxfiled();</div></div>
+<div class="nav"><a href="nz-ir10.html"><small>&larr; Previous</small><b>IR10 financial statements summary</b></a><a class="nx" href="nztaxledger.html"><small>Next &rarr;</small><b>nztaxledger</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

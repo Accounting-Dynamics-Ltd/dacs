@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes, paragraphs and actions - DACS services guide</title>
+<meta name="description" content="Notes to the accounts and report paragraphs that belong to an account.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Notes, paragraphs and actions</h1><p>Notes to the accounts and report paragraphs that belong to an account.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>The smart chart</b></a></p><p class="intro">An account can carry its own <b>notes</b> and <b>paragraphs</b>. When the report prints, the paragraphs of the account print with it - from fixed settings, from a script, or from a paragraph file run on a report event.</p><p>An account can also carry an <b>action</b> run on report, on posting or after posting.</p></div>
+<div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>Paragraphs</code></td><td>event, set, paragraph, condition, trial balance</td><td>The paragraph pattern of the account.</td></tr><tr><td><code>ParagraphsType</code></td><td>0, 1, 2</td><td>0 parameters, 1 a script, 2 a file name and an event.</td></tr><tr><td><code>ParagraphsExpression</code></td><td>script</td><td>The paragraph script.</td></tr><tr><td><code>AccountNotesID, AccountNotesTable, AccountNotesParagraph</code></td><td>id, flag, paragraph</td><td>The note number, whether it is in the notes table, and its paragraph.</td></tr><tr><td><code>Actionevent</code></td><td>Report, Posting, After Posting</td><td>When the account's action runs.</td></tr></table></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="smartchart-notes/notes-to-the-accounts.html"><b>&#128221; Notes to the accounts</b><span>Number notes and collect them in a notes table.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="smartchart-notes/paragraph-sets.html"><b>&#128209; Paragraph sets</b><span>Keep sets of paragraphs with the entity and load them into a report.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="smartchart-notes/on-events.html"><b>&#9200; On events</b><span>Print at the report event you choose.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>See <a href="../report/report-paragraphs.html">Report paragraphs and events</a> for the report side.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="paragraphset.excel.addparagraph(&#x27;PIENOTE&#x27;, 1, 1);
+paragraphset.excel.addfragment(&#x27;PIENOTE&#x27;, &#x27;PIE excluded income is not taxable to the trust.&#x27;, 0, 10, 0, 0, 1, 1, 1, 0, 0);"><button class="copy" type="button">Copy</button>paragraphset.excel.addparagraph('PIENOTE', 1, 1);
+paragraphset.excel.addfragment('PIENOTE', 'PIE excluded income is not taxable to the trust.', 0, 10, 0, 0, 1, 1, 1, 0, 0);</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>PARAGRAPHMANAGER.NEWPARAGRAPHS / LOADPARAGRAPHS / SAVEPARAGRAPHS(name)</code></td><td>The entity&#x27;s paragraph sets.</td></tr><tr><td><code>paragraphset.excel.addparagraph(name, row, column)</code></td><td>In a paragraph file: a paragraph.</td></tr><tr><td><code>paragraphset.excel.addfragment(name, text, bold, size, colour, ..., row, column, ...)</code></td><td>In a paragraph file: a piece of text.</td></tr></table></details>
+<div class="nav"><a href="smartchart-report-control.html"><small>&larr; Previous</small><b>Printing rules and conditions</b></a><a class="nx" href="smartchart-identity.html"><small>Next &rarr;</small><b>Descriptions, banking and links</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

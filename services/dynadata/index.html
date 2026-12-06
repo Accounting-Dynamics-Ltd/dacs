@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dyna Data Group - DACS services guide</title>
+<meta name="description" content="Enterprise databases - Microsoft SQL Server to Oracle - declared, opened and read at run time: tables, keys, views, queues and SQL, from a script.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Dyna Data Group</h1><p>Enterprise databases - Microsoft SQL Server to Oracle - declared, opened and read at run time: tables, keys, views, queues and SQL, from a script.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <b>Dyna Data Group</b></p><p class="intro"><b>Dyna Data Group</b> is a data engine for applications that do not know their data in advance. A script declares a table - its driver, file, keys and fields - and creates, opens, adds to and reads it, with nothing compiled. It declares views that join tables, queues that load them, groups and named structures, references between them, and SQL connections to database servers.</p><p>Every table, view, queue and SQL connection becomes a script object of its own, owned by one data dictionary, <b>dynadict</b>. So any UBS application - DACS among them - can reach a wide range of databases through one set of commands, and AI can drive it with no one at the mouse.</p><p>There are two versions: the base engine, and an <b>extended version</b> whose declaration work is done by C++ classes. The base is kept as the reference, and every test gives the same result on both. Dyna Data Group is in development.</p></div>
+<div class="card"><h2>In this section</h2><div class="grid" style="padding:0"><a class="svc" href="dd-dictionary.html"><b>The data dictionary</b><span>dynadict makes, owns and answers for every data object.</span></a><a class="svc" href="dd-tables.html"><b>Tables and keys</b><span>Declare, create, open, add and read tables.</span></a><a class="svc" href="dd-fields.html"><b>Field types and declarations</b><span>Every field form.</span></a><a class="svc" href="dd-drivers.html"><b>Enterprise databases</b><span>MS SQL Server, Oracle, ODBC and more, chosen per table.</span></a><a class="svc" href="dd-sql.html"><b>SQL connections</b><span>Connect, ask, change, disconnect.</span></a><a class="svc" href="dd-views.html"><b>Views and joins</b><span>Join dynamic and compiled tables in views.</span></a><a class="svc" href="dd-queues.html"><b>Queues and loading</b><span>Load tables into queues; declare queues.</span></a><a class="svc" href="dd-structures.html"><b>Named structures and references</b><span>GROUP(name), LIKE(name), references and nested groups.</span></a><a class="svc" href="dd-script-objects.html"><b>Tables as script objects</b><span>Tables, views and queues as script objects.</span></a><a class="svc" href="dd-errors.html"><b>Stop on error and clean close</b><span>A failed command stops an unattended run cleanly.</span></a><a class="svc" href="dd-extended.html"><b>The extended version</b><span>The C++ extended version, same results.</span></a><a class="svc" href="dd-apps.html"><b>Dyna Data Group applications</b><span>DBForms3 and UBS applications on the engine; automated tests.</span></a></div></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="dd-drivers.html"><b>&#127970; Enterprise databases</b><span>Microsoft SQL Server, Oracle, Informix, SQL Anywhere, any ODBC database, Btrieve and Scalable - and data files such as TopSpeed, dBase, FoxPro and text.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="dd-tables.html"><b>&#128221; Declared at run time</b><span>Tables, keys, fields, views and queues from declaration text - nothing compiled.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="dd-views.html"><b>&#128279; Views and joins</b><span>Join tables - including the program's own compiled files - in a view.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="dd-script-objects.html"><b>&#129302; Script objects</b><span>Each table, view and queue is a script object; read and write its fields by name.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.addtable(&#x27;CUSTOMER&#x27;,&#x27;CUS&#x27;,&#x27;TOPSPEED&#x27;,&#x27;customer.tps&#x27;);
+dynadict.addkey(&#x27;CUSTOMER&#x27;,&#x27;KEYID&#x27;,&#x27;CUS:ID&#x27;,&#x27;PRIMARY&#x27;);
+dynadict.adddbfield(&#x27;CUSTOMER&#x27;,&#x27;ID&#x27;,&#x27;LONG&#x27;);
+dynadict.adddbfield(&#x27;CUSTOMER&#x27;,&#x27;NAME&#x27;,&#x27;STRING(40)&#x27;);
+dynadict.createtable(&#x27;CUSTOMER&#x27;);
+dynadict.opentable(&#x27;CUSTOMER&#x27;);
+dynadict.customer.clear();
+dynadict.customer.id = 1;
+dynadict.customer.name = &#x27;Smith&#x27;;
+dynadict.customer.add();"><button class="copy" type="button">Copy</button>dynadict.addtable('CUSTOMER','CUS','TOPSPEED','customer.tps');
+dynadict.addkey('CUSTOMER','KEYID','CUS:ID','PRIMARY');
+dynadict.adddbfield('CUSTOMER','ID','LONG');
+dynadict.adddbfield('CUSTOMER','NAME','STRING(40)');
+dynadict.createtable('CUSTOMER');
+dynadict.opentable('CUSTOMER');
+dynadict.customer.clear();
+dynadict.customer.id = 1;
+dynadict.customer.name = 'Smith';
+dynadict.customer.add();</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>dynadict.addtable / addkey / adddbfield / createtable / opentable</code></td><td>Declare and open a table.</td></tr><tr><td><code>dynadict.sqlconnect / sqlquery / sqlexec / sqldisconnect</code></td><td>SQL.</td></tr><tr><td><code>dynadict.addview / openview / viewload / closeview</code></td><td>Views.</td></tr><tr><td><code>dynadict.tableload / addqueue / queueref</code></td><td>Queues.</td></tr></table></details>
+<div class="nav"><a href="../report/report-paragraphs.html"><small>&larr; Previous</small><b>Report paragraphs and events</b></a><a class="nx" href="dd-dictionary.html"><small>Next &rarr;</small><b>The data dictionary</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

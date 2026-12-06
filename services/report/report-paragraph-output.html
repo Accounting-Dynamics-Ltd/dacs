@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paragraph output and the report end - DACS services guide</title>
+<meta name="description" content="The statement as paragraphs, and what prints after it.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Paragraph output and the report end</h1><p>The statement as paragraphs, and what prints after it.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>The entity report</b></a></p><p class="intro">The statement can be written straight into Excel cells - the default - or as fragments of one paragraph, REPORTBODY, generated at the end with the same styles. After the statement, the report end prints its paragraph containers in a fixed order, each starting below the last.</p><p>Dividend and PIE tables print automatically at the end when their totals are not zero; an entity with no dividends prints no table.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="report-paragraph-output/body-as-paragraphs.html"><b>&#128221; Body as paragraphs</b><span>The whole statement as the REPORTBODY paragraph, with every style.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-paragraph-output/report-end-order.html"><b>&#128209; Report end order</b><span>Report body, then script paragraphs, then the dividend table, then the PIE table.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-paragraph-output/automatic-dividend-tables.html"><b>&#128178; Automatic dividend tables</b><span>NZ dividend and PIE tables print when their totals are not zero.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-paragraph-output/a-second-report-below.html"><b>&#11015; A second report below</b><span>Print a second report starting on the row after the first.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;OUTPUT&#x27;,&#x27;PARAGRAPHS&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('OUTPUT','PARAGRAPHS');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;OUTPUT&#x27;,&#x27;PARAGRAPHS&#x27; or &#x27;DEFAULT&#x27;)</code></td><td>Body as paragraphs, or direct cells.</td></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;EXCEL&#x27;,&#x27;LASTROW&#x27;, column)</code></td><td>Start below the last print.</td></tr></table></details>
+<div class="nav"><a href="report-sections.html"><small>&larr; Previous</small><b>Sections and virtual accounts</b></a><a class="nx" href="report-events.html"><small>Next &rarr;</small><b>Report events and the report&#x27;s own scripts</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

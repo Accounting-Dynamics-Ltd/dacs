@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Totals, expressions and calculated rows - DACS services guide</title>
+<meta name="description" content="Accounts sum up a chain of totals; expression rows calculate anything else.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Totals, expressions and calculated rows</h1><p>Accounts sum up a chain of totals; expression rows calculate anything else.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>The smart chart</b></a></p><p class="intro">A smart chart totals itself. Each account names the total it <b>sums to</b>, that total names the next one up, and so on to net profit or total assets. An account can also sum into a second and a third chain at the same time.</p><p>Where a figure is not a plain sum, an <b>expression row</b> calculates it from other rows. The expression is prepared once and then run for every entity in the report.</p></div>
+<div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>SumTo</code></td><td>a total row code</td><td>The first total the account adds into.</td></tr><tr><td><code>SumTo2, SumTo3</code></td><td>total row codes</td><td>A second and third total chain for the same account.</td></tr><tr><td><code>AccountExpressionCategory</code></td><td>TITLE, TOTAL, EXPRESSION, NOTES, JOURNALEXPRESSION, BALANCESHEET</td><td>What a type X row does: prints a title, holds a total, calculates, holds notes, or drives a journal.</td></tr><tr><td><code>Expressionscript</code></td><td>expression text</td><td>The expression of a calculated row.</td></tr><tr><td><code>ScripttypeID</code></td><td>Eval, Script2, Script3</td><td>How the expression is run.</td></tr><tr><td><code>calcscripthandleIdNo</code></td><td>set by DACS</td><td>The prepared form of the expression, so it is not prepared again for each entity.</td></tr><tr><td><code>AccountCRDRContra</code></td><td>1</td><td>The account does not total postings that come from a contra account.</td></tr><tr><td><code>SetupExpressions</code></td><td>expression</td><td>An expression run when the chart is set up.</td></tr></table></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="smartchart-totals/totals-that-build-themselves.html"><b>&#10133; Totals that build themselves</b><span>Each account adds into its total, and every total adds into the next one up, to the top of the statement.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="smartchart-totals/three-chains-at-once.html"><b>&#128256; Three chains at once</b><span>The same account can feed three totals - for example a statement total, a tax total and a schedule total.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="smartchart-totals/calculated-rows.html"><b>&#10135; Calculated rows</b><span>A row can calculate a figure from other rows and balances, set values and start a new report line.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="smartchart-totals/coloured-titles.html"><b>&#127912; Coloured titles</b><span>A title row can apply its own font colour, bold, underline and size through an expression.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card"><h2>Where to find it</h2><h3>Functions an expression can use</h3><p>TBGETVAR, TBSETVAR, TBGETBalance, TBSETBalance, TBEntityName, TBEntityYear, TBReportNewLine and ReportColor, for example ReportColor('BLUE','BOLD','UNDERLINE','12').</p></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Totals are summed when the report loads and again when it prints: every total is cleared, then each account is added to every total above it.</li><li>TRIALBALANCE.CALCEXPRESSIONS() calculates the expression rows outside a report.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.ADD(&#x27;GENEXP&#x27;,&#x27;General Expenses&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;GENEXP&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;X&#x27;,&#x27;AccountExpressionCategory&#x27;,&#x27;TOTAL&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;SumTo&#x27;,&#x27;NETBEFORETAX&#x27;);
+SMARTCHART.ADD(&#x27;NETBEFORETAX&#x27;,&#x27;Net Profit before Tax&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;NETBEFORETAX&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;X&#x27;,&#x27;AccountExpressionCategory&#x27;,&#x27;TOTAL&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.ADD('GENEXP','General Expenses');
+SMARTCHART.SETPROPERTY('GET','GENEXP');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','X','AccountExpressionCategory','TOTAL');
+SMARTCHART.SETPROPERTY('ASSIGN','SumTo','NETBEFORETAX');
+SMARTCHART.ADD('NETBEFORETAX','Net Profit before Tax');
+SMARTCHART.SETPROPERTY('GET','NETBEFORETAX');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','X','AccountExpressionCategory','TOTAL');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;SumTo&#x27;, total, &#x27;SumTo2&#x27;, total, &#x27;SumTo3&#x27;, total)</code></td><td>The total chains.</td></tr><tr><td><code>SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;X&#x27;,&#x27;AccountExpressionCategory&#x27;, category)</code></td><td>A title, total or expression row.</td></tr></table></details>
+<div class="nav"><a href="smartchart-account-types.html"><small>&larr; Previous</small><b>Account types and report sections</b></a><a class="nx" href="smartchart-order.html"><small>Next &rarr;</small><b>Report order and account identity</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

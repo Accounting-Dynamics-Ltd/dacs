@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Column report fonts, widths and the page - DACS services guide</title>
+<meta name="description" content="Fonts per column, automatic widths and wrapping, and the A4 page.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Column report fonts, widths and the page</h1><p>Fonts per column, automatic widths and wrapping, and the A4 page.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Report formatting</b></a></p><p class="intro">In the column report each column can have its own font and style. In every report, column widths are set from the cells written, long text is wrapped by rule, and with a page chosen, the sheet is set to A4 and paragraphs are fitted to the printable width.</p></div>
+<div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>FIELDFONT</code></td><td>layout, column, font, size, colour, bold</td><td>Font of a column.</td></tr><tr><td><code>FIELDSTYLES</code></td><td>layout, column, underline, double underline, shadow, wrap</td><td>Style of a column.</td></tr><tr><td><code>FIELDSTYLEPROP</code></td><td>layout, column, property, value</td><td>Any other property.</td></tr><tr><td><code>CELL</code></td><td>account, column, WIDTH / WRAP / MAXWIDTH, value</td><td>Width and wrap rules.</td></tr><tr><td><code>PAGE</code></td><td>A4L, A4P, OFF</td><td>The printable page.</td></tr></table></div>
+<div class="card note"><h2>Good to know</h2><ul><li>See <a href="../report-layout.html">Layouts and columns</a> and <a href="../multi-entity-report.html">Multi entity report layout</a>.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;CELL&#x27;,&#x27;TITLE&#x27;,&#x27;*&#x27;,&#x27;WIDTH&#x27;,&#x27;EXCLUDE&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PAGE&#x27;,&#x27;A4L&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('CELL','TITLE','*','WIDTH','EXCLUDE');
+TRIALBALANCE.CONSOLIDATED.REPORT('PAGE','A4L');</div></div>
+<div class="nav"><a href="fmt-body-paragraph-mode.html"><small>&larr; Previous</small><b>The statement in paragraph mode</b></a><a class="nx" href="../multi-entity-report.html"><small>Next &rarr;</small><b>Multi entity report layout</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

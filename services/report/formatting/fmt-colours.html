@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colours - DACS services guide</title>
+<meta name="description" content="Colour names for styles, Excel colour numbers for paragraphs, and the full Excel colour list.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Colours</h1><p>Colour names for styles, Excel colour numbers for paragraphs, and the full Excel colour list.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Report formatting</b></a></p><p class="intro">Account and row styles take colour names - such as RED, GREEN, BLUE and PURPLE in the demonstration charts. Paragraph fragments and Excel properties take Excel colour numbers.</p><p>The report's own script engine holds the full list of 146 Excel colours as global.xl, so a report script can use a colour by name rather than by number.</p></div>
+<div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>Style colour names</code></td><td>RED, GREEN, BLUE, PURPLE, ...</td><td>For debit and credit colours of accounts and report rows.</td></tr><tr><td><code>Excel colour numbers</code></td><td>whole numbers</td><td>For fragment colours and fills; for example 8388608 navy, 192 red, 16247773 a pale blue fill.</td></tr><tr><td><code>global.xl</code></td><td>146 Excel colours</td><td>The Excel RGB colour list, from xlRgbAliceBlue onward, on the report's own engine.</td></tr></table></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="navycolour = 8388608;
+redcolour = 192;
+titlefill = 16247773;
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, &#x27;New Zealand Tax Statements&#x27;, 1, 12, navycolour, 1, 1, 3, 0, 0, 0);"><button class="copy" type="button">Copy</button>navycolour = 8388608;
+redcolour = 192;
+titlefill = 16247773;
+paragraphs.excel.addfragment('TAXSCHEDULE', 'New Zealand Tax Statements', 1, 12, navycolour, 1, 1, 3, 0, 0, 0);</div></div>
+<div class="nav"><a href="fmt-numbers.html"><small>&larr; Previous</small><b>Number formats and pictures</b></a><a class="nx" href="fmt-paragraphs.html"><small>Next &rarr;</small><b>Paragraph and fragment formatting</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

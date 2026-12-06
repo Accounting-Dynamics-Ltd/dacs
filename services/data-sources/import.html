@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Import - Reading data from Excel - DACS services guide</title>
+<meta name="description" content="Run the import into the target.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../data-sources.html">&larr; Reading data from Excel</a><span class="brand">Accounting Dynamics</span><h1>Import</h1><p>Run the import into the target.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../data-sources.html"><b>Reading data from Excel</b></a></p><p class="intro">The import runs the source, range and map into the target.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Run the import into the journal.</p><div class="code" data-code="DATASOURCE.IMPORTMANUAL(&#x27;JOURNAL&#x27;);"><button class="copy" type="button">Copy</button>DATASOURCE.IMPORTMANUAL('JOURNAL');</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Rows with a known key are updated; new rows are added and given their number.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="DATASOURCE.IMPORTMANUAL(&#x27;JOURNAL&#x27;);"><button class="copy" type="button">Copy</button>DATASOURCE.IMPORTMANUAL('JOURNAL');</div></div>
+<div class="nav"><a href="read-write-and-more.html"><small>&larr; Previous</small><b>Read, write and more</b></a><a class="nx" href="../data-sources.html"><small>Back to &rarr;</small><b>Reading data from Excel</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run when DACS starts - Running DACS automatically - DACS services guide</title>
+<meta name="description" content="Start DACS with a run script that is attached to the opening of the entity window.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../automation.html">&larr; Running DACS automatically</a><span class="brand">Accounting Dynamics</span><h1>Run when DACS starts</h1><p>Start DACS with a run script that is attached to the opening of the entity window.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../automation.html"><b>Running DACS automatically</b></a></p><p class="intro">DACS can be started with a run script attached to the opening of the entity window. The script runs as soon as the window opens.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">From the DACS program folder, start DACS with the script.</p><div class="code" data-code="DACSFEMMODEL.exe --session --ENTITIESPATH &quot;ABCDCODIVSGROUP\FinancialEntities&quot; --macroevent DACSFEMWINDOW ClaAppCommandEqu:WindowbeforeEvents &quot;&lt;run script&gt;&quot;"><button class="copy" type="button">Copy</button>DACSFEMMODEL.exe --session --ENTITIESPATH "ABCDCODIVSGROUP\FinancialEntities" --macroevent DACSFEMWINDOW ClaAppCommandEqu:WindowbeforeEvents "&lt;run script&gt;"</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>"exit code 0" only means DACS closed. Check the result files.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="DACSFEMMODEL.exe --session --ENTITIESPATH &quot;ABCDCODIVSGROUP\FinancialEntities&quot; --macroevent DACSFEMWINDOW ClaAppCommandEqu:WindowbeforeEvents &quot;&lt;run script&gt;&quot;"><button class="copy" type="button">Copy</button>DACSFEMMODEL.exe --session --ENTITIESPATH "ABCDCODIVSGROUP\FinancialEntities" --macroevent DACSFEMWINDOW ClaAppCommandEqu:WindowbeforeEvents "&lt;run script&gt;"</div></div>
+<div class="nav"><a href="run-in-order.html"><small>&larr; Previous</small><b>Run in order</b></a><a class="nx" href="this-run-only.html"><small>Next &rarr;</small><b>This run only</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

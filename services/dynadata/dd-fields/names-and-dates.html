@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Names and dates - Field types and declarations - DACS services guide</title>
+<meta name="description" content="REAL,NAME(RATEVALUE); DATE; comments after !.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../dd-fields.html">&larr; Field types and declarations</a><span class="brand">Accounting Dynamics</span><h1>Names and dates</h1><p>REAL,NAME(RATEVALUE); DATE; comments after !.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../dd-fields.html"><b>Field types and declarations</b></a></p><p class="intro">An external NAME for the database column, DATE fields, and a comment after !.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Names, dates, comments.</p><div class="code" data-code="dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;RATE&#x27;,&#x27;REAL,NAME(RATEVALUE)&#x27;);
+dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;JOINED&#x27;,&#x27;DATE&#x27;);
+dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;REMARK&#x27;,&#x27;STRING(30) ! the remark of the row&#x27;);"><button class="copy" type="button">Copy</button>dynadict.adddbfield('WIDE','RATE','REAL,NAME(RATEVALUE)');
+dynadict.adddbfield('WIDE','JOINED','DATE');
+dynadict.adddbfield('WIDE','REMARK','STRING(30) ! the remark of the row');</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;RATE&#x27;,&#x27;REAL,NAME(RATEVALUE)&#x27;);
+dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;JOINED&#x27;,&#x27;DATE&#x27;);
+dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;REMARK&#x27;,&#x27;STRING(30) ! the remark of the row&#x27;);"><button class="copy" type="button">Copy</button>dynadict.adddbfield('WIDE','RATE','REAL,NAME(RATEVALUE)');
+dynadict.adddbfield('WIDE','JOINED','DATE');
+dynadict.adddbfield('WIDE','REMARK','STRING(30) ! the remark of the row');</div></div>
+<div class="nav"><a href="arrays-and-overlays.html"><small>&larr; Previous</small><b>Arrays and overlays</b></a><a class="nx" href="../dd-fields.html"><small>Back to &rarr;</small><b>Field types and declarations</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

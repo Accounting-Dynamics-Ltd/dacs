@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balance sheet - The statement model - DACS services guide</title>
+<meta name="description" content="Current and other assets and liabilities, their totals and net assets.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../report-statement.html">&larr; The statement model</a><span class="brand">Accounting Dynamics</span><h1>Balance sheet</h1><p>Current and other assets and liabilities, their totals and net assets.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../report-statement.html"><b>The statement model</b></a></p><p class="intro">Asset and liability accounts are totalled by their list type - A, AC, L, LC - into total current assets, total current liabilities, total assets and total liabilities. Net assets is assets plus current assets plus liabilities plus current liabilities plus the tax reconciliation.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Give each balance sheet account its list type in the account identity.</p><div class="code" data-code="SMARTCHART.ACCOUNTORDER.ACCOUNTID(&#x27;680&#x27;,&#x27;ANZ BANK&#x27;,&#x27;AC&#x27;,&#x27;CURRENT ASSETS&#x27;,&#x27;ASSETS&#x27;,&#x27;BALANCESHEET&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.ACCOUNTORDER.ACCOUNTID('680','ANZ BANK','AC','CURRENT ASSETS','ASSETS','BALANCESHEET');</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Virtual accounts are left out of the balance sheet totals.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.ACCOUNTORDER.ACCOUNTID(&#x27;680&#x27;,&#x27;ANZ BANK&#x27;,&#x27;AC&#x27;,&#x27;CURRENT ASSETS&#x27;,&#x27;ASSETS&#x27;,&#x27;BALANCESHEET&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.ACCOUNTORDER.ACCOUNTID('680','ANZ BANK','AC','CURRENT ASSETS','ASSETS','BALANCESHEET');</div></div>
+<div class="nav"><a href="capital.html"><small>&larr; Previous</small><b>Capital</b></a><a class="nx" href="tax-reconciliation.html"><small>Next &rarr;</small><b>Tax reconciliation</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

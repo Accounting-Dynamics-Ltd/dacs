@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part of the UBS world - Plug and play add-ins - DACS services guide</title>
+<meta name="description" content="UBS services and UBSBindables - Excel, Word, PDF, email, AI and more - work beside DACS add-ins.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../add-ins.html">&larr; Plug and play add-ins</a><span class="brand">Accounting Dynamics</span><h1>Part of the UBS world</h1><p>UBS services and UBSBindables - Excel, Word, PDF, email, AI and more - work beside DACS add-ins.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../add-ins.html"><b>Plug and play add-ins</b></a></p><p class="intro">DACS runs on UBS, the Universal Binding Service. Its add-ins load after the UBS C++ add-ins and follow the same naming. So the UBS services - Excel, Word, PDF, email, AI assistants, web services and more - and any UBSBindable built for UBS, work beside DACS's own add-ins.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Read about the UBS services and UBSBindables in the UBS Services Guide.</p></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li><a href="https://quantum-dynamics-ltd.github.io/iubss/">UBS Services Guide</a>.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="addon(&#x27;hello&#x27;);
+addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);"><button class="copy" type="button">Copy</button>addon('hello');
+addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');</div></div>
+<div class="nav"><a href="ai-generated.html"><small>&larr; Previous</small><b>AI generated</b></a><a class="nx" href="prints-in-the-report.html"><small>Next &rarr;</small><b>Prints in the report</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

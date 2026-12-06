@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read the figures - Report events and the report&#x27;s own scripts - DACS services guide</title>
+<meta name="description" content="tb gives any CASH, TAX, virtual or consolidated figure of any account and entity.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../report-events.html">&larr; Report events and the report&#x27;s own scripts</a><span class="brand">Accounting Dynamics</span><h1>Read the figures</h1><p>tb gives any CASH, TAX, virtual or consolidated figure of any account and entity.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../report-events.html"><b>Report events and the report&#x27;s own scripts</b></a></p><p class="intro">On the report's engine, tb reads the figures: name the entity and account, then read a field from the CASH, TAX, virtual or consolidated trial balance, or a field of the entity.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Read figures.</p><div class="code" data-code="tb.entity = &#x27;ABC NO 2 TRUST&#x27;;
+tb.account = &#x27;691&#x27;;
+x = tb.tax.ytd;
+y = tb.cash.ob;
+z = tb.totalnetprofit_tax;
+n = tb.lentityname;"><button class="copy" type="button">Copy</button>tb.entity = 'ABC NO 2 TRUST';
+tb.account = '691';
+x = tb.tax.ytd;
+y = tb.cash.ob;
+z = tb.totalnetprofit_tax;
+n = tb.lentityname;</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>An unknown field answers empty. smartchart gives the chart fields of tb.account.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="tb.entity = &#x27;ABC NO 2 TRUST&#x27;;
+tb.account = &#x27;691&#x27;;
+x = tb.tax.ytd;
+y = tb.cash.ob;
+z = tb.totalnetprofit_tax;
+n = tb.lentityname;"><button class="copy" type="button">Copy</button>tb.entity = 'ABC NO 2 TRUST';
+tb.account = '691';
+x = tb.tax.ytd;
+y = tb.cash.ob;
+z = tb.totalnetprofit_tax;
+n = tb.lentityname;</div></div>
+<div class="nav"><a href="attach-a-script.html"><small>&larr; Previous</small><b>Attach a script</b></a><a class="nx" href="event-bodies-with-conditions.html"><small>Next &rarr;</small><b>Event bodies with conditions</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

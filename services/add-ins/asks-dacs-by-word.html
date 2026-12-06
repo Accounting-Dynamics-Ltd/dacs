@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asks DACS by word - Plug and play add-ins - DACS services guide</title>
+<meta name="description" content="An add-in reads an entity&#x27;s path, name, group and preferences, and DACS&#x27;s settings, by command words.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../add-ins.html">&larr; Plug and play add-ins</a><span class="brand">Accounting Dynamics</span><h1>Asks DACS by word</h1><p>An add-in reads an entity's path, name, group and preferences, and DACS's settings, by command words.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../add-ins.html"><b>Plug and play add-ins</b></a></p><p class="intro">An add-in does not need DACS's internal numbers. It fills a parameter list with ACTION INVOKE, OBJECT FINANCIALENTITY, a COMMAND word and named inputs, and DACS answers in the same list.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">ENTITYPROPERTIES: give ENTITY and YEAR; DACS answers ENTITYPATH, ENTITYNAME, ENTITYGROUP and ENTITYPROPERTYLIST, the entity's preset list.</p></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">ENTITIESLISTPATH: DACS answers the path of the entities list in use.</p></div></div><div class="step"><div class="num">3</div><div class="sb"><p style="margin:6px 0">APPPROPERTY: give NAME (and LIST, DACS by default); DACS answers VALUE from its program settings.</p></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>The entity in focus is also open to add-in scripts as generalproperties.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="entitymetadata.addlist(&#x27;ABCNO2TRUSTDEMO&#x27;);
+entitymetadata.setitem(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);"><button class="copy" type="button">Copy</button>entitymetadata.addlist('ABCNO2TRUSTDEMO');
+entitymetadata.setitem('GUI','ALLOFF');</div></div>
+<div class="nav"><a href="becomes-a-script-object.html"><small>&larr; Previous</small><b>Becomes a script object</b></a><a class="nx" href="ai-generated.html"><small>Next &rarr;</small><b>AI generated</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

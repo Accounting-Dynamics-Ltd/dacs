@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titles, order, styles and conditions - DACS services guide</title>
+<meta name="description" content="Shape any row of the report for one run, without touching the chart.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Titles, order, styles and conditions</h1><p>Shape any row of the report for one run, without touching the chart.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>The entity report</b></a></p><p class="intro">The report takes its order and look from each entity's chart. For one run, any of it can be changed: the titles, the position or grouping of a row, its number format and style, whether a heading prints only when the figure under it has a value, and how debit or credit alternatives behave across entities.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="report-presentation/titles.html"><b>&#127991; Titles</b><span>Banner, report title and column titles.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-presentation/move-or-regroup-a-row.html"><b>&#8645; Move or regroup a row</b><span>A new position, or a new identity and section.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-presentation/style-a-row.html"><b>&#127912; Style a row</b><span>Number format, colours, font, bold and underline - for all entities or one.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-presentation/conditional-headings.html"><b>&#10067; Conditional headings</b><span>A heading prints only when the figure it heads is not zero.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-presentation/debit-or-credit-rule.html"><b>&#8644; Debit or credit rule</b><span>How an account's alternative applies across a group.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Give these after every LOAD: they act on the entities loaded.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ORDER&#x27;,&#x27;691&#x27;,&#x27;LISTTYPE&#x27;,&#x27;PIE EXCLUDED INCOME RETAINED&#x27;,&#x27;C&#x27;,&#x27;CAPITALACCOUNT&#x27;,&#x27;CAPITAL&#x27;,&#x27;BALANCESHEET&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ORDER&#x27;,&#x27;691&#x27;,2,8,4);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PICTURE&#x27;,&#x27;MONEY2&#x27;,&#x27;EXCEL&#x27;,&#x27;#,##0.00;(#,##0.00);-&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;STYLE&#x27;,&#x27;691&#x27;,&#x27;PICTURE&#x27;,&#x27;MONEY2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;REPORTCONDITIONVAR&#x27;,&#x27;TOTALTAXRECONCILIATION&#x27;,&#x27;TAXRECONTITLE&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('ORDER','691','LISTTYPE','PIE EXCLUDED INCOME RETAINED','C','CAPITALACCOUNT','CAPITAL','BALANCESHEET');
+TRIALBALANCE.CONSOLIDATED.REPORT('ORDER','691',2,8,4);
+TRIALBALANCE.CONSOLIDATED.REPORT('PICTURE','MONEY2','EXCEL','#,##0.00;(#,##0.00);-');
+TRIALBALANCE.CONSOLIDATED.REPORT('STYLE','691','PICTURE','MONEY2');
+TRIALBALANCE.CONSOLIDATED.REPORT('REPORTCONDITIONVAR','TOTALTAXRECONCILIATION','TAXRECONTITLE');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;, &#x27;BANNER&#x27; / &#x27;REPORT&#x27; / &#x27;CASH&#x27; / &#x27;TAX&#x27; / &#x27;YTD&#x27;, text)</code></td><td>Titles.</td></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ORDER&#x27;, code, type, list, sub) / (&#x27;ORDER&#x27;, code, &#x27;LISTTYPE&#x27;, ...)</code></td><td>Order and identity.</td></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PICTURE&#x27;, name, application, format[, entity, year])</code></td><td>A number format.</td></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;STYLE&#x27;, code, property, value[, entity, year])</code></td><td>DEBIT, CREDIT, NAME, SIZE, BOLD, UNDERLINE, FORMAT or PICTURE.</td></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;REPORTCONDITIONVAR&#x27;, child, parent[, entity, year])</code></td><td>Conditional heading.</td></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;DRCR&#x27;, &#x27;IGNORE&#x27; / &#x27;FIRSTENTITY&#x27; / &#x27;APPLY&#x27; / &#x27;AUTO&#x27;)</code></td><td>The alternative rule.</td></tr></table></details>
+<div class="nav"><a href="report-layout.html"><small>&larr; Previous</small><b>Layouts and columns</b></a><a class="nx" href="report-sections.html"><small>Next &rarr;</small><b>Sections and virtual accounts</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

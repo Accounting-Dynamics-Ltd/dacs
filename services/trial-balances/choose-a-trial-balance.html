@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose a trial balance - Trial balances - DACS services guide</title>
+<meta name="description" content="Work on the default, CASH, TAX or TAXFILED trial balance.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../trial-balances.html">&larr; Trial balances</a><span class="brand">Accounting Dynamics</span><h1>Choose a trial balance</h1><p>Work on the default, CASH, TAX or TAXFILED trial balance.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../trial-balances.html"><b>Trial balances</b></a></p><p class="intro">Commands that add, read or set balances act on the trial balance in focus. Loading a trial balance with SETFOCUS puts it in focus.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Put the CASH trial balance in focus.</p><div class="code" data-code="TRIALBALANCE.LOAD(&#x27;CASH&#x27;,&#x27;SETFOCUS&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.LOAD('CASH','SETFOCUS');</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Or the default, TAX or TAXFILED trial balance.</p><div class="code" data-code="TRIALBALANCE.LOAD(&#x27;TRIALBALANCEYTD&#x27;,&#x27;SETFOCUS&#x27;);
+TRIALBALANCE.LOAD(&#x27;TAX&#x27;,&#x27;SETFOCUS&#x27;);
+TRIALBALANCE.LOAD(&#x27;TAXFILED&#x27;,&#x27;SETFOCUS&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.LOAD('TRIALBALANCEYTD','SETFOCUS');
+TRIALBALANCE.LOAD('TAX','SETFOCUS');
+TRIALBALANCE.LOAD('TAXFILED','SETFOCUS');</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Loading reads the trial balance from its file, replacing what is in memory: save first.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.LOAD(&#x27;CASH&#x27;,&#x27;SETFOCUS&#x27;);
+TRIALBALANCE.LOAD(&#x27;TRIALBALANCEYTD&#x27;,&#x27;SETFOCUS&#x27;);
+TRIALBALANCE.LOAD(&#x27;TAX&#x27;,&#x27;SETFOCUS&#x27;);
+TRIALBALANCE.LOAD(&#x27;TAXFILED&#x27;,&#x27;SETFOCUS&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.LOAD('CASH','SETFOCUS');
+TRIALBALANCE.LOAD('TRIALBALANCEYTD','SETFOCUS');
+TRIALBALANCE.LOAD('TAX','SETFOCUS');
+TRIALBALANCE.LOAD('TAXFILED','SETFOCUS');</div></div>
+<div class="nav"><a href="../trial-balances.html"><small>&larr; Back to</small><b>Trial balances</b></a><a class="nx" href="opening-balances.html"><small>Next &rarr;</small><b>Opening balances</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

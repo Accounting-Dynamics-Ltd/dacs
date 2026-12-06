@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worksheet trial balances - DACS services guide</title>
+<meta name="description" content="A working copy of the trial balance for adjustments, computed and transferred when ready.">
+<link rel="stylesheet" href="../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Worksheet trial balances</h1><p>A working copy of the trial balance for adjustments, computed and transferred when ready.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <b>Trial balances</b></p><p class="intro">A <b>worksheet trial balance</b> is a place to work out figures before they reach the trial balance: year end adjustments, allocations and calculations. When the figures are right, they are computed and transferred.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="worksheets/worksheet-accounts.html"><b>&#10133; Worksheet accounts</b><span>Add accounts to the worksheet and set their figures.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="worksheets/read-figures.html"><b>&#128269; Read figures</b><span>Read any figure of a worksheet account.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="worksheets/compute-and-transfer.html"><b>&#10135; Compute and transfer</b><span>Compute the worksheet balances and transfer them to the trial balance.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="worksheets/keep-it.html"><b>&#128190; Keep it</b><span>Save, load or clear the worksheet, or open its file.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card"><h2>Where to find it</h2><h3>In the entity window</h3><p>VIEW Financial Models, then Financial Account Worksheets: the worksheet accounts, the worksheet account variables and <b>Assign Worksheet</b>.</p></div>
+<div class="card note"><h2>Good to know</h2><ul><li>The worksheet uses the same fields as the trial balance.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+TRIALBALANCEWKS.FREE();
+TRIALBALANCEWKS.ADD(...);
+TRIALBALANCEWKS.SETBAL(...);
+TRIALBALANCEWKS.TRANSFER();
+TRIALBALANCEWKS.SAVE();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+TRIALBALANCEWKS.FREE();
+TRIALBALANCEWKS.ADD(...);
+TRIALBALANCEWKS.SETBAL(...);
+TRIALBALANCEWKS.TRANSFER();
+TRIALBALANCEWKS.SAVE();</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>TRIALBALANCEWKS.FREE()</code></td><td>Clears the worksheet.</td></tr><tr><td><code>TRIALBALANCEWKS.ADD(...) / ADDACCOUNT(...)</code></td><td>Adds a worksheet account.</td></tr><tr><td><code>TRIALBALANCEWKS.GET(...) / GETACCOUNT(...)</code></td><td>Puts an account in focus.</td></tr><tr><td><code>TRIALBALANCEWKS.SETBAL(...) / GETBAL(...)</code></td><td>Sets or reads a figure.</td></tr><tr><td><code>TRIALBALANCEWKS.COMPUTE() / TRANSFER()</code></td><td>Computes the balances and transfers them.</td></tr><tr><td><code>TRIALBALANCEWKS.SAVE() / LOAD() / DELETEONLOAD() / SHELLOPEN()</code></td><td>Keeps and opens the worksheet.</td></tr></table></details>
+<div class="nav"><a href="trial-balances.html"><small>&larr; Previous</small><b>Trial balances</b></a><a class="nx" href="report/index.html"><small>Next &rarr;</small><b>The entity report</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

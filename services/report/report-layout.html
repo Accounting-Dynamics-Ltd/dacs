@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layouts and columns - DACS services guide</title>
+<meta name="description" content="Cash and tax columns, a single column, or columns of your own choosing.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Layouts and columns</h1><p>Cash and tax columns, a single column, or columns of your own choosing.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>The entity report</b></a></p><p class="intro">The default layout gives each entity a CASH column, a TAX column and a spare column. A single column layout prints one value per entity with the description on the left. A <b>user defined column report</b> prints the fields you choose, each with its own title, position and font.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="report-layout/cash-and-tax.html"><b>&#128208; CASH and TAX</b><span>The default: three columns per entity.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-layout/single-column.html"><b>&#9647; Single column</b><span>One value column per entity, no code column, no TAX column.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-layout/your-own-columns.html"><b>&#128203; Your own columns</b><span>Any trial balance field as a column - year to date, tax, PIE parts and more.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-layout/column-fonts-and-styles.html"><b>&#128292; Column fonts and styles</b><span>Font, size, colour, bold, underline, shadow and wrap per column.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-layout/compact.html"><b>&#8596; Compact</b><span>Remove the spare column between entities.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>The column report has no report end, so no paragraphs or dividend tables print after it.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;FIELDS&#x27;,&#x27;STANDARD&#x27;,&#x27;YTD&#x27;,&#x27;Year to date&#x27;,&#x27;YTD&#x27;,4);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;FIELDS&#x27;,&#x27;STANDARD&#x27;,&#x27;YTDTAX&#x27;,&#x27;Tax year to date&#x27;,&#x27;TAX&#x27;,5);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;FIELDS&#x27;,&#x27;STANDARD&#x27;,&#x27;PIEDIVGROSS&#x27;,&#x27;PIE gross dividend&#x27;,&#x27;PIE GROSS&#x27;,6);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('FIELDS','STANDARD','YTD','Year to date','YTD',4);
+TRIALBALANCE.CONSOLIDATED.REPORT('FIELDS','STANDARD','YTDTAX','Tax year to date','TAX',5);
+TRIALBALANCE.CONSOLIDATED.REPORT('FIELDS','STANDARD','PIEDIVGROSS','PIE gross dividend','PIE GROSS',6);</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LAYOUT&#x27;,&#x27;CASHTAX&#x27; or &#x27;SINGLECOLUMN&#x27;)</code></td><td>The layout.</td></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;FIELDS&#x27;,&#x27;STANDARD&#x27;, field, title, short title, column)</code></td><td>A column of the column report.</td></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;FIELDFONT&#x27;, layout, column, font, size, colour, bold)</code></td><td>The column&#x27;s font.</td></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;FIELDSTYLES&#x27;, layout, column, underline, double underline, shadow, wrap)</code></td><td>The column&#x27;s style.</td></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;FIELDSTYLEPROP&#x27;, layout, column, property, value)</code></td><td>Any other property.</td></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;COMPACT&#x27;,&#x27;ON&#x27; or &#x27;OFF&#x27;)</code></td><td>The spare column.</td></tr></table></details>
+<div class="nav"><a href="report-cash-tax.html"><small>&larr; Previous</small><b>Cash and tax side by side</b></a><a class="nx" href="report-presentation.html"><small>Next &rarr;</small><b>Titles, order, styles and conditions</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

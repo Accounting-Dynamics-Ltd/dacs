@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read, write and more - Reading data from Excel - DACS services guide</title>
+<meta name="description" content="Read the range, write it, write it over cleared cells, or copy, cut and paste it.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../data-sources.html">&larr; Reading data from Excel</a><span class="brand">Accounting Dynamics</span><h1>Read, write and more</h1><p>Read the range, write it, write it over cleared cells, or copy, cut and paste it.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../data-sources.html"><b>Reading data from Excel</b></a></p><p class="intro">The data action says what is done with the range.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Read it.</p><div class="code" data-code="DATASOURCE.READ();"><button class="copy" type="button">Copy</button>DATASOURCE.READ();</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Or write it, write over cleared cells, copy, cut or paste.</p><div class="code" data-code="DATASOURCE.WRITE();
+DATASOURCE.READWRITECLEAROVER();
+DATASOURCE.COPY();"><button class="copy" type="button">Copy</button>DATASOURCE.WRITE();
+DATASOURCE.READWRITECLEAROVER();
+DATASOURCE.COPY();</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="DATASOURCE.READ();
+DATASOURCE.WRITE();
+DATASOURCE.READWRITECLEAROVER();
+DATASOURCE.COPY();"><button class="copy" type="button">Copy</button>DATASOURCE.READ();
+DATASOURCE.WRITE();
+DATASOURCE.READWRITECLEAROVER();
+DATASOURCE.COPY();</div></div>
+<div class="nav"><a href="choose-the-target.html"><small>&larr; Previous</small><b>Choose the target</b></a><a class="nx" href="import.html"><small>Next &rarr;</small><b>Import</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

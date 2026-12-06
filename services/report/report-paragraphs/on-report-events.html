@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On report events - Report paragraphs and events - DACS services guide</title>
+<meta name="description" content="Print at the event you choose, for one entity and year, once or for every entity, in the order you set.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../report-paragraphs.html">&larr; Report paragraphs and events</a><span class="brand">Accounting Dynamics</span><h1>On report events</h1><p>Print at the event you choose, for one entity and year, once or for every entity, in the order you set.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../report-paragraphs.html"><b>Report paragraphs and events</b></a></p><p class="intro">A paragraph prints at a report event: when the report opens, before or after each entity, at the header or footer, or at the end.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Print a table at the end of the report, once.</p><div class="code" data-code="wgui(guievents(&#x27;MULTIENTITYREPORTS&#x27;,&#x27;EVENTS&#x27;,&#x27;PRINTREPORTEND&#x27;,&#x27;&#x27;,&#x27;2026&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;ONCE&#x27;)) {
+   paragraphs.excel.addparagraph(&#x27;TAXSTATEMENT&#x27;, 1, 1);
+   paragraphs.excel.addfragment(&#x27;TAXSTATEMENT&#x27;, &#x27;Tax statement&#x27;, 1, 10, 0, 0, 1, 1, 0, 0, 0);
+   report.command(&#x27;GENERATEPARAGRAPHS&#x27;);
+};"><button class="copy" type="button">Copy</button>wgui(guievents('MULTIENTITYREPORTS','EVENTS','PRINTREPORTEND','','2026','','','','ONCE')) {
+   paragraphs.excel.addparagraph('TAXSTATEMENT', 1, 1);
+   paragraphs.excel.addfragment('TAXSTATEMENT', 'Tax statement', 1, 10, 0, 0, 1, 1, 0, 0, 0);
+   report.command('GENERATEPARAGRAPHS');
+};</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>The values after the event are: entity, year, condition, account, second event, scope (ONCE or EVERYENTITY), order.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="wgui(guievents(&#x27;MULTIENTITYREPORTS&#x27;,&#x27;EVENTS&#x27;,&#x27;PRINTREPORTEND&#x27;,&#x27;&#x27;,&#x27;2026&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;ONCE&#x27;)) {
+   paragraphs.excel.addparagraph(&#x27;TAXSTATEMENT&#x27;, 1, 1);
+   paragraphs.excel.addfragment(&#x27;TAXSTATEMENT&#x27;, &#x27;Tax statement&#x27;, 1, 10, 0, 0, 1, 1, 0, 0, 0);
+   report.command(&#x27;GENERATEPARAGRAPHS&#x27;);
+};"><button class="copy" type="button">Copy</button>wgui(guievents('MULTIENTITYREPORTS','EVENTS','PRINTREPORTEND','','2026','','','','ONCE')) {
+   paragraphs.excel.addparagraph('TAXSTATEMENT', 1, 1);
+   paragraphs.excel.addfragment('TAXSTATEMENT', 'Tax statement', 1, 10, 0, 0, 1, 1, 0, 0, 0);
+   report.command('GENERATEPARAGRAPHS');
+};</div></div>
+<div class="nav"><a href="read-the-figures.html"><small>&larr; Previous</small><b>Read the figures</b></a><a class="nx" href="conditions.html"><small>Next &rarr;</small><b>Conditions</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

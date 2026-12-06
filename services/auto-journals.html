@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic journals - DACS services guide</title>
+<meta name="description" content="Add, find, correct and remove single journal rows, and post only what changed.">
+<link rel="stylesheet" href="../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Automatic journals</h1><p>Add, find, correct and remove single journal rows, and post only what changed.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <b>The financial entity model</b></p><p class="intro">An <b>automatic journal</b> works on one journal of one entity and year. It loads the rows with the amounts already posted, lets you add, change or remove rows, and then posts only the differences.</p><p>It is the safe way to enter an invoice, correct an amount or take a journal out of the trial balances, and every change can be written to an audit record.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="auto-journals/add-a-row.html"><b>&#10133; Add a row</b><span>Enter a date, account, description and amount - and for PIE dividends the gross, imputed, excluded and credit amounts.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="auto-journals/find-a-row.html"><b>&#128269; Find a row</b><span>Find a row by any fields, such as the account and the notes, so the same invoice is never entered twice.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="auto-journals/correct-a-row.html"><b>&#9998; Correct a row</b><span>Change an amount; only the change is posted.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="auto-journals/remove-rows.html"><b>&#10006; Remove rows</b><span>Remove rows once their amounts have been taken out of the trial balances.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="auto-journals/tax-posting.html"><b>&#128202; Tax posting</b><span>Post to the TAX trial balance as well, or leave it alone.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="auto-journals/audit-record.html"><b>&#128221; Audit record</b><span>Write a dated record of each changed row to the entity's AUTOJOURNAL AUDIT folder.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card"><h2>Where to find it</h2><h3>Results</h3><p>The rows are saved in the journal's JNLTRANSACTIONS file and the trial balances are updated at once.</p></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Load the journal before changing it. Clearing it and adding every row again posts everything a second time.</li><li>Step by step corrections, with checks, are in <a href="correcting-journals.html">Correct and repost journals</a>.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 2 TRUST&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.AUDITON();
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;GENERALEXPENSE&#x27;,&#x27;General expense&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;YES&#x27;);
+AUTOJOURNAL.LOAD();
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,&#x27;305&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,&#x27;Accounting fees invoice 31&#x27;);
+found = AUTOJOURNAL.FINDTRANS(&#x27;Accountcode,TransactionNotes&#x27;) + 0;
+if(found == 0)
+    AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,&#x27;30/06/2025&#x27;);
+    AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,&#x27;Accounting fees&#x27;);
+    AUTOJOURNAL.TRANSITEM(&#x27;YearNo&#x27;,&#x27;2026&#x27;);
+    AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;100.00&#x27;);
+    AUTOJOURNAL.ADD();
+end
+AUTOJOURNAL.PROCESS();
+AUTOJOURNAL.AUDITOFF();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC NO 2 TRUST');
+AUTOJOURNAL.YEARNO('2026');
+AUTOJOURNAL.AUDITON();
+AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('GENERALEXPENSE','General expense','680');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('YES');
+AUTOJOURNAL.LOAD();
+AUTOJOURNAL.TRANSITEM('Accountcode','305');
+AUTOJOURNAL.TRANSITEM('TransactionNotes','Accounting fees invoice 31');
+found = AUTOJOURNAL.FINDTRANS('Accountcode,TransactionNotes') + 0;
+if(found == 0)
+    AUTOJOURNAL.TRANSITEM('Date','30/06/2025');
+    AUTOJOURNAL.TRANSITEM('Description','Accounting fees');
+    AUTOJOURNAL.TRANSITEM('YearNo','2026');
+    AUTOJOURNAL.TRANSITEM('GrossAmount','100.00');
+    AUTOJOURNAL.ADD();
+end
+AUTOJOURNAL.PROCESS();
+AUTOJOURNAL.AUDITOFF();</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>AUTOJOURNAL.ENTITY(name) / YEARNO(year)</code></td><td>The entity and year.</td></tr><tr><td><code>AUTOJOURNAL.JOURNALTYPE(type, description, named TB, default TB)</code></td><td>The journal type, as in the import.</td></tr><tr><td><code>AUTOJOURNAL.JOURNALNAME(journal, description, contra account)</code></td><td>The journal.</td></tr><tr><td><code>AUTOJOURNAL.ACTION(&#x27;POST&#x27;) / TAXPOSTING(&#x27;YES&#x27; or &#x27;NO&#x27;)</code></td><td>Post, with or without the TAX trial balance.</td></tr><tr><td><code>AUTOJOURNAL.LOAD()</code></td><td>Loads the journal with its posted amounts; returns the rows.</td></tr><tr><td><code>AUTOJOURNAL.TRANSITEM(field, value) / TRANSITEM(field)</code></td><td>Sets or reads a field of the row in focus.</td></tr><tr><td><code>AUTOJOURNAL.FINDTRANS(&#x27;field,field&#x27;)</code></td><td>Finds a row by the fields set; returns its number, 0 when none.</td></tr><tr><td><code>AUTOJOURNAL.GETROW(row) / ROWS() / TRANSACTIONSEXIST()</code></td><td>Moves to a row, counts the rows, tests for rows.</td></tr><tr><td><code>AUTOJOURNAL.ADD() / UPDATE() / DELETE() / FREE()</code></td><td>Adds, updates or deletes the row in focus; FREE clears the staged rows.</td></tr><tr><td><code>AUTOJOURNAL.PROCESS()</code></td><td>Posts the differences; returns the rows processed.</td></tr><tr><td><code>AUTOJOURNAL.AUDITON() / AUDITOFF()</code></td><td>Starts and stops the audit record.</td></tr></table></details>
+<div class="nav"><a href="excel-imports.html"><small>&larr; Previous</small><b>Import bank statements and journals</b></a><a class="nx" href="correcting-journals.html"><small>Next &rarr;</small><b>Correct and repost journals</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fully automated, AI driven - What makes DACS different - DACS services guide</title>
+<meta name="description" content="Every feature can be driven from outside by AI running commands, with no one at the mouse. New windows, forms and runs are written by AI as scripts and run from the entity window.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../why-dacs.html">&larr; What makes DACS different</a><span class="brand">Accounting Dynamics</span><h1>Fully automated, AI driven</h1><p>Every feature can be driven from outside by AI running commands, with no one at the mouse. New windows, forms and runs are written by AI as scripts and run from the entity window.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../why-dacs.html"><b>What makes DACS different</b></a></p><p class="intro">DACS is a fully automated application. Every function is a named object, so AI running commands from outside - or a script - can drive any of them, including the window's lists and buttons, with no one at the mouse. New windows, forms and unattended runs are written by AI as scripts and run from the entity window.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Write the script and register it.</p></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Run it from the window, or start DACS with it.</p></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>See <a href="../entity-window.html">The DACS entity window</a> and <a href="../automation.html">Running DACS automatically</a>.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="DACSFEMMODEL.exe --session --ENTITIESPATH &quot;ABCDCODIVSGROUP\FinancialEntities&quot; --macroevent DACSFEMWINDOW ClaAppCommandEqu:WindowbeforeEvents &quot;ABCDCODIVS_TwoEntity_Run.txt&quot;"><button class="copy" type="button">Copy</button>DACSFEMMODEL.exe --session --ENTITIESPATH "ABCDCODIVSGROUP\FinancialEntities" --macroevent DACSFEMWINDOW ClaAppCommandEqu:WindowbeforeEvents "ABCDCODIVS_TwoEntity_Run.txt"</div></div>
+<div class="nav"><a href="country-modules.html"><small>&larr; Previous</small><b>Country modules</b></a><a class="nx" href="../add-ins.html"><small>Next &rarr;</small><b>Plug and play add-ins</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

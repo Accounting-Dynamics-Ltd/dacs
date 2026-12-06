@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report events and the report&#x27;s own scripts - DACS services guide</title>
+<meta name="description" content="Thirty points in every report where a script can run or paragraphs can print.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Report events and the report&#x27;s own scripts</h1><p>Thirty points in every report where a script can run or paragraphs can print.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>The entity report</b></a></p><p class="intro">As it runs, the report raises events: when data loads, when totals are worked out, when columns are built, when the report opens, at each header, entity, row, cell and footer, at the paragraph stages, at the end and on close. A script can be attached to any of them.</p><p>The report has a script engine of its own, separate from the application's, with its own names: report, tb (the figures), smartchart, entities, paragraphs and the Excel colours.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="report-events/events.html"><b>&#9200; Events</b><span>Load, totals, columns, header, entity, account, row, cell, footer, paragraphs, end and close.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-events/attach-a-script.html"><b>&#128221; Attach a script</b><span>Prepare a script once and run it on an event.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-events/read-the-figures.html"><b>&#128202; Read the figures</b><span>tb gives any CASH, TAX, virtual or consolidated figure of any account and entity.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-events/event-bodies-with-conditions.html"><b>&#129513; Event bodies with conditions</b><span>Run a body for one entity and year, when an account is or is not zero, once or for every entity.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card"><h2>Where to find it</h2><h3>The events</h3><p>ChartDataLoad, EntityDataLoad, ColumnCreate, PreColumnBuild, PostColumnBuild, ListOrdersSetup, PreTotalsCalculation, PostTotalsCalculation, ReportOpen, IndexRowColumnSetup, PrintPreHeader, PreEntityLoop, EntityPosition, PrintHeader, ColumnLayout, PreAccountLoop, RowPosition, PrintPreDetail, RowStyle, PrintDetailColumn, PrintDetail, PrintPostDetail, PostAccountLoop, PrintLastDetail, PrintFooter, EntityNext, PostEntityLoop, AssembleParagraphs, PreParagraphGenerate, PostParagraphGenerate, PrintReportEnd, SumAudit, ReportClose; PreCellWrite and PostCellWrite in the column report.</p></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="global.onopen = function() debug(&#x27;report opened&#x27;); end;
+n1 = fmentitytb.event(&#x27;ReportOpen&#x27;, global.onopen);"><button class="copy" type="button">Copy</button>global.onopen = function() debug('report opened'); end;
+n1 = fmentitytb.event('ReportOpen', global.onopen);</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;SCRIPT&#x27;, file)</code></td><td>Runs a script on the report&#x27;s own engine.</td></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;EVENTSCRIPT&#x27;, file, event)</code></td><td>Prepares the script and runs it on the event.</td></tr><tr><td><code>wgui(guievents(&#x27;MULTIENTITYREPORTS&#x27;,&#x27;EVENTS&#x27;, event, entity, year, condition, account, second event, scope, order)) { ... };</code></td><td>An event body.</td></tr><tr><td><code>tb.account = code; x = tb.tax.ytd;</code></td><td>Reads a figure.</td></tr></table></details>
+<div class="nav"><a href="report-paragraph-output.html"><small>&larr; Previous</small><b>Paragraph output and the report end</b></a><a class="nx" href="report-narration-audit.html"><small>Next &rarr;</small><b>Narration and audit</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

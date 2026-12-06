@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The data dictionary - DACS services guide</title>
+<meta name="description" content="One object, dynadict, that makes, owns and answers for every table, view, queue and connection.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>The data dictionary</h1><p>One object, dynadict, that makes, owns and answers for every table, view, queue and connection.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Dyna Data Group</b></a></p><p class="intro"><b>dynadict</b> is the data dictionary. Every table, view, queue and SQL connection is made by it, named in it and owned by it: a script asks it for an object by name, and it answers with that object. When the dictionary closes, it closes views, then queues, then SQL connections, then tables.</p><p>A table or queue, once created, stays created for the run.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="dd-dictionary/list-the-tables.html"><b>&#128203; List the tables</b><span>tables() answers a queue of the tables declared, with their driver and file.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="dd-dictionary/find-by-name.html"><b>&#128269; Find by name</b><span>table(name), or simply dynadict.&lt;name&gt;, answers the object.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="dd-dictionary/log.html"><b>&#128221; Log</b><span>Write a line to the dictionary's log from a script.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="tables = dynadict.tables();
+dynadict.log(tables.records);
+c = dynadict.table(&#x27;CUSTOMER&#x27;);
+dynadict.log(c.records);"><button class="copy" type="button">Copy</button>tables = dynadict.tables();
+dynadict.log(tables.records);
+c = dynadict.table('CUSTOMER');
+dynadict.log(c.records);</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>dynadict.tables() / dynadict.tables</code></td><td>The tables, as a queue or a count.</td></tr><tr><td><code>dynadict.table(name) / dynadict.&lt;name&gt;</code></td><td>One object.</td></tr><tr><td><code>dynadict.log(value)</code></td><td>A log line.</td></tr></table></details>
+<div class="nav"><a href="index.html"><small>&larr; Previous</small><b>Dyna Data Group</b></a><a class="nx" href="dd-tables.html"><small>Next &rarr;</small><b>Tables and keys</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

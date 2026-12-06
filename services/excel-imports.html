@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Importing Bank Statements and Journals from an Excel Workbook - DACS services guide</title>
-<meta name="description" content="Read a bank statement or journal from an Excel workbook and post it to an entity, by hand or from a script.">
-<link rel="stylesheet" href="../css/site.css?v=1">
+<meta name="description" content="Read a bank statement or journal from an Excel workbook and post it, by hand or automatically.">
+<link rel="stylesheet" href="../css/site.css?v=6">
 <link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
 </head>
 <body>
-<section class="hero"><a class="back" href="../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Importing Bank Statements and Journals from an Excel Workbook</h1><p>Read a bank statement or journal from an Excel workbook and post it to an entity, by hand or from a script.</p></section>
+<section class="hero"><a class="back" href="../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Importing Bank Statements and Journals from an Excel Workbook</h1><p>Read a bank statement or journal from an Excel workbook and post it, by hand or automatically.</p></section>
 <main>
-<div class="card"><p style="margin:0;color:#64748b">Part of: <b>Imports and journals</b></p><h3>On this page</h3><ul class="toc"><li><a href="#s0">About this guide</a></li><li><a href="#s1">Before you start</a></li><li><a href="#s2">Setting up the workbook</a></li><li><a href="#s3">Telling DACS about the workbook</a></li><li><a href="#s4">Running an import by hand</a></li><li><a href="#s5">Running an import automatically</a></li><li><a href="#s6">Showing or hiding windows during an import</a></li><li><a href="#s7">Saving the workbook afterwards</a></li><li><a href="#s8">Which trial balances an import posts to</a></li><li><a href="#s9">Correcting or undoing an import</a></li><li><a href="#s10">Checking the result</a></li><li><a href="#s11">Troubleshooting</a></li></ul></div>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <b>The financial entity model</b></p><h3>On this page</h3><ul class="toc"><li><a href="#s0">About this guide</a></li><li><a href="#s1">Before you start</a></li><li><a href="#s2">Setting up the workbook</a></li><li><a href="#s3">Telling DACS about the workbook</a></li><li><a href="#s4">Running an import by hand</a></li><li><a href="#s5">Running an import automatically</a></li><li><a href="#s6">Showing or hiding windows during an import</a></li><li><a href="#s7">Saving the workbook afterwards</a></li><li><a href="#s8">Which trial balances an import posts to</a></li><li><a href="#s9">Correcting or undoing an import</a></li><li><a href="#s10">Checking the result</a></li><li><a href="#s11">Troubleshooting</a></li></ul></div>
 <div class="card" id="s0"><h2>About this guide</h2>
 <p>DACS can read a bank statement or a journal straight out of an Excel workbook and post it to an entity's accounts. This guide shows you how to prepare the entity, set up the workbook, tell DACS where the workbook is, and run the import - either by hand from the DACS window, or automatically from a script.</p></div>
 <div class="card" id="s1"><h2>Before you start</h2>
@@ -250,7 +250,26 @@ Next Event DACSFEMWINDOW ... .XML  the Run Document button press</pre></div>
 <div class="sub"><p>GETKEYVALUE or FINDKEY returns nothing at all (not even 0). Your copy of DACSFEMMODEL.exe is out of date and needs to be rebuilt.</p></div>
 <h3>The script runs every time DACS starts</h3>
 <div class="sub"><p>It was started without --session. To stop it, open C:\DACS\DACS 3.0 2025\APPSCRIPTS, empty the file DACSFEMMODEL NamedEventIDMacros.XML (leave only its dataroot) and delete the file DACSFEMMODEL NamedEventMacros DACSFEMWINDOW ClaAppCommandEqu_WindowbeforeEvents.XML.</p></div></div>
-<div class="nav"><span></span><a class="nx" href="correcting-journals.html"><small>Next &rarr;</small><b>Correct and repost journals</b></a></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="entitydocumentfolders(&#x27;DACS&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,2026,&#x27;EXCEL&#x27;,&#x27;RUN&#x27;,&#x27;&lt;workbook&gt;.xlsm&#x27;,global.documentfolderentitiespath,&#x27;Bank statement import&#x27;,&#x27;EXCEL&#x27;,global.documentfolderpath,&#x27;FINANCE MODELS&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;PATHDOC&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;01/04/2025&#x27;,&#x27;31/03/2026&#x27;,&#x27;IMPORTDATA,AUTOCLOSE&#x27;);
+entitymetadata.addlist(&#x27;ABCNO3COYDEMO&#x27;);
+entitymetadata.setitem(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+global.appclose = 1;
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Run the workbook&#x27;));
+{ row = guidacdacsdocs.GETKEYVALUE(&#x27;EntityID,EntityYearNo,DocService,DocName&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;EXCEL&#x27;,&#x27;&lt;workbook&gt;.xlsm&#x27;); LISTFolderDACSEntityScripts.controlevent(row,&#x27;NEWSELECTION&#x27;); OkRunDacButton.controlevent(0,&#x27;ACCEPTED&#x27;); };
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Close the window&#x27;));
+{ guidacsentitywindow.close(); };
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK EXPRESSION&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Continue when appclose is 1&#x27;));
+{ guidacsentitywindow.task.continue = global.appclose == 1; };"><button class="copy" type="button">Copy</button>entitydocumentfolders('DACS','ABCNO3COYDEMO','ABC NO 3 COY LTD',2026,'EXCEL','RUN','&lt;workbook&gt;.xlsm',global.documentfolderentitiespath,'Bank statement import','EXCEL',global.documentfolderpath,'FINANCE MODELS','ABCNO3COYDEMO','PATHDOC','ABCDCODIVSGROUP','ABCDCODIVSGROUP','01/04/2025','31/03/2026','IMPORTDATA,AUTOCLOSE');
+entitymetadata.addlist('ABCNO3COYDEMO');
+entitymetadata.setitem('GUI','ALLOFF');
+global.appclose = 1;
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Run the workbook'));
+{ row = guidacdacsdocs.GETKEYVALUE('EntityID,EntityYearNo,DocService,DocName','ABCNO3COYDEMO','2026','EXCEL','&lt;workbook&gt;.xlsm'); LISTFolderDACSEntityScripts.controlevent(row,'NEWSELECTION'); OkRunDacButton.controlevent(0,'ACCEPTED'); };
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Close the window'));
+{ guidacsentitywindow.close(); };
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK EXPRESSION','','','',0,0,'Continue when appclose is 1'));
+{ guidacsentitywindow.task.continue = global.appclose == 1; };</div></div>
+<div class="nav"><a href="data-sources.html"><small>&larr; Previous</small><b>Reading data from Excel</b></a><a class="nx" href="auto-journals.html"><small>Next &rarr;</small><b>Automatic journals</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
 <script>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tax form map - Tax treatment and tax forms - DACS services guide</title>
+<meta name="description" content="Map accounts to the lines of any form, by country and form.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../smartchart-tax.html">&larr; Tax treatment and tax forms</a><span class="brand">Accounting Dynamics</span><h1>Tax form map</h1><p>Map accounts to the lines of any form, by country and form.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../smartchart-tax.html"><b>Tax treatment and tax forms</b></a></p><p class="intro">The tax form map holds, for each country and form, the line each account fills. It is saved with the chart.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Add lines.</p><div class="code" data-code="SMARTCHART.TAXFORMMAP.ADD(&#x27;NZ&#x27;,&#x27;IR10&#x27;,&#x27;8&#x27;,&#x27;180&#x27;);
+SMARTCHART.TAXFORMMAP.ADD(&#x27;NZ&#x27;,&#x27;IR10&#x27;,&#x27;46&#x27;,&#x27;690&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.TAXFORMMAP.ADD('NZ','IR10','8','180');
+SMARTCHART.TAXFORMMAP.ADD('NZ','IR10','46','690');</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Read them.</p><div class="code" data-code="n = SMARTCHART.TAXFORMMAP.COUNT();
+line = SMARTCHART.TAXFORMMAP.GET(&#x27;NZ&#x27;,&#x27;IR10&#x27;,&#x27;180&#x27;);"><button class="copy" type="button">Copy</button>n = SMARTCHART.TAXFORMMAP.COUNT();
+line = SMARTCHART.TAXFORMMAP.GET('NZ','IR10','180');</div></div></div><div class="step"><div class="num">3</div><div class="sb"><p style="margin:6px 0">Save the map.</p><div class="code" data-code="SMARTCHART.TAXFORMMAP.SAVE(&#x27;&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.TAXFORMMAP.SAVE('');</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.TAXFORMMAP.ADD(&#x27;NZ&#x27;,&#x27;IR10&#x27;,&#x27;8&#x27;,&#x27;180&#x27;);
+SMARTCHART.TAXFORMMAP.ADD(&#x27;NZ&#x27;,&#x27;IR10&#x27;,&#x27;46&#x27;,&#x27;690&#x27;);
+n = SMARTCHART.TAXFORMMAP.COUNT();
+line = SMARTCHART.TAXFORMMAP.GET(&#x27;NZ&#x27;,&#x27;IR10&#x27;,&#x27;180&#x27;);
+SMARTCHART.TAXFORMMAP.SAVE(&#x27;&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.TAXFORMMAP.ADD('NZ','IR10','8','180');
+SMARTCHART.TAXFORMMAP.ADD('NZ','IR10','46','690');
+n = SMARTCHART.TAXFORMMAP.COUNT();
+line = SMARTCHART.TAXFORMMAP.GET('NZ','IR10','180');
+SMARTCHART.TAXFORMMAP.SAVE('');</div></div>
+<div class="nav"><a href="any-country.html"><small>&larr; Previous</small><b>Any country</b></a><a class="nx" href="parallel-tax-figures.html"><small>Next &rarr;</small><b>Parallel tax figures</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profit and loss - The statement model - DACS services guide</title>
+<meta name="description" content="Income, other income, gross profit, expenses, net profit and the adjusted net profit.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../report-statement.html">&larr; The statement model</a><span class="brand">Accounting Dynamics</span><h1>Profit and loss</h1><p>Income, other income, gross profit, expenses, net profit and the adjusted net profit.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../report-statement.html"><b>The statement model</b></a></p><p class="intro">Profit and loss prints in order groups: the title (2,1); income accounts (2,2) with total other income (2,2,98) and total net dividend income (2,2,99); stock (2,3, reserved); gross profit (2,4,99); expense accounts (2,5) with total expenses (2,5,99); then net profit and adjustments (2,7).</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Number the chart's accounts into these groups.</p><div class="code" data-code="SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER(&#x27;180&#x27;,2,2,1);
+SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER(&#x27;302&#x27;,2,5,1);"><button class="copy" type="button">Copy</button>SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER('180',2,2,1);
+SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER('302',2,5,1);</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">The report adds its totals in the same groups.</p></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Expenses whose AccountTaxable is NO are non deductible.</li><li>How these rows look: <a href="../formatting/fmt-sections.html">How each section looks</a>.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER(&#x27;180&#x27;,2,2,1);
+SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER(&#x27;302&#x27;,2,5,1);"><button class="copy" type="button">Copy</button>SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER('180',2,2,1);
+SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER('302',2,5,1);</div></div>
+<div class="nav"><a href="../report-statement.html"><small>&larr; Back to</small><b>The statement model</b></a><a class="nx" href="capital.html"><small>Next &rarr;</small><b>Capital</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

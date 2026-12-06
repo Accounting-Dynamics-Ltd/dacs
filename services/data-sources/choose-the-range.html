@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose the range - Reading data from Excel - DACS services guide</title>
+<meta name="description" content="The first row and column, the number of rows and columns, and the key column that identifies each row.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../data-sources.html">&larr; Reading data from Excel</a><span class="brand">Accounting Dynamics</span><h1>Choose the range</h1><p>The first row and column, the number of rows and columns, and the key column that identifies each row.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../data-sources.html"><b>Reading data from Excel</b></a></p><p class="intro">The range is the first row and column of the data, the number of rows and columns, and the key column that identifies each row.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Set the range.</p><div class="code" data-code="COLUMNRANGE.ROW(&#x27;2&#x27;);
+COLUMNRANGE.COLUMN(&#x27;47&#x27;);
+COLUMNRANGE.ROWS(&#x27;6&#x27;);
+COLUMNRANGE.COLUMNS(&#x27;16&#x27;);"><button class="copy" type="button">Copy</button>COLUMNRANGE.ROW('2');
+COLUMNRANGE.COLUMN('47');
+COLUMNRANGE.ROWS('6');
+COLUMNRANGE.COLUMNS('16');</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Set the key column.</p><div class="code" data-code="COLUMNRANGE.KEYCOL(&#x27;47&#x27;);"><button class="copy" type="button">Copy</button>COLUMNRANGE.KEYCOL('47');</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>COLUMNRANGE.KEYCOLFIND('YES') finds the key column instead of naming it.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="COLUMNRANGE.ROW(&#x27;2&#x27;);
+COLUMNRANGE.COLUMN(&#x27;47&#x27;);
+COLUMNRANGE.ROWS(&#x27;6&#x27;);
+COLUMNRANGE.COLUMNS(&#x27;16&#x27;);
+COLUMNRANGE.KEYCOL(&#x27;47&#x27;);"><button class="copy" type="button">Copy</button>COLUMNRANGE.ROW('2');
+COLUMNRANGE.COLUMN('47');
+COLUMNRANGE.ROWS('6');
+COLUMNRANGE.COLUMNS('16');
+COLUMNRANGE.KEYCOL('47');</div></div>
+<div class="nav"><a href="choose-the-source.html"><small>&larr; Previous</small><b>Choose the source</b></a><a class="nx" href="map-the-columns.html"><small>Next &rarr;</small><b>Map the columns</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

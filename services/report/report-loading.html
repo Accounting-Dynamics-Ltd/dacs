@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loading entities - DACS services guide</title>
+<meta name="description" content="Each entity brings its chart, styles, pictures and trial balances into the report.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Loading entities</h1><p>Each entity brings its chart, styles, pictures and trial balances into the report.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>The entity report</b></a></p><p class="intro">LOAD brings one entity into the report for a year. The report reads the entity's smart chart, account groups, styles and pictures, and its default, TAX and consolidated trial balances; it builds its own ordered trial balances for CASH, TAX, consolidated and virtual figures, and works out the totals.</p><p>Load as many entities as the report needs. They print across the page in the order loaded.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="report-loading/what-is-loaded.html"><b>&#128229; What is loaded</b><span>Chart, account groups, styles, pictures and trial balances of the entity and year.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-loading/another-trial-balance.html"><b>&#128256; Another trial balance</b><span>Load a trial balance other than the default as the entity's CASH source.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-loading/zero-accounts.html"><b>&#128683; Zero accounts</b><span>An account with nothing in any trial balance gets no row, so the rows below close up.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-loading/virtual-figures.html"><b>&#128065; Virtual figures</b><span>Figures mapped to virtual accounts are gathered into the report's virtual trial balance.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>The entity row is keyed by the entity name.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO2TRUSTDEMO','2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO3COYDEMO','2026');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;, entity, year[, path[, template]])</code></td><td>Loads an entity; template names the trial balance file, TRIALBALANCEYTD by default.</td></tr></table></details>
+<div class="nav"><a href="index.html"><small>&larr; Previous</small><b>The entity report</b></a><a class="nx" href="report-statement.html"><small>Next &rarr;</small><b>The statement model</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

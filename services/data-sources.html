@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading data from Excel - DACS services guide</title>
+<meta name="description" content="Point DACS at a workbook, sheet and range, say which column is which, and the rows become journal rows.">
+<link rel="stylesheet" href="../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Reading data from Excel</h1><p>Point DACS at a workbook, sheet and range, say which column is which, and the rows become journal rows.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <b>The financial entity model</b></p><p class="intro">A <b>data source</b> tells DACS where the data is: the workbook, the sheet, the first row and column, and how many rows and columns to read. A <b>column map</b> then says which column holds which field - the date, the account code, the description, the amount.</p><p>With this, any statement laid out in Excel can be imported, whatever its column order.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="data-sources/choose-the-source.html"><b>&#128196; Choose the source</b><span>The workbook, its full path, the sheet and a description of the import.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="data-sources/choose-the-range.html"><b>&#128208; Choose the range</b><span>The first row and column, the number of rows and columns, and the key column that identifies each row.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="data-sources/map-the-columns.html"><b>&#128279; Map the columns</b><span>Pair each column number with a field: IDNO, DATE, ACCOUNTCODE, DESCRIPTION, GROSSAMOUNT, TAXAMOUNT, NETAMOUNT, and bank details such as BankPaymentType, BankParticulars, BankCode and BankReference.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="data-sources/choose-the-target.html"><b>&#127919; Choose the target</b><span>Send the rows to the journal rows, the smart chart, the worksheet trial balance or the dividend schedule.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="data-sources/read-write-and-more.html"><b>&#128260; Read, write and more</b><span>Read the range, write it, write it over cleared cells, or copy, cut and paste it.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="data-sources/import.html"><b>&#9654; Import</b><span>Run the import into the target.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card"><h2>Where to find it</h2><h3>In practice</h3><p>The data source and column map are usually kept in the workbook itself, so a registered workbook brings its own import with it. See <a href="excel-imports.html">Import bank statements and journals</a>.</p></div>
+<div class="card note"><h2>Good to know</h2><ul><li>The key column decides whether a row is new or already known: a row that already has its number is updated, not added again.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="MAPCOLUMNRANGE.TOOBJECT(&#x27;JOURNALTRANSACTIONLIST&#x27;);
+COLUMNRANGE.KEYCOL(&#x27;47&#x27;);
+COLUMNRANGE.COLUMNFIELDS(&quot;1&quot;,&quot;IDNO&quot;,&quot;2&quot;,&quot;DATE&quot;,&quot;3&quot;,&quot;ACCOUNTCODE&quot;,&quot;4&quot;,&quot;DESCRIPTION&quot;,&quot;6&quot;,&quot;GROSSAMOUNT&quot;,&quot;7&quot;,&quot;TAXAMOUNT&quot;,&quot;8&quot;,&quot;NETAMOUNT&quot;);
+COLUMNRANGE.ROW(&#x27;2&#x27;);
+COLUMNRANGE.COLUMN(&#x27;47&#x27;);
+COLUMNRANGE.COLUMNS(&#x27;8&#x27;);
+COLUMNRANGE.ROWS(&#x27;6&#x27;);
+DATASOURCE.CMD(&#x27;MSEXCEL&#x27;,&#x27;TABLE&#x27;,&#x27;READ&#x27;);
+DATASOURCE.SOURCETYPE(&#x27;MSEXCEL&#x27;);
+DATASOURCE.SOURCENAME(&#x27;Transactions&#x27;);
+DATASOURCE.NAME(&#x27;&lt;workbook name&gt;.xlsm&#x27;);
+DATASOURCE.READ();
+DATASOURCE.DATAEVENTOBJECT(&#x27;JOURNALTRANSACTIONLIST&#x27;);
+DATASOURCE.DESCRIPTION(&#x27;CASH JOURNAL IMPORT&#x27;);
+DATASOURCE.IMPORTMANUAL(&#x27;JOURNAL&#x27;);"><button class="copy" type="button">Copy</button>MAPCOLUMNRANGE.TOOBJECT('JOURNALTRANSACTIONLIST');
+COLUMNRANGE.KEYCOL('47');
+COLUMNRANGE.COLUMNFIELDS("1","IDNO","2","DATE","3","ACCOUNTCODE","4","DESCRIPTION","6","GROSSAMOUNT","7","TAXAMOUNT","8","NETAMOUNT");
+COLUMNRANGE.ROW('2');
+COLUMNRANGE.COLUMN('47');
+COLUMNRANGE.COLUMNS('8');
+COLUMNRANGE.ROWS('6');
+DATASOURCE.CMD('MSEXCEL','TABLE','READ');
+DATASOURCE.SOURCETYPE('MSEXCEL');
+DATASOURCE.SOURCENAME('Transactions');
+DATASOURCE.NAME('&lt;workbook name&gt;.xlsm');
+DATASOURCE.READ();
+DATASOURCE.DATAEVENTOBJECT('JOURNALTRANSACTIONLIST');
+DATASOURCE.DESCRIPTION('CASH JOURNAL IMPORT');
+DATASOURCE.IMPORTMANUAL('JOURNAL');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>DATASOURCE.CMD(&#x27;MSEXCEL&#x27;,&#x27;TABLE&#x27;,&#x27;READ&#x27;)</code></td><td>The kind of source and action.</td></tr><tr><td><code>DATASOURCE.SOURCETYPE / SOURCENAME / NAME / FULLNAME / DESCRIPTION</code></td><td>Source type, sheet, workbook, full path and description.</td></tr><tr><td><code>DATASOURCE.READ / WRITE / READWRITECLEAROVER / COPY / CUT / PASTE</code></td><td>The data action.</td></tr><tr><td><code>DATASOURCE.DATAEVENTOBJECT(object)</code></td><td>The object that receives the rows, for example JOURNALTRANSACTIONLIST.</td></tr><tr><td><code>DATASOURCE.IMPORT(object, ...) / IMPORTMANUAL(object)</code></td><td>Runs the import.</td></tr><tr><td><code>MAPCOLUMNRANGE.TOOBJECT(object)</code></td><td>The object the column range maps to.</td></tr><tr><td><code>COLUMNRANGE.ROW / COLUMN / ROWS / COLUMNS / KEYCOL / KEYCOLFIND / MAPCOLUMNS</code></td><td>The range and its key column.</td></tr><tr><td><code>COLUMNRANGE.COLUMNFIELDS(column, field, column, field, ...)</code></td><td>The column map, in pairs.</td></tr><tr><td><code>COLUMNRANGE.ADDCOLUMNPROPERTY(name, value)</code></td><td>A property of the range.</td></tr><tr><td><code>COLUMNMAPADD.JOURNALTRANSACTION / SMARTCHART / TRIALBALANCEWKS / NZDIVIDENDS</code></td><td>Adds a column name map to that target.</td></tr><tr><td><code>COLUMNSMAP.COLUMNUPDATES(...)</code></td><td>Marks trial balance report columns as updateable.</td></tr></table></details>
+<div class="nav"><a href="journals.html"><small>&larr; Previous</small><b>Journals and journal types</b></a><a class="nx" href="excel-imports.html"><small>Next &rarr;</small><b>Import bank statements and journals</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

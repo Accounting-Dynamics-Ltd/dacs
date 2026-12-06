@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field types and declarations - DACS services guide</title>
+<meta name="description" content="Every field form: decimals, pictures, strings, arrays, external column names, overlays, dates and comments.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Field types and declarations</h1><p>Every field form: decimals, pictures, strings, arrays, external column names, overlays, dates and comments.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Dyna Data Group</b></a></p><p class="intro">A field is declared as its type text, in the standard data declaration form: DECIMAL with digits or a picture, STRING with a length or picture, CSTRING, PSTRING, arrays with DIM, an external NAME, an OVER overlay, DATE, and a trailing comment. Groups nest, and groups can be arrays.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="dd-fields/numbers.html"><b>&#128290; Numbers</b><span>LONG, SHORT, BYTE, REAL, DECIMAL(9,2), DECIMAL(@n12.2).</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="dd-fields/strings.html"><b>&#128292; Strings</b><span>STRING(40), STRING(@s8), CSTRING(20), PSTRING(12).</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="dd-fields/arrays-and-overlays.html"><b>&#128208; Arrays and overlays</b><span>SHORT,DIM(3); BYTE,DIM(2,4); LONG,OVER(ID).</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="dd-fields/names-and-dates.html"><b>&#127991; Names and dates</b><span>REAL,NAME(RATEVALUE); DATE; comments after !.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>A TopSpeed table refuses PDECIMAL.</li><li>Clearing a GROUP,DIM clears element 1 by type, as the runtime does for compiled data.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.addtable(&#x27;WIDE&#x27;,&#x27;WID&#x27;,&#x27;TOPSPEED&#x27;,&#x27;wide.tps&#x27;);
+dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;ID&#x27;,&#x27;LONG&#x27;);
+dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;AMOUNT&#x27;,&#x27;DECIMAL(9,2)&#x27;);
+dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;TOTAL&#x27;,&#x27;DECIMAL(@n12.2)&#x27;);
+dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;CODE&#x27;,&#x27;STRING(@s8)&#x27;);
+dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;NOTE&#x27;,&#x27;CSTRING(20)&#x27;);
+dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;SHORTNAME&#x27;,&#x27;PSTRING(12)&#x27;);
+dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;SCORES&#x27;,&#x27;SHORT,DIM(3)&#x27;);
+dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;GRID&#x27;,&#x27;BYTE,DIM(2,4)&#x27;);
+dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;RATE&#x27;,&#x27;REAL,NAME(RATEVALUE)&#x27;);
+dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;STAMP&#x27;,&#x27;LONG,OVER(ID)&#x27;);
+dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;JOINED&#x27;,&#x27;DATE&#x27;);
+dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;REMARK&#x27;,&#x27;STRING(30) ! the remark of the row&#x27;);
+dynadict.createtable(&#x27;WIDE&#x27;);"><button class="copy" type="button">Copy</button>dynadict.addtable('WIDE','WID','TOPSPEED','wide.tps');
+dynadict.adddbfield('WIDE','ID','LONG');
+dynadict.adddbfield('WIDE','AMOUNT','DECIMAL(9,2)');
+dynadict.adddbfield('WIDE','TOTAL','DECIMAL(@n12.2)');
+dynadict.adddbfield('WIDE','CODE','STRING(@s8)');
+dynadict.adddbfield('WIDE','NOTE','CSTRING(20)');
+dynadict.adddbfield('WIDE','SHORTNAME','PSTRING(12)');
+dynadict.adddbfield('WIDE','SCORES','SHORT,DIM(3)');
+dynadict.adddbfield('WIDE','GRID','BYTE,DIM(2,4)');
+dynadict.adddbfield('WIDE','RATE','REAL,NAME(RATEVALUE)');
+dynadict.adddbfield('WIDE','STAMP','LONG,OVER(ID)');
+dynadict.adddbfield('WIDE','JOINED','DATE');
+dynadict.adddbfield('WIDE','REMARK','STRING(30) ! the remark of the row');
+dynadict.createtable('WIDE');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>dynadict.adddbfield(table, field, &#x27;type text&#x27;)</code></td><td>Any field form.</td></tr></table></details>
+<div class="nav"><a href="dd-tables.html"><small>&larr; Previous</small><b>Tables and keys</b></a><a class="nx" href="dd-drivers.html"><small>Next &rarr;</small><b>Enterprise databases</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macros - The DACS entity window - DACS services guide</title>
+<meta name="description" content="The Other Documents tab holds macro scripts, script macro forms, automatic macros run before or after a document, and the automation documentation.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../entity-window.html">&larr; The DACS entity window</a><span class="brand">Accounting Dynamics</span><h1>Macros</h1><p>The <b>Other Documents</b> tab holds macro scripts, script macro forms, automatic macros run before or after a document, and the automation documentation.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../entity-window.html"><b>The DACS entity window</b></a></p><p class="intro">The <b>Other Documents</b> tab holds macro scripts: scripts that are not entity documents, such as set up and tool scripts.</p><p>A macro can be run from the Macro Scripts tab, run before a document, or attached to a window event so it runs by itself.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Open Other Documents, then Macro Scripts.</p></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Press <b>Import Macro Documents</b> to bring macro files into the list.</p></div></div><div class="step"><div class="num">3</div><div class="sb"><p style="margin:6px 0">Select a macro and press <b>Run</b>.</p></div></div><div class="step"><div class="num">4</div><div class="sb"><p style="margin:6px 0">On the Auto Macros tab, set a macro to run <b>Before Macro</b> a document.</p></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>A macro row can carry a before expression, which runs first.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Select and run a macro&#x27;));
+{ LISTMacros.controlevent(1,&#x27;NEWSELECTION&#x27;); BUTTONrundocument2.controlevent(0,&#x27;ACCEPTED&#x27;); };"><button class="copy" type="button">Copy</button>autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Select and run a macro'));
+{ LISTMacros.controlevent(1,'NEWSELECTION'); BUTTONrundocument2.controlevent(0,'ACCEPTED'); };</div></div>
+<div class="nav"><a href="gui-scripts.html"><small>&larr; Previous</small><b>GUI scripts</b></a><a class="nx" href="document-form.html"><small>Next &rarr;</small><b>Document form</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

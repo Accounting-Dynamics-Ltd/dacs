@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculated rows - Totals, expressions and calculated rows - DACS services guide</title>
+<meta name="description" content="A row can calculate a figure from other rows and balances, set values and start a new report line.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../smartchart-totals.html">&larr; Totals, expressions and calculated rows</a><span class="brand">Accounting Dynamics</span><h1>Calculated rows</h1><p>A row can calculate a figure from other rows and balances, set values and start a new report line.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../smartchart-totals.html"><b>Totals, expressions and calculated rows</b></a></p><p class="intro">An expression row calculates its figure from other rows and balances. The expression is prepared once and run for each entity, and can use the trial balance functions TBGETVAR, TBSETVAR, TBGETBalance, TBSETBalance, TBEntityName, TBEntityYear and TBReportNewLine.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Make the row an expression row.</p><div class="code" data-code="SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;X&#x27;,&#x27;AccountExpressionCategory&#x27;,&#x27;EXPRESSION&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.SETPROPERTY('ASSIGN','AccountType','X','AccountExpressionCategory','EXPRESSION');</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Give it its expression.</p><div class="code" data-code="SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;Expressionscript&#x27;,&#x27;&lt;expression&gt;&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.SETPROPERTY('ASSIGN','Expressionscript','&lt;expression&gt;');</div></div></div><div class="step"><div class="num">3</div><div class="sb"><p style="margin:6px 0">Calculate the expression rows.</p><div class="code" data-code="TRIALBALANCE.CALCEXPRESSIONS();"><button class="copy" type="button">Copy</button>TRIALBALANCE.CALCEXPRESSIONS();</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;X&#x27;,&#x27;AccountExpressionCategory&#x27;,&#x27;EXPRESSION&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;Expressionscript&#x27;,&#x27;&lt;expression&gt;&#x27;);
+TRIALBALANCE.CALCEXPRESSIONS();"><button class="copy" type="button">Copy</button>SMARTCHART.SETPROPERTY('ASSIGN','AccountType','X','AccountExpressionCategory','EXPRESSION');
+SMARTCHART.SETPROPERTY('ASSIGN','Expressionscript','&lt;expression&gt;');
+TRIALBALANCE.CALCEXPRESSIONS();</div></div>
+<div class="nav"><a href="three-chains-at-once.html"><small>&larr; Previous</small><b>Three chains at once</b></a><a class="nx" href="coloured-titles.html"><small>Next &rarr;</small><b>Coloured titles</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

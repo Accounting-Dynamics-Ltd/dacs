@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attach a script - Report events and the report&#x27;s own scripts - DACS services guide</title>
+<meta name="description" content="Prepare a script once and run it on an event.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../report-events.html">&larr; Report events and the report&#x27;s own scripts</a><span class="brand">Accounting Dynamics</span><h1>Attach a script</h1><p>Prepare a script once and run it on an event.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../report-events.html"><b>Report events and the report&#x27;s own scripts</b></a></p><p class="intro">EVENTSCRIPT prepares a script file once and runs it each time its event is raised. A file name without a folder is read from the first entity's paragraphdocs folder.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Attach a script.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;EVENTSCRIPT&#x27;,&#x27;&lt;file&gt;&#x27;,&#x27;PrintFooter&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('EVENTSCRIPT','&lt;file&gt;','PrintFooter');</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Or run a script on the report's engine now.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;SCRIPT&#x27;,&#x27;&lt;folder&gt;\\Report Events.txt&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('SCRIPT','&lt;folder&gt;\\Report Events.txt');</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;EVENTSCRIPT&#x27;,&#x27;&lt;file&gt;&#x27;,&#x27;PrintFooter&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;SCRIPT&#x27;,&#x27;&lt;folder&gt;\\Report Events.txt&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('EVENTSCRIPT','&lt;file&gt;','PrintFooter');
+TRIALBALANCE.CONSOLIDATED.REPORT('SCRIPT','&lt;folder&gt;\\Report Events.txt');</div></div>
+<div class="nav"><a href="events.html"><small>&larr; Previous</small><b>Events</b></a><a class="nx" href="read-the-figures.html"><small>Next &rarr;</small><b>Read the figures</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

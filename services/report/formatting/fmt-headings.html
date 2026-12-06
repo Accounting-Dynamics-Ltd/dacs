@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banner, titles and headings - DACS services guide</title>
+<meta name="description" content="The heading lines of the report and of each entity.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Banner, titles and headings</h1><p>The heading lines of the report and of each entity.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Report formatting</b></a></p><p class="intro">The report prints a banner across the top, then for each entity three title lines - the entity, the year heading and the report title - and its column headings. Headings print in blue: the banner at 16 points, the entity title lines at 14 points.</p><p>The text of every title can be set for a run; the year heading is the entity's year. With a printable page set, each title line is kept on one line.</p></div>
+<div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>Banner</code></td><td>blue, 16 pt</td><td>The first row of the report.</td></tr><tr><td><code>Entity title lines</code></td><td>blue, 14 pt</td><td>Entity, year heading, report title.</td></tr><tr><td><code>Column headings</code></td><td>text set by TITLE</td><td>CASH, TAX and YTD.</td></tr><tr><td><code>Single column layout</code></td><td>entity name</td><td>The entity name heads its value column.</td></tr></table></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;,&#x27;BANNER&#x27;,&#x27;ABCDCODIVSGROUP 2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;,&#x27;REPORT&#x27;,&#x27;Trial Balance Report&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;,&#x27;CASH&#x27;,&#x27;Cash Basis&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;,&#x27;TAX&#x27;,&#x27;Tax Basis&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('TITLE','BANNER','ABCDCODIVSGROUP 2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('TITLE','REPORT','Trial Balance Report');
+TRIALBALANCE.CONSOLIDATED.REPORT('TITLE','CASH','Cash Basis');
+TRIALBALANCE.CONSOLIDATED.REPORT('TITLE','TAX','Tax Basis');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;, &#x27;BANNER&#x27; / &#x27;REPORT&#x27; / &#x27;CASH&#x27; / &#x27;TAX&#x27; / &#x27;YTD&#x27;, text)</code></td><td>The heading texts.</td></tr></table></details>
+<div class="nav"><a href="fmt-report-rows.html"><small>&larr; Previous</small><b>Styles of the report&#x27;s own rows</b></a><a class="nx" href="fmt-sections.html"><small>Next &rarr;</small><b>How each section looks</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Correcting and Reposting Journals - Imported Journals and AUTOJOURNAL - DACS services guide</title>
-<meta name="description" content="Check a posting, correct amounts with AUTOJOURNAL, take a journal out of the trial balances or bring it into tax.">
-<link rel="stylesheet" href="../css/site.css?v=1">
+<meta name="description" content="Check a posting, correct amounts, take a journal out of the trial balances or bring it into tax.">
+<link rel="stylesheet" href="../css/site.css?v=6">
 <link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
 </head>
 <body>
-<section class="hero"><a class="back" href="../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Correcting and Reposting Journals - Imported Journals and AUTOJOURNAL</h1><p>Check a posting, correct amounts with AUTOJOURNAL, take a journal out of the trial balances or bring it into tax.</p></section>
+<section class="hero"><a class="back" href="../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Correcting and Reposting Journals - Imported Journals and AUTOJOURNAL</h1><p>Check a posting, correct amounts, take a journal out of the trial balances or bring it into tax.</p></section>
 <main>
-<div class="card"><p style="margin:0;color:#64748b">Part of: <b>Imports and journals</b></p><h3>On this page</h3><ul class="toc"><li><a href="#s0">About this guide</a></li><li><a href="#s1">How DACS records a posting</a></li><li><a href="#s2">Checking a posting</a></li><li><a href="#s3">Posting an import again with its IDNO numbers kept</a></li><li><a href="#s4">Correcting an amount with AUTOJOURNAL</a></li><li><a href="#s5">Taking a journal out of the trial balances</a></li><li><a href="#s6">Bringing a journal into the TAX trial balance</a></li><li><a href="#s7">Removing journal rows</a></li><li><a href="#s8">Putting the workbook IDNO column right</a></li><li><a href="#s9">Troubleshooting</a></li></ul></div>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <b>The financial entity model</b></p><h3>On this page</h3><ul class="toc"><li><a href="#s0">About this guide</a></li><li><a href="#s1">How DACS records a posting</a></li><li><a href="#s2">Checking a posting</a></li><li><a href="#s3">Posting an import again with its IDNO numbers kept</a></li><li><a href="#s4">Correcting an amount with AUTOJOURNAL</a></li><li><a href="#s5">Taking a journal out of the trial balances</a></li><li><a href="#s6">Bringing a journal into the TAX trial balance</a></li><li><a href="#s7">Removing journal rows</a></li><li><a href="#s8">Putting the workbook IDNO column right</a></li><li><a href="#s9">Troubleshooting</a></li></ul></div>
 <div class="card" id="s0"><h2>About this guide</h2>
 <p>A journal posted by an Excel import, or by an AUTOJOURNAL script, can be posted again, corrected, taken out of the trial balances, removed, and brought into a trial balance it missed. This guide shows how, and how to check each step.</p>
 <p>Running an import is described in <a href="excel-imports.html">Import bank statements and journals</a>.</p></div>
@@ -135,7 +135,40 @@ rows removed (section 7)        the IDNO cells hold 0 - the next import adds the
 <div class="sub"><p>Compare YtdCRDR + ContraYtd, not the fields apart (section 2).</p></div>
 <h3>Was a row posted?</h3>
 <div class="sub"><p>Its posting count (TRANSACTIONPROCESSITEMNO) rises by 1 at every posting. No rise, no posting.</p></div></div>
-<div class="nav"><a href="excel-imports.html"><small>&larr; Previous</small><b>Import bank statements and journals</b></a><a class="nx" href="multi-entity-report.html"><small>Next &rarr;</small><b>Multi entity report layout</b></a></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 2 TRUST&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;GENERALEXPENSE&#x27;,&#x27;General expense&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;NO&#x27;);
+AUTOJOURNAL.AUDITON();
+rows = AUTOJOURNAL.LOAD() + 0;
+loop(rows) {
+   AUTOJOURNAL.GETROW(key + 1);
+   AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;0&#x27;);
+   AUTOJOURNAL.UPDATE();
+};
+AUTOJOURNAL.PROCESS();
+AUTOJOURNAL.AUDITOFF();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC NO 2 TRUST');
+AUTOJOURNAL.YEARNO('2026');
+AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('GENERALEXPENSE','General expense','680');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('NO');
+AUTOJOURNAL.AUDITON();
+rows = AUTOJOURNAL.LOAD() + 0;
+loop(rows) {
+   AUTOJOURNAL.GETROW(key + 1);
+   AUTOJOURNAL.TRANSITEM('GrossAmount','0');
+   AUTOJOURNAL.UPDATE();
+};
+AUTOJOURNAL.PROCESS();
+AUTOJOURNAL.AUDITOFF();</div></div>
+<div class="nav"><a href="auto-journals.html"><small>&larr; Previous</small><b>Automatic journals</b></a><a class="nx" href="trial-balances.html"><small>Next &rarr;</small><b>Trial balances</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
 <script>

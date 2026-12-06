@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form templates - UTCP - Universal Tax Calculator Processor - DACS services guide</title>
+<meta name="description" content="Every form is a template of rows by jurisdiction, form and year, built and kept by script.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../index.html">&larr; UTCP - Universal Tax Calculator Processor</a><span class="brand">Accounting Dynamics</span><h1>Form templates</h1><p>Every form is a template of rows by jurisdiction, form and year, built and kept by script.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../index.html"><b>UTCP - Universal Tax Calculator Processor</b></a></p><p class="intro">A template is a form for one jurisdiction, form and year: its rows, field IDs, options, formulas, rate bands, sections, checks and filing formats. Templates are built by script and saved as eight files per form and year.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Build or extend a template by script.</p><div class="code" data-code="taxformmanager(&#x27;TEMPLATE&#x27;,&#x27;ADD&#x27;,&#x27;NZ&#x27;,&#x27;IR3&#x27;,&#x27;IR3&#x27;,&#x27;2025&#x27;, ...);"><button class="copy" type="button">Copy</button>taxformmanager('TEMPLATE','ADD','NZ','IR3','IR3','2025', ...);</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>No country rule is in the program; forms, rows, rates and formulas are template data.</li><li>Template scripts are kept beside the template files.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="taxformmanager(&#x27;TEMPLATE&#x27;,&#x27;ADD&#x27;,&#x27;NZ&#x27;,&#x27;IR3&#x27;,&#x27;IR3&#x27;,&#x27;2025&#x27;, ...);"><button class="copy" type="button">Copy</button>taxformmanager('TEMPLATE','ADD','NZ','IR3','IR3','2025', ...);</div></div>
+<div class="nav"><a href="../index.html"><small>&larr; Back to</small><b>UTCP - Universal Tax Calculator Processor</b></a><a class="nx" href="formulas-and-conditions.html"><small>Next &rarr;</small><b>Formulas and conditions</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The smart chart - DACS services guide</title>
+<meta name="description" content="The model of the entity: every account, every total, every report rule and every tax treatment.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>The smart chart</h1><p>The model of the entity: every account, every total, every report rule and every tax treatment.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <b>The financial entity model</b></p><p class="intro">Every entity has a <b>smart chart</b> for each year. It is the model the whole of DACS works from. Each account knows its section and its totals, where and how it prints, how it is taxed, which form line it fills, whether it is virtual, which figures it carries to other accounts, and which notes and paragraphs go with it.</p><p>Because these rules live in the chart, the same posting engine and the same report produce statements, tax reconciliations and schedules for any kind of entity, in any country. The pages below go through the properties group by group.</p></div>
+<div class="card"><h2>In this section</h2><div class="grid" style="padding:0"><a class="svc" href="smartchart-account-types.html"><b>Account types and report sections</b><span>P, R, C, A, L, X and more: the section every account prints in.</span></a><a class="svc" href="smartchart-totals.html"><b>Totals, expressions and calculated rows</b><span>SumTo chains, expression rows and calculated lines.</span></a><a class="svc" href="smartchart-order.html"><b>Report order and account identity</b><span>Section, position, report identity and the debit or credit alternative.</span></a><a class="svc" href="smartchart-appearance.html"><b>Fonts, colours and number formats</b><span>Colours by sign, fonts and named number formats per entity.</span></a><a class="svc" href="smartchart-virtual.html"><b>Virtual accounts and field mapping</b><span>Posting sinks, transfer forward and field mapping between accounts.</span></a><a class="svc" href="smartchart-tax.html"><b>Tax treatment and tax forms</b><span>Taxable, tax free, deductible, multi-part, GST and VAT, tax form lines.</span></a><a class="svc" href="smartchart-report-control.html"><b>Printing rules and conditions</b><span>No print, no total, bands and parent and child printing.</span></a><a class="svc" href="smartchart-notes.html"><b>Notes, paragraphs and actions</b><span>Notes, paragraphs and actions that belong to an account.</span></a><a class="svc" href="smartchart-identity.html"><b>Descriptions, banking and links</b><span>Alternative descriptions, bank and contra accounts, tags and GUI links.</span></a><a class="svc" href="smartchart-reference.html"><b>All smart chart properties</b><span>Every smart chart property in one list.</span></a></div></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="smart-chart/build-it-once.html"><b>&#10133; Build it once</b><span>The chart is built by the entity's chart setup document and saved with the entity for the year.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="smart-chart/automatic-coding.html"><b>&#129302; Automatic coding</b><span>Read a code list from Excel so imported rows are given their accounts automatically.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="smart-chart/save-and-open.html"><b>&#128190; Save and open</b><span>Save the chart with the entity, or open the chart, style or picture file directly.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card"><h2>Where to find it</h2><h3>In the entity window</h3><p>VIEW Financial Models, then Account Information (Chart): the account chart information and its properties, with <b>Assign to Chart</b>.</p><h3>Where it is kept</h3><p>&lt;entity name&gt; &lt;year&gt; SMARTCHART.XML in the entity's FINANCE MODELS folder for the year.</p></div>
+<div class="card note"><h2>Good to know</h2><ul><li>A journal row whose account is not in the chart is left out of the posting, so add accounts to the chart first.</li><li>Change a chart in the entity's setup document and run it again, so the chart is always rebuilt the same way.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+SMARTCHART.ADD(&#x27;305&#x27;,&#x27;Accounting Fees&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;305&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;GENEXP&#x27;);
+SMARTCHART.ACCOUNTORDER.ACCOUNTID(&#x27;305&#x27;,&#x27;ACCOUNTINGFEES&#x27;,&#x27;LEDGER&#x27;,&#x27;PROFIT LOSS&#x27;,&#x27;TOTALEXPENSES&#x27;,&#x27;PL&#x27;);
+SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER(&#x27;305&#x27;,2,5,2);
+SMARTCHART.CONSOLIDATED.DESCRIPTION(&#x27;305&#x27;,&#x27;Accounting Fees&#x27;);
+SMARTCHART.SAVE();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+SMARTCHART.ADD('305','Accounting Fees');
+SMARTCHART.SETPROPERTY('GET','305');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','GENEXP');
+SMARTCHART.ACCOUNTORDER.ACCOUNTID('305','ACCOUNTINGFEES','LEDGER','PROFIT LOSS','TOTALEXPENSES','PL');
+SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER('305',2,5,2);
+SMARTCHART.CONSOLIDATED.DESCRIPTION('305','Accounting Fees');
+SMARTCHART.SAVE();</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>SMARTCHART.LOAD() / SAVE() / DELETEONLOAD()</code></td><td>Loads, saves or clears the chart on its next load.</td></tr><tr><td><code>SMARTCHART.ADD(code, description)</code></td><td>Adds an account or row.</td></tr><tr><td><code>SMARTCHART.SETPROPERTY(&#x27;GET&#x27;, code) / (&#x27;ASSIGN&#x27;, property, value, ...)</code></td><td>Puts an account in focus and sets properties.</td></tr><tr><td><code>SMARTCHART.AUTOCODE.DATASOURCE() / AUTOCODELIST.DATASOURCE()</code></td><td>Automatic coding from an Excel data source.</td></tr><tr><td><code>SMARTCHART.SHELLOPEN()</code></td><td>Opens the chart file.</td></tr></table></details>
+<div class="nav"><a href="../automation.html"><small>&larr; Previous</small><b>Running DACS automatically</b></a><a class="nx" href="smartchart-account-types.html"><small>Next &rarr;</small><b>Account types and report sections</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

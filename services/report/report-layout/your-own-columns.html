@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your own columns - Layouts and columns - DACS services guide</title>
+<meta name="description" content="Any trial balance field as a column - year to date, tax, PIE parts and more.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../report-layout.html">&larr; Layouts and columns</a><span class="brand">Accounting Dynamics</span><h1>Your own columns</h1><p>Any trial balance field as a column - year to date, tax, PIE parts and more.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../report-layout.html"><b>Layouts and columns</b></a></p><p class="intro">With FIELDS, the report becomes a column report: each field named prints as a column at its position, with its title. Account rows give the field of the row; YTDTAX gives the TAX trial balance figure; report variables give their own figure and their linked tax figure.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Name the columns.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;FIELDS&#x27;,&#x27;STANDARD&#x27;,&#x27;YTD&#x27;,&#x27;Year to date&#x27;,&#x27;YTD&#x27;,4);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;FIELDS&#x27;,&#x27;STANDARD&#x27;,&#x27;YTDTAX&#x27;,&#x27;Tax year to date&#x27;,&#x27;TAX&#x27;,5);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;FIELDS&#x27;,&#x27;STANDARD&#x27;,&#x27;PIEDIVEXCLUDED&#x27;,&#x27;PIE excluded income&#x27;,&#x27;PIE EXCLUDED&#x27;,7);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('FIELDS','STANDARD','YTD','Year to date','YTD',4);
+TRIALBALANCE.CONSOLIDATED.REPORT('FIELDS','STANDARD','YTDTAX','Tax year to date','TAX',5);
+TRIALBALANCE.CONSOLIDATED.REPORT('FIELDS','STANDARD','PIEDIVEXCLUDED','PIE excluded income','PIE EXCLUDED',7);</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Print.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;EXCEL&#x27;,&#x27;2&#x27;,&#x27;2&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','TRIALBALANCE','EXCEL','2','2');</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>The column report raises PreCellWrite and PostCellWrite for each cell.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;FIELDS&#x27;,&#x27;STANDARD&#x27;,&#x27;YTD&#x27;,&#x27;Year to date&#x27;,&#x27;YTD&#x27;,4);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;FIELDS&#x27;,&#x27;STANDARD&#x27;,&#x27;YTDTAX&#x27;,&#x27;Tax year to date&#x27;,&#x27;TAX&#x27;,5);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;FIELDS&#x27;,&#x27;STANDARD&#x27;,&#x27;PIEDIVEXCLUDED&#x27;,&#x27;PIE excluded income&#x27;,&#x27;PIE EXCLUDED&#x27;,7);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;EXCEL&#x27;,&#x27;2&#x27;,&#x27;2&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('FIELDS','STANDARD','YTD','Year to date','YTD',4);
+TRIALBALANCE.CONSOLIDATED.REPORT('FIELDS','STANDARD','YTDTAX','Tax year to date','TAX',5);
+TRIALBALANCE.CONSOLIDATED.REPORT('FIELDS','STANDARD','PIEDIVEXCLUDED','PIE excluded income','PIE EXCLUDED',7);
+TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','TRIALBALANCE','EXCEL','2','2');</div></div>
+<div class="nav"><a href="single-column.html"><small>&larr; Previous</small><b>Single column</b></a><a class="nx" href="column-fonts-and-styles.html"><small>Next &rarr;</small><b>Column fonts and styles</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

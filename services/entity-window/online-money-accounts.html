@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online money accounts - The DACS entity window - DACS services guide</title>
+<meta name="description" content="The On Line Money Accounts Automation tab lists the entity&#x27;s portfolio and broker documents, with its own Run Document button.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../entity-window.html">&larr; The DACS entity window</a><span class="brand">Accounting Dynamics</span><h1>Online money accounts</h1><p>The <b>On Line Money Accounts Automation</b> tab lists the entity's portfolio and broker documents, with its own Run Document button.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../entity-window.html"><b>The DACS entity window</b></a></p><p class="intro">The <b>On Line Money Accounts Automation</b> tab keeps a second register for portfolio and broker documents: the online money account (OMC) documents of the entity.</p><p>It has its own Run Document and Entity Finance Models buttons, and opens the entity's portfolios directory.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Open the On Line Money Accounts Automation tab.</p></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Select a document in the list.</p></div></div><div class="step"><div class="num">3</div><div class="sb"><p style="margin:6px 0">Press <b>Run Document</b>.</p></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Register an OMC document with the register value OMC instead of DACS.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Select and run an OMC document&#x27;));
+{ LISTFolderEntityOMCScripts.controlevent(1,&#x27;NEWSELECTION&#x27;); OkRunOMCButton.controlevent(0,&#x27;ACCEPTED&#x27;); };
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Close the window&#x27;));
+{ guidacsentitywindow.close(); };"><button class="copy" type="button">Copy</button>autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Select and run an OMC document'));
+{ LISTFolderEntityOMCScripts.controlevent(1,'NEWSELECTION'); OkRunOMCButton.controlevent(0,'ACCEPTED'); };
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Close the window'));
+{ guidacsentitywindow.close(); };</div></div>
+<div class="nav"><a href="folders.html"><small>&larr; Previous</small><b>Folders</b></a><a class="nx" href="gui-scripts.html"><small>Next &rarr;</small><b>GUI scripts</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

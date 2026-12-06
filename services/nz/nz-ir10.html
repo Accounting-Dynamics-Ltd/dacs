@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IR10 financial statements summary - DACS services guide</title>
+<meta name="description" content="Map the chart to the IR10 lines once; DACS fills in the form from the trial balance.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>IR10 financial statements summary</h1><p>Map the chart to the IR10 lines once; DACS fills in the form from the trial balance.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>New Zealand</b></a></p><p class="intro">The <b>IR10</b> is the New Zealand financial statements summary filed with a tax return. In DACS each account, total or expression row of the smart chart can be given its IR10 line, and the form is calculated from the trial balance.</p><p>The results can be saved with the entity, printed, and used to fill the TAXFILED trial balance where no figure has been filed.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="nz-ir10/map-accounts-to-lines.html"><b>&#128279; Map accounts to lines</b><span>Give each account, total or expression row its IR10 line number.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="nz-ir10/calculate.html"><b>&#10135; Calculate</b><span>Calculate every line of the form from the trial balance.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="nz-ir10/read-the-form.html"><b>&#128269; Read the form</b><span>Read a line, its description, the number of lines, or a total.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="nz-ir10/save-and-load.html"><b>&#128190; Save and load</b><span>Keep the results in the entity's finance model folder for the year.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="nz-ir10/fill-taxfiled.html"><b>&#128209; Fill TAXFILED</b><span>Write the IR10 figures into the TAXFILED trial balance where no figure has been filed.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card"><h2>Where to find it</h2><h3>Tax form map</h3><p>The chart's tax form map holds, for each country and form, the line of each account.</p></div>
+<div class="card note"><h2>Good to know</h2><ul><li>An expression row can run its own calculation when the form is calculated.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+SMARTCHART.LOAD();
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;180&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;IRTEN&#x27;,&#x27;8&#x27;);
+SMARTCHART.TAXFORMMAP.ADD(&#x27;NZ&#x27;,&#x27;IR10&#x27;,&#x27;8&#x27;,&#x27;180&#x27;);
+SMARTCHART.SAVE();
+TRIALBALANCE.LOAD();
+rows = IRD10.CALCULATE();
+n = IRD10.TAXFORMITEMS();
+loop(n) {
+   line = IRD10.TAXFORMITEMROW(key + 1);
+   debug(line .. &#x27; &#x27; .. IRD10.TAXFORMITEMDESCRIPTION(line) .. &#x27; = &#x27; .. IRD10.TAXFORMITEM(line));
+};
+IRD10.SAVE();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+SMARTCHART.LOAD();
+SMARTCHART.SETPROPERTY('GET','180');
+SMARTCHART.SETPROPERTY('ASSIGN','IRTEN','8');
+SMARTCHART.TAXFORMMAP.ADD('NZ','IR10','8','180');
+SMARTCHART.SAVE();
+TRIALBALANCE.LOAD();
+rows = IRD10.CALCULATE();
+n = IRD10.TAXFORMITEMS();
+loop(n) {
+   line = IRD10.TAXFORMITEMROW(key + 1);
+   debug(line .. ' ' .. IRD10.TAXFORMITEMDESCRIPTION(line) .. ' = ' .. IRD10.TAXFORMITEM(line));
+};
+IRD10.SAVE();</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;IRTEN&#x27;, line)</code></td><td>The IR10 line of the account in focus.</td></tr><tr><td><code>SMARTCHART.TAXFORMMAP.ADD(&#x27;NZ&#x27;,&#x27;IR10&#x27;, line, account)</code></td><td>Adds a line to the tax form map.</td></tr><tr><td><code>IRD10.CALCULATE()</code></td><td>Calculates the form; returns the chart rows processed.</td></tr><tr><td><code>IRD10.TAXFORMITEM(line) / TAXFORMITEMS() / TAXFORMITEMROW(n) / TAXFORMITEMDESCRIPTION(line)</code></td><td>Reads the form.</td></tr><tr><td><code>IRD10.TAXFORMTOTAL(total)</code></td><td>A total of the chart.</td></tr><tr><td><code>IRD10.SAVE() / LOAD()</code></td><td>Keeps the results.</td></tr><tr><td><code>IRD10.FILETAXFILED()</code></td><td>Fills TAXFILED where no figure is filed.</td></tr></table></details>
+<div class="nav"><a href="nz-pie-dividends.html"><small>&larr; Previous</small><b>PIE and dividend income</b></a><a class="nx" href="tax-addin.html"><small>Next &rarr;</small><b>The tax add-in</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

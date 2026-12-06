@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweden - Countries and example returns - DACS services guide</title>
+<meta name="description" content="INK1 and SKV 425 returns for Example Entities, with SRU field codes.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../utcp-countries.html">&larr; Countries and example returns</a><span class="brand">Accounting Dynamics</span><h1>Sweden</h1><p>INK1 and SKV 425 returns for Example Entities, with SRU field codes.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../utcp-countries.html"><b>Countries and example returns</b></a></p><p class="intro">Sweden's INK1 2025 template is built from Skatteverket's forms and file transfer packages. Each template key is mapped to its SRU field code, the ID used in electronic filing. SKV 425 2025 is also built, with its own example.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Assign the form to an entity, enter its values and calculate.</p><div class="code" data-code="taxformmanager(&#x27;FORM&#x27;,&#x27;ASSIGN&#x27;,&#x27;SE&#x27;,&#x27;INK1&#x27;,&#x27;&lt;entity&gt;&#x27;,&#x27;2025&#x27;,&#x27;TAXFORM&#x27;);
+taxform.calculate();"><button class="copy" type="button">Copy</button>taxformmanager('FORM','ASSIGN','SE','INK1','&lt;entity&gt;','2025','TAXFORM');
+taxform.calculate();</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Save the return and prepare the submission.</p><div class="code" data-code="taxformmanager(&#x27;FORM&#x27;,&#x27;SUBMIT&#x27;,&#x27;SE&#x27;,&#x27;INK1&#x27;,&#x27;&lt;entity&gt;&#x27;,&#x27;2025&#x27;,&#x27;TAXFORM&#x27;);"><button class="copy" type="button">Copy</button>taxformmanager('FORM','SUBMIT','SE','INK1','&lt;entity&gt;','2025','TAXFORM');</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>The returns are for Example Entities.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="taxformmanager(&#x27;FORM&#x27;,&#x27;ASSIGN&#x27;,&#x27;SE&#x27;,&#x27;INK1&#x27;,&#x27;&lt;entity&gt;&#x27;,&#x27;2025&#x27;,&#x27;TAXFORM&#x27;);
+taxform.calculate();
+taxformmanager(&#x27;FORM&#x27;,&#x27;SUBMIT&#x27;,&#x27;SE&#x27;,&#x27;INK1&#x27;,&#x27;&lt;entity&gt;&#x27;,&#x27;2025&#x27;,&#x27;TAXFORM&#x27;);"><button class="copy" type="button">Copy</button>taxformmanager('FORM','ASSIGN','SE','INK1','&lt;entity&gt;','2025','TAXFORM');
+taxform.calculate();
+taxformmanager('FORM','SUBMIT','SE','INK1','&lt;entity&gt;','2025','TAXFORM');</div></div>
+<div class="nav"><a href="../utcp-countries.html"><small>&larr; Back to</small><b>Countries and example returns</b></a><a class="nx" href="australia.html"><small>Next &rarr;</small><b>Australia</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

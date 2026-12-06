@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>External database connection accessing - Plug and play add-ins - DACS services guide</title>
+<meta name="description" content="Through UBS, DACS reads from and writes to any ODBC database - SQL Server, Access, MySQL - and posts what it reads to its entities.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../add-ins.html">&larr; Plug and play add-ins</a><span class="brand">Accounting Dynamics</span><h1>External database connection accessing</h1><p>Through UBS, DACS reads from and writes to any ODBC database - SQL Server, Access, MySQL - and posts what it reads to its entities.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../add-ins.html"><b>Plug and play add-ins</b></a></p><p class="intro">Through UBS, DACS connects to databases: <b>SQL Server, Access, MySQL</b> and any other database Windows reaches through ODBC. A script can ask questions in SQL, move through the answers row by row, change data, and list the tables a database holds.</p><p>So the source of a journal need not be a workbook: rows read from a business system's database can be posted straight to an entity with an automatic journal, and DACS results can be written back. Changes can be grouped into transactions and kept or undone together, and a question can be prepared once and run many times with different values.</p><p>DACS keeps its own data - charts, journals, trial balances - as XML and TPS files with each entity and year, so it can be read by any tool as well.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Connect to the database.</p><div class="code" data-code="odbc.connect(&#x27;DSN=&lt;business system&gt;&#x27;);"><button class="copy" type="button">Copy</button>odbc.connect('DSN=&lt;business system&gt;');</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Ask for the rows to post.</p><div class="code" data-code="odbc.query(&#x27;SELECT TransDate, AccountCode, Description, Amount FROM Transactions&#x27;);"><button class="copy" type="button">Copy</button>odbc.query('SELECT TransDate, AccountCode, Description, Amount FROM Transactions');</div></div></div><div class="step"><div class="num">3</div><div class="sb"><p style="margin:6px 0">Load the journal, add each row and post.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 3 COY LTD&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;GENJOURNAL&#x27;,&#x27;General journals&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;GENERALEXPENSE&#x27;,&#x27;General expense&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.LOAD();
+n = odbc.rowcount();
+loop(n) {
+   odbc.next();
+   AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;, odbc.columnvalue(&#x27;TransDate&#x27;));
+   AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;, odbc.columnvalue(&#x27;AccountCode&#x27;));
+   AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;, odbc.columnvalue(&#x27;Description&#x27;));
+   AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;, odbc.columnvalue(&#x27;Amount&#x27;));
+   AUTOJOURNAL.ADD();
+};
+AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
+AUTOJOURNAL.ENTITY('ABC NO 3 COY LTD');
+AUTOJOURNAL.YEARNO('2026');
+AUTOJOURNAL.JOURNALTYPE('GENJOURNAL','General journals','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('GENERALEXPENSE','General expense','680');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.LOAD();
+n = odbc.rowcount();
+loop(n) {
+   odbc.next();
+   AUTOJOURNAL.TRANSITEM('Date', odbc.columnvalue('TransDate'));
+   AUTOJOURNAL.TRANSITEM('Accountcode', odbc.columnvalue('AccountCode'));
+   AUTOJOURNAL.TRANSITEM('Description', odbc.columnvalue('Description'));
+   AUTOJOURNAL.TRANSITEM('GrossAmount', odbc.columnvalue('Amount'));
+   AUTOJOURNAL.ADD();
+};
+AUTOJOURNAL.PROCESS();</div></div></div><div class="step"><div class="num">4</div><div class="sb"><p style="margin:6px 0">Close the connection.</p><div class="code" data-code="odbc.disconnect();"><button class="copy" type="button">Copy</button>odbc.disconnect();</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>The odbc service also lists data sources and drivers, creates Access databases and manages Windows database entries.</li><li>Transactions: begintx, commit, rollback. Prepared questions: prepare, bindparam, executeprepared.</li><li>The database posting script above joins two documented services; it is an illustration and has not been run.</li><li>See <a href="https://quantum-dynamics-ltd.github.io/iubss/services/odbc.html">odbc</a> in the UBS Services Guide.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="odbc.connect(&#x27;DSN=&lt;business system&gt;&#x27;);
+odbc.query(&#x27;SELECT TransDate, AccountCode, Description, Amount FROM Transactions&#x27;);
+FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 3 COY LTD&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;GENJOURNAL&#x27;,&#x27;General journals&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;GENERALEXPENSE&#x27;,&#x27;General expense&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.LOAD();
+n = odbc.rowcount();
+loop(n) {
+   odbc.next();
+   AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;, odbc.columnvalue(&#x27;TransDate&#x27;));
+   AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;, odbc.columnvalue(&#x27;AccountCode&#x27;));
+   AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;, odbc.columnvalue(&#x27;Description&#x27;));
+   AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;, odbc.columnvalue(&#x27;Amount&#x27;));
+   AUTOJOURNAL.ADD();
+};
+AUTOJOURNAL.PROCESS();
+odbc.disconnect();"><button class="copy" type="button">Copy</button>odbc.connect('DSN=&lt;business system&gt;');
+odbc.query('SELECT TransDate, AccountCode, Description, Amount FROM Transactions');
+FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
+AUTOJOURNAL.ENTITY('ABC NO 3 COY LTD');
+AUTOJOURNAL.YEARNO('2026');
+AUTOJOURNAL.JOURNALTYPE('GENJOURNAL','General journals','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('GENERALEXPENSE','General expense','680');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.LOAD();
+n = odbc.rowcount();
+loop(n) {
+   odbc.next();
+   AUTOJOURNAL.TRANSITEM('Date', odbc.columnvalue('TransDate'));
+   AUTOJOURNAL.TRANSITEM('Accountcode', odbc.columnvalue('AccountCode'));
+   AUTOJOURNAL.TRANSITEM('Description', odbc.columnvalue('Description'));
+   AUTOJOURNAL.TRANSITEM('GrossAmount', odbc.columnvalue('Amount'));
+   AUTOJOURNAL.ADD();
+};
+AUTOJOURNAL.PROCESS();
+odbc.disconnect();</div></div>
+<div class="nav"><a href="b2b-application-plug-in-to-the-world.html"><small>&larr; Previous</small><b>B2B application plug-in to the world</b></a><a class="nx" href="../dynadata/index.html"><small>Next &rarr;</small><b>Dyna Data Group</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

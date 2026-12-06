@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked tax figures - Cash and tax side by side - DACS services guide</title>
+<meta name="description" content="Each report variable has a linked _TAX figure printed on its line.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../report-cash-tax.html">&larr; Cash and tax side by side</a><span class="brand">Accounting Dynamics</span><h1>Linked tax figures</h1><p>Each report variable has a linked _TAX figure printed on its line.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../report-cash-tax.html"><b>Cash and tax side by side</b></a></p><p class="intro">Each report variable has a linked _TAX variable. The TAX figure prints on the variable's own line, and the _TAX variable is then marked as printed so it is not printed again on a line of its own.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Nothing to set: the link is made for every report variable.</p></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;STYLE&#x27;,&#x27;TOTALNETPROFIT&#x27;,&#x27;BOLD&#x27;,&#x27;1&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;STYLE&#x27;,&#x27;TOTALNETPROFIT_TAX&#x27;,&#x27;BOLD&#x27;,&#x27;1&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('STYLE','TOTALNETPROFIT','BOLD','1');
+TRIALBALANCE.CONSOLIDATED.REPORT('STYLE','TOTALNETPROFIT_TAX','BOLD','1');</div></div>
+<div class="nav"><a href="two-streams.html"><small>&larr; Previous</small><b>Two streams</b></a><a class="nx" href="column-rules.html"><small>Next &rarr;</small><b>Column rules</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

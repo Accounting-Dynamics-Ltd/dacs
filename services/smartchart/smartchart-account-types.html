@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account types and report sections - DACS services guide</title>
+<meta name="description" content="The type of an account decides the section it prints in, and how it behaves in the totals.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Account types and report sections</h1><p>The type of an account decides the section it prints in, and how it behaves in the totals.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>The smart chart</b></a></p><p class="intro">Every account in the smart chart has an <b>account type</b>. The type places the account in a section of the financial statements - profit and loss, retained earnings, capital, assets, liabilities - and the report builds itself from those sections.</p><p>Rows that are not accounts - titles, totals and calculated lines - have their own type, so a statement layout is part of the chart.</p></div>
+<div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>AccountType</code></td><td>P, R, C, A, AC, L, LC, X, O, TR</td><td>The section: Profit and Loss, Retained Earnings, Capital, Assets, Current Assets, Liabilities, Current Liabilities, Expression (titles and totals), Other, Tax Reconciliation.</td></tr><tr><td><code>AccountTypeDescription</code></td><td>set from the type</td><td>The section name, written by DACS from the type.</td></tr><tr><td><code>AccountTypeSubType</code></td><td>for example OS, CS, CAPITAL</td><td>A classification inside a section, such as opening stock or closing stock. Capital accounts of sub type CAPITAL give the opening capital.</td></tr><tr><td><code>AccountSign</code></td><td>debit, credit</td><td>The natural sign of the account.</td></tr><tr><td><code>Catergory</code></td><td>text</td><td>A category for grouping and selection.</td></tr><tr><td><code>ReportColumnPrintSections</code></td><td>set from the type</td><td>The print section mask the report reads; the TAX column can be limited to chosen sections.</td></tr></table></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="smartchart-account-types/statements-from-the-chart.html"><b>&#128209; Statements from the chart</b><span>Profit and loss, balance sheet, capital and tax reconciliation sections are formed from the account types.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="smartchart-account-types/current-and-non-current.html"><b>&#128200; Current and non-current</b><span>Current assets and current liabilities print in their own sections.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="smartchart-account-types/tax-reconciliation.html"><b>&#129518; Tax reconciliation</b><span>Accounts of type TR print in the tax reconciliation section, in the TAX column only.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="smartchart-account-types/titles-and-totals.html"><b>&#127991; Titles and totals</b><span>Type X rows print titles and totals that are not ledger accounts.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>A type not in the list prints in no section.</li><li>The type is also set from the ACCOUNTTYPE column of an entity's Excel template workbook chart sheet.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.ADD(&#x27;680&#x27;,&#x27;Bank ANZ Account Cheque&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;680&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;AC&#x27;,&#x27;SumTo&#x27;,&#x27;TOTALCURRENTASSETS&#x27;);
+SMARTCHART.ADD(&#x27;690&#x27;,&#x27;ABC No 2 Trust Beneficiary Account&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;690&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;L&#x27;,&#x27;SumTo&#x27;,&#x27;TOTALLIABILITIES&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.ADD('680','Bank ANZ Account Cheque');
+SMARTCHART.SETPROPERTY('GET','680');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','AC','SumTo','TOTALCURRENTASSETS');
+SMARTCHART.ADD('690','ABC No 2 Trust Beneficiary Account');
+SMARTCHART.SETPROPERTY('GET','690');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','L','SumTo','TOTALLIABILITIES');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;, type)</code></td><td>Sets the type of the account in focus.</td></tr><tr><td><code>SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountTypeSubType&#x27;, sub type)</code></td><td>Sets the sub type.</td></tr></table></details>
+<div class="nav"><a href="index.html"><small>&larr; Previous</small><b>The smart chart</b></a><a class="nx" href="smartchart-totals.html"><small>Next &rarr;</small><b>Totals, expressions and calculated rows</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

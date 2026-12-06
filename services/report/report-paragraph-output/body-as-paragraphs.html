@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Body as paragraphs - Paragraph output and the report end - DACS services guide</title>
+<meta name="description" content="The whole statement as the REPORTBODY paragraph, with every style.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../report-paragraph-output.html">&larr; Paragraph output and the report end</a><span class="brand">Accounting Dynamics</span><h1>Body as paragraphs</h1><p>The whole statement as the REPORTBODY paragraph, with every style.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../report-paragraph-output.html"><b>Paragraph output and the report end</b></a></p><p class="intro">With OUTPUT PARAGRAPHS the statement is written as fragments of the REPORTBODY paragraph, one per cell, carrying every style of the direct write - font, colour, accounting underline and fill - and generated at the report end.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Choose paragraph output.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;OUTPUT&#x27;,&#x27;PARAGRAPHS&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('OUTPUT','PARAGRAPHS');</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Back to direct cells.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;OUTPUT&#x27;,&#x27;DEFAULT&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('OUTPUT','DEFAULT');</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;OUTPUT&#x27;,&#x27;PARAGRAPHS&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;OUTPUT&#x27;,&#x27;DEFAULT&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('OUTPUT','PARAGRAPHS');
+TRIALBALANCE.CONSOLIDATED.REPORT('OUTPUT','DEFAULT');</div></div>
+<div class="nav"><a href="../report-paragraph-output.html"><small>&larr; Back to</small><b>Paragraph output and the report end</b></a><a class="nx" href="report-end-order.html"><small>Next &rarr;</small><b>Report end order</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

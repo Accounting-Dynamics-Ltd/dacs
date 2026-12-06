@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report time changes - Report order and account identity - DACS services guide</title>
+<meta name="description" content="Move a row or give it a new identity for one report, without changing the chart.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../smartchart-order.html">&larr; Report order and account identity</a><span class="brand">Accounting Dynamics</span><h1>Report time changes</h1><p>Move a row or give it a new identity for one report, without changing the chart.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../smartchart-order.html"><b>Report order and account identity</b></a></p><p class="intro">A report can move a row or give it another identity for one run, without changing the chart - for example to show PIE excluded income retained in the capital section.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Regroup and move the row.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ORDER&#x27;,&#x27;691&#x27;,&#x27;LISTTYPE&#x27;,&#x27;PIE EXCLUDED INCOME RETAINED&#x27;,&#x27;C&#x27;,&#x27;CAPITALACCOUNT&#x27;,&#x27;CAPITAL&#x27;,&#x27;BALANCESHEET&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ORDER&#x27;,&#x27;691&#x27;,2,8,4);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('ORDER','691','LISTTYPE','PIE EXCLUDED INCOME RETAINED','C','CAPITALACCOUNT','CAPITAL','BALANCESHEET');
+TRIALBALANCE.CONSOLIDATED.REPORT('ORDER','691',2,8,4);</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ORDER&#x27;,&#x27;691&#x27;,&#x27;LISTTYPE&#x27;,&#x27;PIE EXCLUDED INCOME RETAINED&#x27;,&#x27;C&#x27;,&#x27;CAPITALACCOUNT&#x27;,&#x27;CAPITAL&#x27;,&#x27;BALANCESHEET&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ORDER&#x27;,&#x27;691&#x27;,2,8,4);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('ORDER','691','LISTTYPE','PIE EXCLUDED INCOME RETAINED','C','CAPITALACCOUNT','CAPITAL','BALANCESHEET');
+TRIALBALANCE.CONSOLIDATED.REPORT('ORDER','691',2,8,4);</div></div>
+<div class="nav"><a href="groups-of-entities.html"><small>&larr; Previous</small><b>Groups of entities</b></a><a class="nx" href="../smartchart-order.html"><small>Back to &rarr;</small><b>Report order and account identity</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

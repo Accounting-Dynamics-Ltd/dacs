@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart expressions - Trial balances - DACS services guide</title>
+<meta name="description" content="Calculate the chart&#x27;s expression rows from the balances.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../trial-balances.html">&larr; Trial balances</a><span class="brand">Accounting Dynamics</span><h1>Chart expressions</h1><p>Calculate the chart's expression rows from the balances.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../trial-balances.html"><b>Trial balances</b></a></p><p class="intro">The expression rows of the smart chart are calculated from the trial balance.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Calculate them.</p><div class="code" data-code="TRIALBALANCE.CALCEXPRESSIONS();"><button class="copy" type="button">Copy</button>TRIALBALANCE.CALCEXPRESSIONS();</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>See <a href="../smartchart/smartchart-totals.html">Totals, expressions and calculated rows</a>.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CALCEXPRESSIONS();"><button class="copy" type="button">Copy</button>TRIALBALANCE.CALCEXPRESSIONS();</div></div>
+<div class="nav"><a href="tax-adjusted-figures.html"><small>&larr; Previous</small><b>Tax adjusted figures</b></a><a class="nx" href="save-all.html"><small>Next &rarr;</small><b>Save all</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

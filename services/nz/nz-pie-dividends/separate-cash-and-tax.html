@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Separate CASH and TAX - PIE and dividend income - DACS services guide</title>
+<meta name="description" content="The cash figures stay gross; the tax free exclusion applies to the TAX column only.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../nz-pie-dividends.html">&larr; PIE and dividend income</a><span class="brand">Accounting Dynamics</span><h1>Separate CASH and TAX</h1><p>The cash figures stay gross; the tax free exclusion applies to the TAX column only.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../nz-pie-dividends.html"><b>PIE and dividend income</b></a></p><p class="intro">The CASH stream keeps what was banked. The tax free exclusion is a tax matter, so it is taken off in the TAX stream only.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Net profit: CASH -640.07, TAX -640.07.</p></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Less tax free excluded income: TAX 478.40 only.</p></div></div><div class="step"><div class="num">3</div><div class="sb"><p style="margin:6px 0">Net profit after adjustments: CASH -640.07, TAX -161.67.</p></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>The imputation credit, 62.87, reduces tax payable and is never added to taxable income.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LAYOUT&#x27;,&#x27;CASHTAX&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;EXCEL&#x27;,&#x27;2&#x27;,&#x27;2&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO2TRUSTDEMO','2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('LAYOUT','CASHTAX');
+TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','TRIALBALANCE','EXCEL','2','2');</div></div>
+<div class="nav"><a href="enter-the-parts.html"><small>&larr; Previous</small><b>Enter the parts</b></a><a class="nx" href="tax-free-reserve.html"><small>Next &rarr;</small><b>Tax free reserve</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

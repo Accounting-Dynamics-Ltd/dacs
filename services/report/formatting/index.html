@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report formatting - DACS services guide</title>
+<meta name="description" content="How every part of the entity report looks - and every way to change it.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Report formatting</h1><p>How every part of the entity report looks - and every way to change it.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <b>The entity report</b></p><p class="intro">The look of the entity report comes from four places: the <b>account styles</b> kept with each entity's smart chart; the <b>default styles of the report's own rows</b> - its totals and headings; <b>run time styles</b> given for one report; and the <b>paragraph formatting</b> of everything printed as paragraphs - notes, schedules, tax tables and, in paragraph mode, the statement itself.</p><p>Each entity keeps its own styles and number formats, so the entities of a group report can each look as their own charts say.</p></div>
+<div class="card"><h2>In this section</h2><div class="grid" style="padding:0"><a class="svc" href="fmt-account-styles.html"><b>Account styles</b><span>Colours, font and number format of each account, per entity.</span></a><a class="svc" href="fmt-report-rows.html"><b>Styles of the report&#x27;s own rows</b><span>Style rows of every report total, CASH and TAX.</span></a><a class="svc" href="fmt-headings.html"><b>Banner, titles and headings</b><span>Banner, entity title lines and column headings.</span></a><a class="svc" href="fmt-sections.html"><b>How each section looks</b><span>Titles, accounts and totals in each section of the statement.</span></a><a class="svc" href="fmt-numbers.html"><b>Number formats and pictures</b><span>Named pictures with a format for each application.</span></a><a class="svc" href="fmt-colours.html"><b>Colours</b><span>Colour names, Excel colour numbers and the 146 colour list.</span></a><a class="svc" href="fmt-paragraphs.html"><b>Paragraph and fragment formatting</b><span>Fragments, fonts and Excel properties: fills, borders, formats.</span></a><a class="svc" href="fmt-dividend-tables.html"><b>Dividend and PIE table formatting</b><span>The built-in look of the dividend and PIE tables.</span></a><a class="svc" href="fmt-body-paragraph-mode.html"><b>The statement in paragraph mode</b><span>The statement written as paragraphs, every style kept.</span></a><a class="svc" href="fmt-columns-and-sheet.html"><b>Column report fonts, widths and the page</b><span>Column fonts, automatic widths, wrapping and the A4 page.</span></a></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;181&#x27;);
+SMARTCHART.ACCOUNT.FONT.DEBIT(&#x27;GREEN&#x27;);
+SMARTCHART.ACCOUNT.FONT.PICTURE(&#x27;MONEY2&#x27;);
+SMARTCHART.SAVE();
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;STYLE&#x27;,&#x27;TOTALNETPROFIT&#x27;,&#x27;BOLD&#x27;,&#x27;1&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;,&#x27;BANNER&#x27;,&#x27;ABCDCODIVSGROUP 2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PAGE&#x27;,&#x27;A4L&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;EXCEL&#x27;,&#x27;2&#x27;,&#x27;2&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.SETPROPERTY('GET','181');
+SMARTCHART.ACCOUNT.FONT.DEBIT('GREEN');
+SMARTCHART.ACCOUNT.FONT.PICTURE('MONEY2');
+SMARTCHART.SAVE();
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO2TRUSTDEMO','2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('STYLE','TOTALNETPROFIT','BOLD','1');
+TRIALBALANCE.CONSOLIDATED.REPORT('TITLE','BANNER','ABCDCODIVSGROUP 2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('PAGE','A4L');
+TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','TRIALBALANCE','EXCEL','2','2');</div></div>
+<div class="nav"><a href="../report-excel.html"><small>&larr; Previous</small><b>Excel output</b></a><a class="nx" href="fmt-account-styles.html"><small>Next &rarr;</small><b>Account styles</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

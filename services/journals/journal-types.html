@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal types - Journals and journal types - DACS services guide</title>
+<meta name="description" content="Name a journal type and choose its trial balances: the default (for example CONSOLIDATED) and a named one (for example CASH).">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../journals.html">&larr; Journals and journal types</a><span class="brand">Accounting Dynamics</span><h1>Journal types</h1><p>Name a journal type and choose its trial balances: the default (for example CONSOLIDATED) and a named one (for example CASH).</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../journals.html"><b>Journals and journal types</b></a></p><p class="intro">A journal type names a kind of journal - a bank account, a broker account, general journals - and the two trial balances it posts to: a named trial balance such as CASH, and the default trial balance such as CONSOLIDATED.</p><p>Both must be given. With either one empty, the journal posts to one trial balance only.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Add the journal type.</p><div class="code" data-code="JOURNALTYPE.AddType(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);"><button class="copy" type="button">Copy</button>JOURNALTYPE.AddType('BNKCASHANZ','Bank Cash Anz','CASH','CONSOLIDATED');</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>The values are: type, description, named trial balance, default trial balance.</li><li>The entity's journal types are saved as &lt;entity name&gt; &lt;year&gt; JNLTYPES.XML.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="JOURNALTYPE.AddType(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);"><button class="copy" type="button">Copy</button>JOURNALTYPE.AddType('BNKCASHANZ','Bank Cash Anz','CASH','CONSOLIDATED');</div></div>
+<div class="nav"><a href="../journals.html"><small>&larr; Back to</small><b>Journals and journal types</b></a><a class="nx" href="statements.html"><small>Next &rarr;</small><b>Statements</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

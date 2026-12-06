@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paragraph sets - Report paragraphs and events - DACS services guide</title>
+<meta name="description" content="Make, load and save sets of paragraphs for an entity.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../report-paragraphs.html">&larr; Report paragraphs and events</a><span class="brand">Accounting Dynamics</span><h1>Paragraph sets</h1><p>Make, load and save sets of paragraphs for an entity.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../report-paragraphs.html"><b>Report paragraphs and events</b></a></p><p class="intro">A paragraph set is a script file in the entity's paragraphdocs folder. Each set holds paragraphs, and each paragraph holds fragments of text placed by row and column.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Make, load or save a set.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+PARAGRAPHMANAGER.LOADPARAGRAPHS(&#x27;NOTES&#x27;);
+PARAGRAPHMANAGER.NEWPARAGRAPHS(&#x27;NEWSET&#x27;);
+PARAGRAPHMANAGER.SAVEPARAGRAPHS();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+PARAGRAPHMANAGER.LOADPARAGRAPHS('NOTES');
+PARAGRAPHMANAGER.NEWPARAGRAPHS('NEWSET');
+PARAGRAPHMANAGER.SAVEPARAGRAPHS();</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">In the set's file, add paragraphs and fragments.</p><div class="code" data-code="paragraphset.excel.addparagraph(&#x27;CAPITALNOTE&#x27;, 1, 1);
+paragraphset.excel.addfragment(&#x27;CAPITALNOTE&#x27;, &#x27;Opening capital is set by script.&#x27;, 0, 10, 0, 0, 1, 1, 1, 0, 0);"><button class="copy" type="button">Copy</button>paragraphset.excel.addparagraph('CAPITALNOTE', 1, 1);
+paragraphset.excel.addfragment('CAPITALNOTE', 'Opening capital is set by script.', 0, 10, 0, 0, 1, 1, 1, 0, 0);</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+PARAGRAPHMANAGER.LOADPARAGRAPHS(&#x27;NOTES&#x27;);
+PARAGRAPHMANAGER.NEWPARAGRAPHS(&#x27;NEWSET&#x27;);
+PARAGRAPHMANAGER.SAVEPARAGRAPHS();
+paragraphset.excel.addparagraph(&#x27;CAPITALNOTE&#x27;, 1, 1);
+paragraphset.excel.addfragment(&#x27;CAPITALNOTE&#x27;, &#x27;Opening capital is set by script.&#x27;, 0, 10, 0, 0, 1, 1, 1, 0, 0);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+PARAGRAPHMANAGER.LOADPARAGRAPHS('NOTES');
+PARAGRAPHMANAGER.NEWPARAGRAPHS('NEWSET');
+PARAGRAPHMANAGER.SAVEPARAGRAPHS();
+paragraphset.excel.addparagraph('CAPITALNOTE', 1, 1);
+paragraphset.excel.addfragment('CAPITALNOTE', 'Opening capital is set by script.', 0, 10, 0, 0, 1, 1, 1, 0, 0);</div></div>
+<div class="nav"><a href="../report-paragraphs.html"><small>&larr; Back to</small><b>Report paragraphs and events</b></a><a class="nx" href="print-with-the-report.html"><small>Next &rarr;</small><b>Print with the report</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

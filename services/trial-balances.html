@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trial balances - DACS services guide</title>
+<meta name="description" content="Default, CASH, TAX and TAXFILED trial balances for every entity and year, kept side by side.">
+<link rel="stylesheet" href="../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Trial balances</h1><p>Default, CASH, TAX and TAXFILED trial balances for every entity and year, kept side by side.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <b>Trial balances</b></p><p class="intro">Each entity keeps several <b>trial balances</b> for a year, side by side: the <b>default</b> (consolidated) trial balance, the <b>CASH</b> trial balance, the <b>TAX</b> trial balance and <b>TAXFILED</b>, the figures of the tax return as filed.</p><p>Journals post to them as their journal type says. Opening balances and adjustments can be entered directly, and every balance can be read back for a report or a check.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="trial-balances/choose-a-trial-balance.html"><b>&#128202; Choose a trial balance</b><span>Work on the default, CASH, TAX or TAXFILED trial balance.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="trial-balances/opening-balances.html"><b>&#10133; Opening balances</b><span>Add an account and set its opening balance or any other figure.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="trial-balances/read-a-balance.html"><b>&#128269; Read a balance</b><span>Read any figure of any account: year to date, opening balance, tax, net, quantity and more.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="trial-balances/tax-adjusted-figures.html"><b>&#129518; Tax adjusted figures</b><span>Calculate the tax adjusted year to date figures, or reset them.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="trial-balances/chart-expressions.html"><b>&#10135; Chart expressions</b><span>Calculate the chart's expression rows from the balances.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="trial-balances/save-all.html"><b>&#128190; Save all</b><span>Save every trial balance of the entity at once.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="trial-balances/print-and-open.html"><b>&#128424; Print and open</b><span>Print the trial balance to Excel, or open the trial balance file.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card"><h2>Where to find it</h2><h3>In the entity window</h3><p>VIEW Financial Models: the finance model types, the account variables and their balances.</p><h3>Files</h3><p>&lt;entity name&gt; &lt;year&gt; TRIALBALANCEYTD.XML, CASH TRIALBALANCE.XML, TAX TRIALBALANCE.XML and TAXFILED TRIALBALANCE.XML in the entity's FINANCE MODELS folder.</p></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Fields: ENTITYIDNAME, ACCOUNTCODE, ACCOUNTDESCRIPTION, ACCOUNTTYPE, ACCOUNTYEAR, ACCOUNTDEBIT, ACCOUNTCREDIT, YTDCRDR, CONTRAYTD, YTDTAX, YTDNET, YTDQTY, OB, YTDOB, OBTAXFLD, YTDTAXFLD, YTDTAXFLDADJUST, YTDTAXFLDCOMPUTE.</li><li>Compare an account's YTDCRDR plus CONTRAYTD, not the two fields apart.</li><li>Save all the trial balances before loading another one into focus: loading reads it again from its file.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+TRIALBALANCE.LOAD(&#x27;CASH&#x27;,&#x27;SETFOCUS&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;500&#x27;,&#x27;Trust Capital&#x27;);
+TRIALBALANCE.GET(&#x27;500&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;500&#x27;,&#x27;OB&#x27;,&#x27;-1000&#x27;);
+TRIALBALANCE.GET(&#x27;680&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;680&#x27;,&#x27;OB&#x27;,&#x27;1000&#x27;);
+TRIALBALANCE.SAVE(&#x27;ALL&#x27;);
+x = TRIALBALANCE.GETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;680&#x27;,&#x27;YTDCRDR&#x27;,0);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+TRIALBALANCE.LOAD('CASH','SETFOCUS');
+TRIALBALANCE.ADD('ABCNO2TRUSTDEMO','2026','500','Trust Capital');
+TRIALBALANCE.GET('500');
+TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','500','OB','-1000');
+TRIALBALANCE.GET('680');
+TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','680','OB','1000');
+TRIALBALANCE.SAVE('ALL');
+x = TRIALBALANCE.GETBAL('ABCNO2TRUSTDEMO','2026','680','YTDCRDR',0);</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>TRIALBALANCE.LOAD(name, &#x27;SETFOCUS&#x27;)</code></td><td>Loads a trial balance - TRIALBALANCEYTD, CASH, TAX or TAXFILED - and puts it in focus.</td></tr><tr><td><code>TRIALBALANCE.ADD(entity, year, account, description[, type]) / ADDACCOUNT(...)</code></td><td>Adds an account when it is not there.</td></tr><tr><td><code>TRIALBALANCE.GET(account) / GETACCOUNT(account)</code></td><td>Puts an account in focus.</td></tr><tr><td><code>TRIALBALANCE.SETBAL(entity, year, account, field, value)</code></td><td>Sets a figure.</td></tr><tr><td><code>TRIALBALANCE.GETBAL(entity, year, account, field, 0)</code></td><td>Reads a figure.</td></tr><tr><td><code>TRIALBALANCE.SAVE(&#x27;ALL&#x27;) / SAVE()</code></td><td>Saves every trial balance, or the one in focus.</td></tr><tr><td><code>TRIALBALANCE.TAXADJUSTEDYTD() / RESET.TAXADJUSTEDYTD()</code></td><td>Calculates or resets the tax adjusted figures.</td></tr><tr><td><code>TRIALBALANCE.CALCEXPRESSIONS()</code></td><td>Calculates the chart expression rows.</td></tr><tr><td><code>TRIALBALANCE.DELETEONLOAD() / SHELLOPEN() / PRINT()</code></td><td>Clears on next load, opens the file, prints to Excel.</td></tr></table></details>
+<div class="nav"><a href="correcting-journals.html"><small>&larr; Previous</small><b>Correct and repost journals</b></a><a class="nx" href="worksheets.html"><small>Next &rarr;</small><b>Worksheet trial balances</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

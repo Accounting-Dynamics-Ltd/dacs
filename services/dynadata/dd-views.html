@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Views and joins - DACS services guide</title>
+<meta name="description" content="Join tables in a view - dynamic tables and the program&#x27;s own compiled files - and load it.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Views and joins</h1><p>Join tables in a view - dynamic tables and the program's own compiled files - and load it.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Dyna Data Group</b></a></p><p class="intro">A view is declared in VIEW text, one line per part separated by |: the primary table and its order, the fields projected, and each JOIN with its key and its own projected fields. The view is opened, loaded and closed.</p><p>A file compiled into the program can be linked into the dictionary as a table, and joined to dynamic tables in the same view.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="dd-views/join.html"><b>&#128279; Join</b><span>Join tables on a key, at any depth.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="dd-views/order.html"><b>&#8645; Order</b><span>Order the view.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="dd-views/linked-files.html"><b>&#128206; Linked files</b><span>Join a program's compiled file to a dynamic table.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.addview(&#x27;ORDVIEW&#x27;,&#x27;OrdView VIEW(CUSTOMER),ORDER(`+CUS:ID`)|PROJECT(CUS:ID,CUS:NAME)|JOIN(ORD:KEYCUST,CUS:ID)|PROJECT(ORD:ORDNO,ORD:AMOUNT)|END|END&#x27;);
+dynadict.openview(&#x27;ORDVIEW&#x27;);
+dynadict.viewload(&#x27;ORDVIEW&#x27;);
+dynadict.closeview(&#x27;ORDVIEW&#x27;);"><button class="copy" type="button">Copy</button>dynadict.addview('ORDVIEW','OrdView VIEW(CUSTOMER),ORDER(`+CUS:ID`)|PROJECT(CUS:ID,CUS:NAME)|JOIN(ORD:KEYCUST,CUS:ID)|PROJECT(ORD:ORDNO,ORD:AMOUNT)|END|END');
+dynadict.openview('ORDVIEW');
+dynadict.viewload('ORDVIEW');
+dynadict.closeview('ORDVIEW');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>dynadict.addview(name, &#x27;VIEW text with | between lines&#x27;)</code></td><td>Declare.</td></tr><tr><td><code>dynadict.openview / viewload / closeview(name)</code></td><td>Use.</td></tr></table></details>
+<div class="nav"><a href="dd-sql.html"><small>&larr; Previous</small><b>SQL connections</b></a><a class="nx" href="dd-queues.html"><small>Next &rarr;</small><b>Queues and loading</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

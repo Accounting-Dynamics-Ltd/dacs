@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Current and non-current - Account types and report sections - DACS services guide</title>
+<meta name="description" content="Current assets and current liabilities print in their own sections.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../smartchart-account-types.html">&larr; Account types and report sections</a><span class="brand">Accounting Dynamics</span><h1>Current and non-current</h1><p>Current assets and current liabilities print in their own sections.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../smartchart-account-types.html"><b>Account types and report sections</b></a></p><p class="intro">AC and LC mark current assets and current liabilities, which print in their own sections and totals.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">A current asset.</p><div class="code" data-code="SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;AC&#x27;,&#x27;SumTo&#x27;,&#x27;TOTALCURRENTASSETS&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.SETPROPERTY('ASSIGN','AccountType','AC','SumTo','TOTALCURRENTASSETS');</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">A current liability.</p><div class="code" data-code="SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;LC&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.SETPROPERTY('ASSIGN','AccountType','LC');</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;AC&#x27;,&#x27;SumTo&#x27;,&#x27;TOTALCURRENTASSETS&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;LC&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.SETPROPERTY('ASSIGN','AccountType','AC','SumTo','TOTALCURRENTASSETS');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','LC');</div></div>
+<div class="nav"><a href="statements-from-the-chart.html"><small>&larr; Previous</small><b>Statements from the chart</b></a><a class="nx" href="tax-reconciliation.html"><small>Next &rarr;</small><b>Tax reconciliation</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

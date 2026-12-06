@@ -2,13 +2,19 @@
 
 **Read the guide:** https://accounting-dynamics-ltd.github.io/dacs/
 
-DACS, the **Document Automation Accounting Service**, is a journal modelling solution automated by scripts. It reads source documents such as bank statements and broker journals from Excel workbooks, posts them to an entity's accounts, and builds the trial balances, reports and New Zealand tax figures from them.
+DACS, the **Document Automation Accounting Service**, is a general purpose financial entity modelling solution for companies, trusts, individuals and groups, in any country. Its smart chart holds the rules of each entity, its journals post every source document to as many trial balances as the entity needs, and its entity report prints group statements with cash and tax views. DACS is fully automated: every feature can be driven from outside by AI running commands, with no one at the mouse.
 
 ## What's in the guide
 
-- **Imports and journals**: import bank statements and journals from Excel; check, correct and repost them
-- **Trial balances and reports**: the multi entity report, its layout, printable page and Excel input
-- **New Zealand tax add-in**: nztaxledger, nztaxstatements, nztaxpaymentschedule, nzimputation, nzgrouptaxledger and nztaxfiled
+- **Working in DACS**: what makes DACS different, the entity window, entities and years, plug and play add-ins, running DACS automatically
+- **The financial entity model**: the smart chart and every group of its properties, journals, Excel data sources, imports, automatic journals and corrections
+- **Trial balances**: default, CASH, TAX and TAXFILED trial balances and worksheets
+- **The entity report**: executive summary, statement model, cash and tax, layouts, events, paragraphs, Excel output and report formatting
+- **Dyna Data Group**: enterprise databases from MS SQL Server to Oracle, reached at run time
+- **Country modules - New Zealand**: IR10, PIE and dividends, tax statements, payment schedules, imputation and group tax
+- **Tax applications**: UTCP, the Universal Tax Calculator Processor, and the Tax AI Co Pilot
+
+Every page ends with an "Automate it" script example.
 
 DACS scripts are UBS scripts. The script language and the general services are described in the [UBS Services Guide](https://quantum-dynamics-ltd.github.io/iubss/).
 

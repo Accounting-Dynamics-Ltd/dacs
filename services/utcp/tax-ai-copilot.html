@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tax AI Co Pilot - DACS services guide</title>
+<meta name="description" content="From the entity&#x27;s trial balance to the tax return: map, calculate, transfer - with AI proposing the map.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Tax AI Co Pilot</h1><p>From the entity's trial balance to the tax return: map, calculate, transfer - with AI proposing the map.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>UTCP - Universal Tax Calculator Processor</b></a></p><p class="intro">The <b>Tax AI Co Pilot</b> moves an entity's figures from DACS into the UTCP tax return. It reads the entity's trial balance and smart chart, maps each account and value to the item of the tax form it belongs to, calculates, and transfers the result into the UTCP entity data, where the return is calculated.</p><p>AI bindable services propose the map: each account is classified for its tax form item by an AI model - a local model on the computer or a hosted service - and the proposal is checked against the form's items before it is used. The whole Co Pilot - wizard steps included - runs from commands, so a run needs no one at the mouse and closes itself when its work is complete.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="tax-ai-copilot/a-four-step-wizard.html"><b>&#129517; A four step wizard</b><span>Entity, form map, assign accounts, calculate and transfer.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="tax-ai-copilot/ai-proposed-mapping.html"><b>&#129302; AI proposed mapping</b><span>An AI model suggests the form item for each account and value; you accept or change it.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="tax-ai-copilot/form-items-from-utcp.html"><b>&#128279; Form items from UTCP</b><span>The items to map to are read from the UTCP template of the form.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="tax-ai-copilot/reconciliation.html"><b>&#9989; Reconciliation</b><span>The totals are reconciled, and an unmapped balance gives a warning or stops the transfer.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="tax-ai-copilot/copy-a-map.html"><b>&#128203; Copy a map</b><span>Copy the map of one entity or year to another.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="tax-ai-copilot/exclude.html"><b>&#128683; Exclude</b><span>Tick an account to leave it out of the map.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card"><h2>Where to find it</h2><h3>Proven so far</h3><p>The whole path works for ABC NO 3 COY LTD 2026, New Zealand IR4: DACS data, form map, calculate, transfer, UTCP entity data, return calculated.</p><h3>In development</h3><p>The accuracy of AI proposed mappings is being measured; a small model variant and proposed rows are next.</p></div>
+<div class="card note"><h2>Good to know</h2><ul><li>The AI service is off by default and is switched on per installation.</li><li>The UTCP runs inside the Co Pilot as an add-in.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="taxcopilot.addin(&#x27;CLA&#x27;,&#x27;utcp&#x27;,&#x27;&lt;UTCP folder&gt;&#x27;);
+aitaxcopilot.service = 1;
+map.loadformitems(&#x27;&lt;templates folder&gt;&#x27;);
+taxaicopilot.stopunmapped(1);
+taxaicopilot.check();
+taxaicopilot.checkreport();"><button class="copy" type="button">Copy</button>taxcopilot.addin('CLA','utcp','&lt;UTCP folder&gt;');
+aitaxcopilot.service = 1;
+map.loadformitems('&lt;templates folder&gt;');
+taxaicopilot.stopunmapped(1);
+taxaicopilot.check();
+taxaicopilot.checkreport();</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>taxcopilot.addin(&#x27;CLA&#x27;,&#x27;utcp&#x27;, folder)</code></td><td>Loads the UTCP inside the Co Pilot.</td></tr><tr><td><code>taxaicopilot.check() / checkreport() / stopunmapped(n)</code></td><td>Reconciles and controls unmapped balances.</td></tr><tr><td><code>map.copyfrom(folder, file)</code></td><td>Copies a map.</td></tr><tr><td><code>map.loadformitems(folder)</code></td><td>Reads the form items from the UTCP template.</td></tr><tr><td><code>aitaxcopilot.service = 1</code></td><td>Switches the AI service on; the setting is saved.</td></tr></table></details>
+<div class="nav"><a href="utcp-countries.html"><small>&larr; Previous</small><b>Countries and example returns</b></a><span></span></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

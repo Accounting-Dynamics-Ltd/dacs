@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Titles - Titles, order, styles and conditions - DACS services guide</title>
+<meta name="description" content="Banner, report title and column titles.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../report-presentation.html">&larr; Titles, order, styles and conditions</a><span class="brand">Accounting Dynamics</span><h1>Titles</h1><p>Banner, report title and column titles.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../report-presentation.html"><b>Titles, order, styles and conditions</b></a></p><p class="intro">The banner, the report title and the CASH, TAX and YTD column titles. A title not set keeps its standard text; entity names come from the entities and title rows from the chart.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Set the titles.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;,&#x27;BANNER&#x27;,&#x27;ABC NO 2 TRUST Title Test Banner&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;,&#x27;REPORT&#x27;,&#x27;Title Test Trial Balance&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;,&#x27;CASH&#x27;,&#x27;Cash Basis&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;,&#x27;TAX&#x27;,&#x27;Tax Basis&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('TITLE','BANNER','ABC NO 2 TRUST Title Test Banner');
+TRIALBALANCE.CONSOLIDATED.REPORT('TITLE','REPORT','Title Test Trial Balance');
+TRIALBALANCE.CONSOLIDATED.REPORT('TITLE','CASH','Cash Basis');
+TRIALBALANCE.CONSOLIDATED.REPORT('TITLE','TAX','Tax Basis');</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;,&#x27;BANNER&#x27;,&#x27;ABC NO 2 TRUST Title Test Banner&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;,&#x27;REPORT&#x27;,&#x27;Title Test Trial Balance&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;,&#x27;CASH&#x27;,&#x27;Cash Basis&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;,&#x27;TAX&#x27;,&#x27;Tax Basis&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('TITLE','BANNER','ABC NO 2 TRUST Title Test Banner');
+TRIALBALANCE.CONSOLIDATED.REPORT('TITLE','REPORT','Title Test Trial Balance');
+TRIALBALANCE.CONSOLIDATED.REPORT('TITLE','CASH','Cash Basis');
+TRIALBALANCE.CONSOLIDATED.REPORT('TITLE','TAX','Tax Basis');</div></div>
+<div class="nav"><a href="../report-presentation.html"><small>&larr; Back to</small><b>Titles, order, styles and conditions</b></a><a class="nx" href="move-or-regroup-a-row.html"><small>Next &rarr;</small><b>Move or regroup a row</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

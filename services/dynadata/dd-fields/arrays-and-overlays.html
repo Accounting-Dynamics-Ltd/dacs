@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrays and overlays - Field types and declarations - DACS services guide</title>
+<meta name="description" content="SHORT,DIM(3); BYTE,DIM(2,4); LONG,OVER(ID).">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../dd-fields.html">&larr; Field types and declarations</a><span class="brand">Accounting Dynamics</span><h1>Arrays and overlays</h1><p>SHORT,DIM(3); BYTE,DIM(2,4); LONG,OVER(ID).</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../dd-fields.html"><b>Field types and declarations</b></a></p><p class="intro">Arrays of one or more dimensions, and fields that overlay another.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Arrays and overlay.</p><div class="code" data-code="dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;SCORES&#x27;,&#x27;SHORT,DIM(3)&#x27;);
+dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;GRID&#x27;,&#x27;BYTE,DIM(2,4)&#x27;);
+dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;STAMP&#x27;,&#x27;LONG,OVER(ID)&#x27;);"><button class="copy" type="button">Copy</button>dynadict.adddbfield('WIDE','SCORES','SHORT,DIM(3)');
+dynadict.adddbfield('WIDE','GRID','BYTE,DIM(2,4)');
+dynadict.adddbfield('WIDE','STAMP','LONG,OVER(ID)');</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;SCORES&#x27;,&#x27;SHORT,DIM(3)&#x27;);
+dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;GRID&#x27;,&#x27;BYTE,DIM(2,4)&#x27;);
+dynadict.adddbfield(&#x27;WIDE&#x27;,&#x27;STAMP&#x27;,&#x27;LONG,OVER(ID)&#x27;);"><button class="copy" type="button">Copy</button>dynadict.adddbfield('WIDE','SCORES','SHORT,DIM(3)');
+dynadict.adddbfield('WIDE','GRID','BYTE,DIM(2,4)');
+dynadict.adddbfield('WIDE','STAMP','LONG,OVER(ID)');</div></div>
+<div class="nav"><a href="strings.html"><small>&larr; Previous</small><b>Strings</b></a><a class="nx" href="names-and-dates.html"><small>Next &rarr;</small><b>Names and dates</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

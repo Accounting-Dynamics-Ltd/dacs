@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document form - The DACS entity window - DACS services guide</title>
+<meta name="description" content="The Document Form tab shows a document&#x27;s entry in the register: entity, year, service, action, name, path, script, status, the Auto Office Close setting and the event number.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../entity-window.html">&larr; The DACS entity window</a><span class="brand">Accounting Dynamics</span><h1>Document form</h1><p>The <b>Document Form</b> tab shows a document's entry in the register: entity, year, service, action, name, path, script, status, the Auto Office Close setting and the event number.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../entity-window.html"><b>The DACS entity window</b></a></p><p class="intro">The <b>Document Form</b> tab shows the register entry of the document in focus, field by field.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Select a document in the list.</p></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Open the Document Form tab. The fields are: Entity ID, Entity Name, Entity Year, Service, Document Action, Document Name, Entity Document Path, Document Script, Document Status, Auto Office Close and Events ID.</p></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Events ID is the event that runs the document. For an Excel workbook it is the event that opens Excel and runs the import.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="row = guidacdacsdocs.GETKEYVALUE(&#x27;EntityID,EntityYearNo,DocService,DocName&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;DACSDOCUMENT&#x27;,&#x27;ABCNO3COYDEMO Entity Smartchart 2026 Setup.txt&#x27;);
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Bring the document into the form&#x27;));
+{ LISTFolderDACSEntityScripts.controlevent(row,&#x27;NEWSELECTION&#x27;); };"><button class="copy" type="button">Copy</button>row = guidacdacsdocs.GETKEYVALUE('EntityID,EntityYearNo,DocService,DocName','ABCNO3COYDEMO','2026','DACSDOCUMENT','ABCNO3COYDEMO Entity Smartchart 2026 Setup.txt');
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Bring the document into the form'));
+{ LISTFolderDACSEntityScripts.controlevent(row,'NEWSELECTION'); };</div></div>
+<div class="nav"><a href="macros.html"><small>&larr; Previous</small><b>Macros</b></a><a class="nx" href="finance-model-views.html"><small>Next &rarr;</small><b>Finance model views</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

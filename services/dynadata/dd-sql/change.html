@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change - SQL connections - DACS services guide</title>
+<meta name="description" content="INSERT, UPDATE and DELETE.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../dd-sql.html">&larr; SQL connections</a><span class="brand">Accounting Dynamics</span><h1>Change</h1><p>INSERT, UPDATE and DELETE.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../dd-sql.html"><b>SQL connections</b></a></p><p class="intro">INSERT, UPDATE and DELETE run with sqlexec. Write a backtick where SQL needs a single quote.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Insert and delete.</p><div class="code" data-code="dynadict.sqlexec(&#x27;TESTDB&#x27;,&#x27;INSERT INTO CUSTOMER (ID,NAME,BALANCE) VALUES (9,`Temp`,1)&#x27;);
+dynadict.sqlexec(&#x27;TESTDB&#x27;,&#x27;DELETE FROM CUSTOMER WHERE ID = 9&#x27;);
+dynadict.sqldisconnect(&#x27;TESTDB&#x27;);"><button class="copy" type="button">Copy</button>dynadict.sqlexec('TESTDB','INSERT INTO CUSTOMER (ID,NAME,BALANCE) VALUES (9,`Temp`,1)');
+dynadict.sqlexec('TESTDB','DELETE FROM CUSTOMER WHERE ID = 9');
+dynadict.sqldisconnect('TESTDB');</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.sqlexec(&#x27;TESTDB&#x27;,&#x27;INSERT INTO CUSTOMER (ID,NAME,BALANCE) VALUES (9,`Temp`,1)&#x27;);
+dynadict.sqlexec(&#x27;TESTDB&#x27;,&#x27;DELETE FROM CUSTOMER WHERE ID = 9&#x27;);
+dynadict.sqldisconnect(&#x27;TESTDB&#x27;);"><button class="copy" type="button">Copy</button>dynadict.sqlexec('TESTDB','INSERT INTO CUSTOMER (ID,NAME,BALANCE) VALUES (9,`Temp`,1)');
+dynadict.sqlexec('TESTDB','DELETE FROM CUSTOMER WHERE ID = 9');
+dynadict.sqldisconnect('TESTDB');</div></div>
+<div class="nav"><a href="ask.html"><small>&larr; Previous</small><b>Ask</b></a><a class="nx" href="../dd-sql.html"><small>Back to &rarr;</small><b>SQL connections</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

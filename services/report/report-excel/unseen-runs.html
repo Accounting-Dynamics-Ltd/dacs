@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unseen runs - Excel output - DACS services guide</title>
+<meta name="description" content="Excel hidden while printing, and no input taken.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../report-excel.html">&larr; Excel output</a><span class="brand">Accounting Dynamics</span><h1>Unseen runs</h1><p>Excel hidden while printing, and no input taken.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../report-excel.html"><b>Excel output</b></a></p><p class="intro">Excel can be hidden while the report prints, and kept from taking mouse or keyboard input. With the application's MS Office service bound and its window hidden, no Office window shows at all.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Hide everything.</p><div class="code" data-code="DACS.OFFICEWALLPAPER(&#x27;HIDE&#x27;);
+DACS.MSOFFICESERVICEBOUND();
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;EXCEL&#x27;,&#x27;VISIBLE&#x27;,&#x27;HIDDEN&#x27;);"><button class="copy" type="button">Copy</button>DACS.OFFICEWALLPAPER('HIDE');
+DACS.MSOFFICESERVICEBOUND();
+TRIALBALANCE.CONSOLIDATED.REPORT('EXCEL','VISIBLE','HIDDEN');</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Print, save, close, then view.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;EXCEL&#x27;,&#x27;2&#x27;,&#x27;2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;SAVE&#x27;,&#x27;&lt;file&gt;.xlsx&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;CLOSE&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;VIEW&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','TRIALBALANCE','EXCEL','2','2');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','SAVE','&lt;file&gt;.xlsx');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','CLOSE');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','VIEW');</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="DACS.OFFICEWALLPAPER(&#x27;HIDE&#x27;);
+DACS.MSOFFICESERVICEBOUND();
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;EXCEL&#x27;,&#x27;VISIBLE&#x27;,&#x27;HIDDEN&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;EXCEL&#x27;,&#x27;2&#x27;,&#x27;2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;SAVE&#x27;,&#x27;&lt;file&gt;.xlsx&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;CLOSE&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;VIEW&#x27;);"><button class="copy" type="button">Copy</button>DACS.OFFICEWALLPAPER('HIDE');
+DACS.MSOFFICESERVICEBOUND();
+TRIALBALANCE.CONSOLIDATED.REPORT('EXCEL','VISIBLE','HIDDEN');
+TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','TRIALBALANCE','EXCEL','2','2');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','SAVE','&lt;file&gt;.xlsx');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','CLOSE');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','VIEW');</div></div>
+<div class="nav"><a href="printable-page.html"><small>&larr; Previous</small><b>Printable page</b></a><a class="nx" href="save-close-and-view.html"><small>Next &rarr;</small><b>Save, close and view</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

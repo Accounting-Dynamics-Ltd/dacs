@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statements from the chart - Account types and report sections - DACS services guide</title>
+<meta name="description" content="Profit and loss, balance sheet, capital and tax reconciliation sections are formed from the account types.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../smartchart-account-types.html">&larr; Account types and report sections</a><span class="brand">Accounting Dynamics</span><h1>Statements from the chart</h1><p>Profit and loss, balance sheet, capital and tax reconciliation sections are formed from the account types.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../smartchart-account-types.html"><b>Account types and report sections</b></a></p><p class="intro">The report places each account in the section of its type: P in profit and loss, R in retained earnings, C in capital, A and AC in assets, L and LC in liabilities. The order of sections, and of accounts within them, comes from the account order.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Give each account its type.</p><div class="code" data-code="SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;305&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.SETPROPERTY('GET','305');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P');</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Print the report; each section is formed from its accounts.</p></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>See <a href="../smartchart-order.html">Report order and account identity</a>.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;305&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.SETPROPERTY('GET','305');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P');</div></div>
+<div class="nav"><a href="../smartchart-account-types.html"><small>&larr; Back to</small><b>Account types and report sections</b></a><a class="nx" href="current-and-non-current.html"><small>Next &rarr;</small><b>Current and non-current</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

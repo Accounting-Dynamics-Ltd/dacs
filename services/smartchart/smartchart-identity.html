@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descriptions, banking and links - DACS services guide</title>
+<meta name="description" content="Alternative names, bank and contra accounts, transfers, tags and links to the GUI.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Descriptions, banking and links</h1><p>Alternative names, bank and contra accounts, transfers, tags and links to the GUI.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>The smart chart</b></a></p><p class="intro">Besides its code and description, an account can hold alternative descriptions - including one for requests from outside DACS, such as an AI assistant - and a description for the tax return.</p><p>Bank and finance accounts are marked as such, so they act as the automatic contra account of their journals. Accounts can carry a transfer, a unique tag, a trial balance section and GUI properties for the windows that show them.</p></div>
+<div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>Accountcode, Description</code></td><td>text</td><td>The code and description.</td></tr><tr><td><code>Descriptions, DescriptionsAlias, DescriptionTaxAlias</code></td><td>text</td><td>Alternative description, a description for outside requests, and the tax filed description.</td></tr><tr><td><code>BankAccountId, BankAccountIDNumber</code></td><td>flag, id</td><td>A bank or finance account and its number; it is the automatic contra account.</td></tr><tr><td><code>AccountTransfer, AccountTransferEvent</code></td><td>account, event</td><td>A transfer to another account and when it happens.</td></tr><tr><td><code>TagID</code></td><td>text</td><td>A unique tag.</td></tr><tr><td><code>TBSection</code></td><td>text</td><td>The trial balance section.</td></tr><tr><td><code>GuiPropertyExpressions, GuiPropertyContainer, GuiPropertyContainerType</code></td><td>script, id, type</td><td>Properties applied to the window control that shows the account.</td></tr><tr><td><code>IDNO, LinkedTransIdPrimaryIDNo, StatusInformation, Balances, YTDOB</code></td><td>set by DACS</td><td>Record number, linked transaction, status, balances present, opening balance for the year.</td></tr><tr><td><code>SubMaster</code></td><td>-</td><td>Not used.</td></tr></table></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="smartchart-identity/ready-for-ai.html"><b>&#129302; Ready for AI</b><span>Give an account a plain description for an assistant or another system.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="smartchart-identity/automatic-contra.html"><b>&#127974; Automatic contra</b><span>A bank account takes the other side of its journals.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="smartchart-identity/linked-to-the-window.html"><b>&#128421; Linked to the window</b><span>An account can set the properties of the control that shows it.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;302&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;DescriptionsAlias&#x27;,&#x27;Bank fees and charges&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;680&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;BankAccountId&#x27;,&#x27;1&#x27;);
+SMARTCHART.SAVE();"><button class="copy" type="button">Copy</button>SMARTCHART.SETPROPERTY('GET','302');
+SMARTCHART.SETPROPERTY('ASSIGN','DescriptionsAlias','Bank fees and charges');
+SMARTCHART.SETPROPERTY('GET','680');
+SMARTCHART.SETPROPERTY('ASSIGN','BankAccountId','1');
+SMARTCHART.SAVE();</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;, property, value, ...)</code></td><td>Sets any of these properties.</td></tr></table></details>
+<div class="nav"><a href="smartchart-notes.html"><small>&larr; Previous</small><b>Notes, paragraphs and actions</b></a><a class="nx" href="smartchart-reference.html"><small>Next &rarr;</small><b>All smart chart properties</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

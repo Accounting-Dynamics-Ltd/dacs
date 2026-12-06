@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print when needed - Printing rules and conditions - DACS services guide</title>
+<meta name="description" content="Print the tax reconciliation title only when there is a tax reconciliation.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../smartchart-report-control.html">&larr; Printing rules and conditions</a><span class="brand">Accounting Dynamics</span><h1>Print when needed</h1><p>Print the tax reconciliation title only when there is a tax reconciliation.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../smartchart-report-control.html"><b>Printing rules and conditions</b></a></p><p class="intro">A parent row - such as a title - can print only when its child row is not zero.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Pair the child total with the parent title for a report.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;REPORTCONDITIONVAR&#x27;,&#x27;TOTALTAXRECONCILIATION&#x27;,&#x27;TAXRECONTITLE&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('REPORTCONDITIONVAR','TOTALTAXRECONCILIATION','TAXRECONTITLE');</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Or for one entity and year.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;REPORTCONDITIONVAR&#x27;,&#x27;TOTALTAXRECONCILIATION&#x27;,&#x27;TAXRECONTITLE&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('REPORTCONDITIONVAR','TOTALTAXRECONCILIATION','TAXRECONTITLE','ABCNO2TRUSTDEMO','2026');</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;REPORTCONDITIONVAR&#x27;,&#x27;TOTALTAXRECONCILIATION&#x27;,&#x27;TAXRECONTITLE&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;REPORTCONDITIONVAR&#x27;,&#x27;TOTALTAXRECONCILIATION&#x27;,&#x27;TAXRECONTITLE&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('REPORTCONDITIONVAR','TOTALTAXRECONCILIATION','TAXRECONTITLE');
+TRIALBALANCE.CONSOLIDATED.REPORT('REPORTCONDITIONVAR','TOTALTAXRECONCILIATION','TAXRECONTITLE','ABCNO2TRUSTDEMO','2026');</div></div>
+<div class="nav"><a href="keep-out.html"><small>&larr; Previous</small><b>Keep out</b></a><a class="nx" href="conditional-wording.html"><small>Next &rarr;</small><b>Conditional wording</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create an entity - Entities and years - DACS services guide</title>
+<meta name="description" content="Give the entity its code, name, group and year. DACS creates its folders.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../entities-and-years.html">&larr; Entities and years</a><span class="brand">Accounting Dynamics</span><h1>Create an entity</h1><p>Give the entity its code, name, group and year. DACS creates its folders.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../entities-and-years.html"><b>Entities and years</b></a></p><p class="intro">Creating an entity gives it its code, name and group for a year, and creates its folders.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Create the entity.</p><div class="code" data-code="FINANCIALFOLDER.CREATEENTITY(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;,&#x27;ABCDCODIVSGROUP&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.CREATEENTITY('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026','ABCDCODIVSGROUP');</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Open it.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');</div></div></div><div class="step"><div class="num">3</div><div class="sb"><p style="margin:6px 0">Build its smart chart - normally in the same setup document.</p><div class="code" data-code="SMARTCHART.ADD(&#x27;680&#x27;,&#x27;Bank ANZ Account Cheque&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.ADD('680','Bank ANZ Account Cheque');</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>The values are: code, name, group, year, group folder.</li><li>Keep the create and open lines at the top of the entity's chart setup document, so the entity can always be rebuilt the same way.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.CREATEENTITY(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;,&#x27;ABCDCODIVSGROUP&#x27;);
+FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+SMARTCHART.ADD(&#x27;680&#x27;,&#x27;Bank ANZ Account Cheque&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.CREATEENTITY('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026','ABCDCODIVSGROUP');
+FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+SMARTCHART.ADD('680','Bank ANZ Account Cheque');</div></div>
+<div class="nav"><a href="../entities-and-years.html"><small>&larr; Back to</small><b>Entities and years</b></a><a class="nx" href="open-an-entity-for-a-year.html"><small>Next &rarr;</small><b>Open an entity for a year</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

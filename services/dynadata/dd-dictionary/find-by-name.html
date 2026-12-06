@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find by name - The data dictionary - DACS services guide</title>
+<meta name="description" content="table(name), or simply dynadict.&amp;lt;name&amp;gt;, answers the object.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../dd-dictionary.html">&larr; The data dictionary</a><span class="brand">Accounting Dynamics</span><h1>Find by name</h1><p>table(name), or simply dynadict.&lt;name&gt;, answers the object.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../dd-dictionary.html"><b>The data dictionary</b></a></p><p class="intro">A table, view, queue or SQL connection answers by its name, either through table(name) or as a member of the dictionary.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Two ways to the same table.</p><div class="code" data-code="c = dynadict.table(&#x27;CUSTOMER&#x27;);
+r = dynadict.customer.records + 0;"><button class="copy" type="button">Copy</button>c = dynadict.table('CUSTOMER');
+r = dynadict.customer.records + 0;</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="c = dynadict.table(&#x27;CUSTOMER&#x27;);
+r = dynadict.customer.records + 0;"><button class="copy" type="button">Copy</button>c = dynadict.table('CUSTOMER');
+r = dynadict.customer.records + 0;</div></div>
+<div class="nav"><a href="list-the-tables.html"><small>&larr; Previous</small><b>List the tables</b></a><a class="nx" href="log.html"><small>Next &rarr;</small><b>Log</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

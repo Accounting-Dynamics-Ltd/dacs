@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GROUP(name) and LIKE(name) - Named structures and references - DACS services guide</title>
+<meta name="description" content="Fields shaped by a named structure.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../dd-structures.html">&larr; Named structures and references</a><span class="brand">Accounting Dynamics</span><h1>GROUP(name) and LIKE(name)</h1><p>Fields shaped by a named structure.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../dd-structures.html"><b>Named structures and references</b></a></p><p class="intro">A field written GROUP(name). or LIKE(name) takes the shape of a named structure.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Shape ORDERS fields by LOADQUE.</p><div class="code" data-code="dynadict.tableload(&#x27;CUSTOMER&#x27;,&#x27;&#x27;);
+dynadict.addtable(&#x27;ORDERS&#x27;,&#x27;ORD&#x27;,&#x27;TOPSPEED&#x27;,&#x27;orders80.tps&#x27;);
+dynadict.adddbfield(&#x27;ORDERS&#x27;,&#x27;ORDNO&#x27;,&#x27;LONG&#x27;);
+dynadict.adddbfield(&#x27;ORDERS&#x27;,&#x27;BUYER&#x27;,&#x27;GROUP(LOADQUE).&#x27;);
+dynadict.adddbfield(&#x27;ORDERS&#x27;,&#x27;COPY&#x27;,&#x27;LIKE(LOADQUE)&#x27;);
+dynadict.createtable(&#x27;ORDERS&#x27;);"><button class="copy" type="button">Copy</button>dynadict.tableload('CUSTOMER','');
+dynadict.addtable('ORDERS','ORD','TOPSPEED','orders80.tps');
+dynadict.adddbfield('ORDERS','ORDNO','LONG');
+dynadict.adddbfield('ORDERS','BUYER','GROUP(LOADQUE).');
+dynadict.adddbfield('ORDERS','COPY','LIKE(LOADQUE)');
+dynadict.createtable('ORDERS');</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>A named structure is also a script member: dynadict.loadque.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.tableload(&#x27;CUSTOMER&#x27;,&#x27;&#x27;);
+dynadict.addtable(&#x27;ORDERS&#x27;,&#x27;ORD&#x27;,&#x27;TOPSPEED&#x27;,&#x27;orders80.tps&#x27;);
+dynadict.adddbfield(&#x27;ORDERS&#x27;,&#x27;ORDNO&#x27;,&#x27;LONG&#x27;);
+dynadict.adddbfield(&#x27;ORDERS&#x27;,&#x27;BUYER&#x27;,&#x27;GROUP(LOADQUE).&#x27;);
+dynadict.adddbfield(&#x27;ORDERS&#x27;,&#x27;COPY&#x27;,&#x27;LIKE(LOADQUE)&#x27;);
+dynadict.createtable(&#x27;ORDERS&#x27;);"><button class="copy" type="button">Copy</button>dynadict.tableload('CUSTOMER','');
+dynadict.addtable('ORDERS','ORD','TOPSPEED','orders80.tps');
+dynadict.adddbfield('ORDERS','ORDNO','LONG');
+dynadict.adddbfield('ORDERS','BUYER','GROUP(LOADQUE).');
+dynadict.adddbfield('ORDERS','COPY','LIKE(LOADQUE)');
+dynadict.createtable('ORDERS');</div></div>
+<div class="nav"><a href="../dd-structures.html"><small>&larr; Back to</small><b>Named structures and references</b></a><a class="nx" href="references.html"><small>Next &rarr;</small><b>References</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

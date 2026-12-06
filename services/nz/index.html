@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Zealand - DACS services guide</title>
+<meta name="description" content="The New Zealand module: tax forms, dividends and PIE income, imputation and group tax.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>New Zealand</h1><p>The New Zealand module: tax forms, dividends and PIE income, imputation and group tax.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <b>Country modules - New Zealand</b></p><p class="intro">DACS is built for any country. The rules of a country - its tax forms, its kinds of income and its tax calculations - come as a <b>country module</b> that plugs into the same chart, journals and reports.</p><p>The New Zealand module provides the IR10 financial statements summary, PIE and dividend income, tax statements and payment schedules, imputation credit accounts, group tax ledgers and the tax return as filed.</p></div>
+<div class="card"><h2>In this section</h2><div class="grid" style="padding:0"><a class="svc" href="nz-pie-dividends.html"><b>PIE and dividend income</b><span>One dividend advice seen as cash, gross, taxable and excluded income.</span></a><a class="svc" href="nz-ir10.html"><b>IR10 financial statements summary</b><span>Map the chart to the IR10 lines once; DACS fills in the form.</span></a><a class="svc" href="tax-addin.html"><b>The tax add-in</b><span>The New Zealand tax services and what they have in common.</span></a><a class="svc" href="nztaxledger.html"><b>nztaxledger</b><span>Load the tax add-in and create the tax services.</span></a><a class="svc" href="nztaxstatements.html"><b>nztaxstatements</b><span>The tax income statement of a return, for each entity and year, and consolidated.</span></a><a class="svc" href="nztaxpaymentschedule.html"><b>nztaxpaymentschedule</b><span>The Payment Schedule table of a return.</span></a><a class="svc" href="nzimputation.html"><b>nzimputation</b><span>A company&#x27;s imputation credit account for each imputation year.</span></a><a class="svc" href="nzgrouptaxledger.html"><b>nzgrouptaxledger</b><span>One ledger of a group&#x27;s tax movements across years.</span></a><a class="svc" href="nztaxfiled.html"><b>nztaxfiled</b><span>The tax return as filed, one line for each account.</span></a></div></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="nz/plug-in.html"><b>&#128268; Plug in</b><span>The tax services are an add-in loaded by the entity's scripts; nothing in the core changes.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="nz/same-reports.html"><b>&#128202; Same reports</b><span>New Zealand tables print as paragraphs in the same group reports.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
+nztaxledger.createincomestatement();
+nztaxledger.createtaxschedule();
+nztaxledger.createimputation();
+nztaxledger.creategroupledger();
+nztaxledger.createtaxfiled();"><button class="copy" type="button">Copy</button>addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');
+nztaxledger.createincomestatement();
+nztaxledger.createtaxschedule();
+nztaxledger.createimputation();
+nztaxledger.creategroupledger();
+nztaxledger.createtaxfiled();</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;, folder)</code></td><td>Loads the New Zealand tax add-in.</td></tr></table></details>
+<div class="nav"><a href="../dynadata/dd-apps.html"><small>&larr; Previous</small><b>Dyna Data Group applications</b></a><a class="nx" href="nz-pie-dividends.html"><small>Next &rarr;</small><b>PIE and dividend income</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

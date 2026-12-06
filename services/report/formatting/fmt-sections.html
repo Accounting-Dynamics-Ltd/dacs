@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How each section looks - DACS services guide</title>
+<meta name="description" content="Titles, accounts, totals and adjustments in profit and loss, capital, the balance sheet and the tax reconciliation.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>How each section looks</h1><p>Titles, accounts, totals and adjustments in profit and loss, capital, the balance sheet and the tax reconciliation.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Report formatting</b></a></p><p class="intro">Every section is built from the same three kinds of row, each formatted its own way: <b>title rows</b> from the chart, which print their description with no figure; <b>account rows</b>, in the account's own style; and the report's <b>total rows</b>, in their style rows.</p></div>
+<div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>Title rows</code></td><td>chart type X, TITLE</td><td>Description only, no figure; bold and underline from the chart style. A title row prints with a blank line before it.</td></tr><tr><td><code>Account rows</code></td><td>account style</td><td>Code and description, then the CASH and TAX figures in the account's colours, font and number format.</td></tr><tr><td><code>Total rows</code></td><td>report row style</td><td>The report's totals in their own style rows.</td></tr><tr><td><code>Profit and loss</code></td><td>2,1 to 2,7</td><td>Title; income and its totals in green; expenses and their total; net profit red or green; the adjustments heading and the tax free adjustment in the TAX column.</td></tr><tr><td><code>Capital</code></td><td>2,8</td><td>Opening capital, retained profit and closing capital; capital accounts show the year's movement.</td></tr><tr><td><code>Balance sheet</code></td><td>2,9 to 2,13</td><td>Title; current assets and their total; current liabilities and their total; total assets and liabilities; net assets.</td></tr><tr><td><code>Tax reconciliation</code></td><td>2,13</td><td>Its title prints only when the total is not zero; figures in the TAX column.</td></tr><tr><td><code>Zero rows</code></td><td>no row</td><td>An account with nothing in any trial balance takes no row, so the section closes up.</td></tr></table></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Totals and expression rows of the chart itself (types TOTAL and EXPRESSION) are not yet printed by the report; the report's own totals print.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.ADD(&#x27;BALANCESHEETTITLE&#x27;,&#x27;Balance Sheet&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;BALANCESHEETTITLE&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;X&#x27;,&#x27;AccountExpressionCategory&#x27;,&#x27;TITLE&#x27;);
+SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER(&#x27;BALANCESHEETTITLE&#x27;,2,9,0);
+SMARTCHART.ACCOUNT.FONT.BOLD(&#x27;1&#x27;);
+SMARTCHART.ACCOUNT.FONT.UNDERLINE(&#x27;1&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.ADD('BALANCESHEETTITLE','Balance Sheet');
+SMARTCHART.SETPROPERTY('GET','BALANCESHEETTITLE');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','X','AccountExpressionCategory','TITLE');
+SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER('BALANCESHEETTITLE',2,9,0);
+SMARTCHART.ACCOUNT.FONT.BOLD('1');
+SMARTCHART.ACCOUNT.FONT.UNDERLINE('1');</div></div>
+<div class="nav"><a href="fmt-headings.html"><small>&larr; Previous</small><b>Banner, titles and headings</b></a><a class="nx" href="fmt-numbers.html"><small>Next &rarr;</small><b>Number formats and pictures</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add rows - Tables and keys - DACS services guide</title>
+<meta name="description" content="Clear, set the fields, add.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../dd-tables.html">&larr; Tables and keys</a><span class="brand">Accounting Dynamics</span><h1>Add rows</h1><p>Clear, set the fields, add.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../dd-tables.html"><b>Tables and keys</b></a></p><p class="intro">Clear the record, set its fields by name, add.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Add two rows.</p><div class="code" data-code="dynadict.addtable(&#x27;CUSTOMER&#x27;,&#x27;CUS&#x27;,&#x27;TOPSPEED&#x27;,&#x27;customer.tps&#x27;);
+dynadict.addkey(&#x27;CUSTOMER&#x27;,&#x27;KEYID&#x27;,&#x27;CUS:ID&#x27;,&#x27;PRIMARY&#x27;);
+dynadict.adddbfield(&#x27;CUSTOMER&#x27;,&#x27;ID&#x27;,&#x27;LONG&#x27;);
+dynadict.adddbfield(&#x27;CUSTOMER&#x27;,&#x27;NAME&#x27;,&#x27;STRING(40)&#x27;);
+dynadict.createtable(&#x27;CUSTOMER&#x27;);
+dynadict.opentable(&#x27;CUSTOMER&#x27;);
+dynadict.customer.clear();
+dynadict.customer.id = 1;
+dynadict.customer.name = &#x27;Smith&#x27;;
+added = dynadict.customer.add();
+dynadict.customer.clear();
+dynadict.customer.id = 2;
+dynadict.customer.name = &#x27;Jones&#x27;;
+dynadict.customer.add();"><button class="copy" type="button">Copy</button>dynadict.addtable('CUSTOMER','CUS','TOPSPEED','customer.tps');
+dynadict.addkey('CUSTOMER','KEYID','CUS:ID','PRIMARY');
+dynadict.adddbfield('CUSTOMER','ID','LONG');
+dynadict.adddbfield('CUSTOMER','NAME','STRING(40)');
+dynadict.createtable('CUSTOMER');
+dynadict.opentable('CUSTOMER');
+dynadict.customer.clear();
+dynadict.customer.id = 1;
+dynadict.customer.name = 'Smith';
+added = dynadict.customer.add();
+dynadict.customer.clear();
+dynadict.customer.id = 2;
+dynadict.customer.name = 'Jones';
+dynadict.customer.add();</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.addtable(&#x27;CUSTOMER&#x27;,&#x27;CUS&#x27;,&#x27;TOPSPEED&#x27;,&#x27;customer.tps&#x27;);
+dynadict.addkey(&#x27;CUSTOMER&#x27;,&#x27;KEYID&#x27;,&#x27;CUS:ID&#x27;,&#x27;PRIMARY&#x27;);
+dynadict.adddbfield(&#x27;CUSTOMER&#x27;,&#x27;ID&#x27;,&#x27;LONG&#x27;);
+dynadict.adddbfield(&#x27;CUSTOMER&#x27;,&#x27;NAME&#x27;,&#x27;STRING(40)&#x27;);
+dynadict.createtable(&#x27;CUSTOMER&#x27;);
+dynadict.opentable(&#x27;CUSTOMER&#x27;);
+dynadict.customer.clear();
+dynadict.customer.id = 1;
+dynadict.customer.name = &#x27;Smith&#x27;;
+added = dynadict.customer.add();
+dynadict.customer.clear();
+dynadict.customer.id = 2;
+dynadict.customer.name = &#x27;Jones&#x27;;
+dynadict.customer.add();"><button class="copy" type="button">Copy</button>dynadict.addtable('CUSTOMER','CUS','TOPSPEED','customer.tps');
+dynadict.addkey('CUSTOMER','KEYID','CUS:ID','PRIMARY');
+dynadict.adddbfield('CUSTOMER','ID','LONG');
+dynadict.adddbfield('CUSTOMER','NAME','STRING(40)');
+dynadict.createtable('CUSTOMER');
+dynadict.opentable('CUSTOMER');
+dynadict.customer.clear();
+dynadict.customer.id = 1;
+dynadict.customer.name = 'Smith';
+added = dynadict.customer.add();
+dynadict.customer.clear();
+dynadict.customer.id = 2;
+dynadict.customer.name = 'Jones';
+dynadict.customer.add();</div></div>
+<div class="nav"><a href="create-and-open.html"><small>&larr; Previous</small><b>Create and open</b></a><a class="nx" href="read-rows.html"><small>Next &rarr;</small><b>Read rows</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

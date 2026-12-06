@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account styles - DACS services guide</title>
+<meta name="description" content="Each account&#x27;s colours, font and number format, kept with the entity&#x27;s chart.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Account styles</h1><p>Each account's colours, font and number format, kept with the entity's chart.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Report formatting</b></a></p><p class="intro">Every account and chart row can have a style: the colour of a debit, the colour of a credit, the font name and size, bold, underline, and the number format - either an Excel format or a named picture. A blank font name or size 0 takes the report default.</p><p>The styles are saved per entity beside the chart, and the report reads them when the entity loads.</p></div>
+<div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>ColorDebitSIgn, ColorCreditSIgn</code></td><td>colour name</td><td>The colour of the figure when it is a debit, and when it is a credit.</td></tr><tr><td><code>FontName</code></td><td>typeface</td><td>Blank takes the report default.</td></tr><tr><td><code>FontSize</code></td><td>points</td><td>0 takes the report default.</td></tr><tr><td><code>FontBold, FontUnderline</code></td><td>1 or 0</td><td>Bold and underline.</td></tr><tr><td><code>NumberFormat</code></td><td>Excel format</td><td>Used when no picture is named.</td></tr><tr><td><code>PictureName</code></td><td>picture</td><td>A named format with a format per application.</td></tr></table></div>
+<div class="card"><h2>Where to find it</h2><h3>In the demonstration chart</h3><p>Income accounts 180 and 181 green; expenses 302 and 305, bank 680, term deposit 685, beneficiary account 690 and capital 500 purple; the virtual account 691 blue in whole numbers; titles PLTITLE and BALANCESHEETTITLE bold and underlined; PLEXPTITLE blue, bold and underlined.</p><h3>Where they are kept</h3><p>&lt;entity&gt; TBACCOUNTGROUPTYPES AccountColorProperties.XML.</p></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;181&#x27;);
+SMARTCHART.ACCOUNT.FONT.DEBIT(&#x27;GREEN&#x27;);
+SMARTCHART.ACCOUNT.FONT.CREDIT(&#x27;GREEN&#x27;);
+SMARTCHART.ACCOUNT.FONT.NAME(&#x27;Arial&#x27;);
+SMARTCHART.ACCOUNT.FONT.SIZE(&#x27;10&#x27;);
+SMARTCHART.ACCOUNT.FONT.PICTURE(&#x27;MONEY2&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.SETPROPERTY('GET','181');
+SMARTCHART.ACCOUNT.FONT.DEBIT('GREEN');
+SMARTCHART.ACCOUNT.FONT.CREDIT('GREEN');
+SMARTCHART.ACCOUNT.FONT.NAME('Arial');
+SMARTCHART.ACCOUNT.FONT.SIZE('10');
+SMARTCHART.ACCOUNT.FONT.PICTURE('MONEY2');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>SMARTCHART.ACCOUNT.FONT.DEBIT / CREDIT / NAME / SIZE / BOLD / UNDERLINE / FORMAT / PICTURE(value)</code></td><td>The style of the account in focus.</td></tr></table></details>
+<div class="nav"><a href="index.html"><small>&larr; Previous</small><b>Report formatting</b></a><a class="nx" href="fmt-report-rows.html"><small>Next &rarr;</small><b>Styles of the report&#x27;s own rows</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

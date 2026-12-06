@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Document register - Running DACS automatically - DACS services guide</title>
+<meta name="description" content="Add, find and remove the documents of an entity and year: chart setups, Excel workbooks, journals and report scripts.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../automation.html">&larr; Running DACS automatically</a><span class="brand">Accounting Dynamics</span><h1>Document register</h1><p>Add, find and remove the documents of an entity and year: chart setups, Excel workbooks, journals and report scripts.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../automation.html"><b>Running DACS automatically</b></a></p><p class="intro">The document register lists every document of every entity and year. A document is known by its entity, year, service and name; registering it again updates the entry.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Add a document.</p><div class="code" data-code="entitydocumentfolders(&#x27;DACS&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,2026,&#x27;DACSDOCUMENT&#x27;,&#x27;RUN&#x27;,&#x27;ABCNO3COYDEMO Entity Smartchart 2026 Setup.txt&#x27;,global.documentfolderentitiespath,&#x27;Build the company chart&#x27;,&#x27;DACSCRIPT&#x27;,global.documentfolderpath,&#x27;FINANCE MODELS&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;PATHDOC&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;01/04/2025&#x27;,&#x27;31/03/2026&#x27;);"><button class="copy" type="button">Copy</button>entitydocumentfolders('DACS','ABCNO3COYDEMO','ABC NO 3 COY LTD',2026,'DACSDOCUMENT','RUN','ABCNO3COYDEMO Entity Smartchart 2026 Setup.txt',global.documentfolderentitiespath,'Build the company chart','DACSCRIPT',global.documentfolderpath,'FINANCE MODELS','ABCNO3COYDEMO','PATHDOC','ABCDCODIVSGROUP','ABCDCODIVSGROUP','01/04/2025','31/03/2026');</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Find it.</p><div class="code" data-code="row = guidacdacsdocs.GETKEYVALUE(&#x27;EntityID,EntityYearNo,DocService,DocName&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;DACSDOCUMENT&#x27;,&#x27;ABCNO3COYDEMO Entity Smartchart 2026 Setup.txt&#x27;);"><button class="copy" type="button">Copy</button>row = guidacdacsdocs.GETKEYVALUE('EntityID,EntityYearNo,DocService,DocName','ABCNO3COYDEMO','2026','DACSDOCUMENT','ABCNO3COYDEMO Entity Smartchart 2026 Setup.txt');</div></div></div><div class="step"><div class="num">3</div><div class="sb"><p style="margin:6px 0">Remove it.</p><div class="code" data-code="if (row &gt; 0) { guidacdacsdocs.LISTREMOVEAT(row); };"><button class="copy" type="button">Copy</button>if (row &gt; 0) { guidacdacsdocs.LISTREMOVEAT(row); };</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>The register is saved when the entity window closes.</li><li>The 19 values are listed in <a href="../excel-imports.html">Import bank statements and journals</a>.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="entitydocumentfolders(&#x27;DACS&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,2026,&#x27;DACSDOCUMENT&#x27;,&#x27;RUN&#x27;,&#x27;ABCNO3COYDEMO Entity Smartchart 2026 Setup.txt&#x27;,global.documentfolderentitiespath,&#x27;Build the company chart&#x27;,&#x27;DACSCRIPT&#x27;,global.documentfolderpath,&#x27;FINANCE MODELS&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;PATHDOC&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;01/04/2025&#x27;,&#x27;31/03/2026&#x27;);
+row = guidacdacsdocs.GETKEYVALUE(&#x27;EntityID,EntityYearNo,DocService,DocName&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;DACSDOCUMENT&#x27;,&#x27;ABCNO3COYDEMO Entity Smartchart 2026 Setup.txt&#x27;);
+if (row &gt; 0) { guidacdacsdocs.LISTREMOVEAT(row); };"><button class="copy" type="button">Copy</button>entitydocumentfolders('DACS','ABCNO3COYDEMO','ABC NO 3 COY LTD',2026,'DACSDOCUMENT','RUN','ABCNO3COYDEMO Entity Smartchart 2026 Setup.txt',global.documentfolderentitiespath,'Build the company chart','DACSCRIPT',global.documentfolderpath,'FINANCE MODELS','ABCNO3COYDEMO','PATHDOC','ABCDCODIVSGROUP','ABCDCODIVSGROUP','01/04/2025','31/03/2026');
+row = guidacdacsdocs.GETKEYVALUE('EntityID,EntityYearNo,DocService,DocName','ABCNO3COYDEMO','2026','DACSDOCUMENT','ABCNO3COYDEMO Entity Smartchart 2026 Setup.txt');
+if (row &gt; 0) { guidacdacsdocs.LISTREMOVEAT(row); };</div></div>
+<div class="nav"><a href="../automation.html"><small>&larr; Back to</small><b>Running DACS automatically</b></a><a class="nx" href="run-in-order.html"><small>Next &rarr;</small><b>Run in order</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

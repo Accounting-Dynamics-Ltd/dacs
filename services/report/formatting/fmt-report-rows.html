@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Styles of the report&#x27;s own rows - DACS services guide</title>
+<meta name="description" content="Every total the report adds has its own style row - for CASH and for TAX.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Styles of the report&#x27;s own rows</h1><p>Every total the report adds has its own style row - for CASH and for TAX.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Report formatting</b></a></p><p class="intro">The report adds its own rows - gross profit, expenses, net profit, capital, the balance sheet totals and more. Each has a style row of its own, and so does its linked TAX row, so the CASH and TAX figures of a total can be styled apart.</p><p>The defaults colour profit red when it is a debit and green when it is a credit; income totals green; the other totals purple. Any of them can be restyled by name for a run.</p></div>
+<div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>TOTALNETPROFIT, TOTALNETPROFITADJ</code></td><td>red debit, green credit</td><td>Net profit and net profit after adjustments.</td></tr><tr><td><code>TOTALOTHERINCOME, TotalNetDIVincome, TotalDIVTaxFreeIncome</code></td><td>green</td><td>Income totals and the tax free adjustment.</td></tr><tr><td><code>GROSSPROFIT, TOTALEXPENSES</code></td><td>purple</td><td>Profit and loss totals.</td></tr><tr><td><code>TOTALCURRENTASSETS, TOTALCURRENTLIABILITIES, TOTALASSETS, TOTALLIABILITIES</code></td><td>purple</td><td>Balance sheet totals.</td></tr><tr><td><code>TOTALTAXRECONCILIATION, NETASSETS</code></td><td>purple</td><td>Tax reconciliation total and net assets.</td></tr><tr><td><code>&lt;name&gt;_TAX</code></td><td>as its row</td><td>The TAX row of each total has its own style row.</td></tr></table></div>
+<div class="card"><h2>Where to find it</h2><h3>Bare headings</h3><p>ADJUSTMENTSHEADER prints as a heading with no figure, and only when there is tax free income.</p></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;STYLE&#x27;,&#x27;TOTALNETPROFIT&#x27;,&#x27;BOLD&#x27;,&#x27;1&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;STYLE&#x27;,&#x27;TOTALNETPROFIT_TAX&#x27;,&#x27;BOLD&#x27;,&#x27;1&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;STYLE&#x27;,&#x27;TOTALDIVTAXFREEINCOME&#x27;,&#x27;BOLD&#x27;,&#x27;1&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('STYLE','TOTALNETPROFIT','BOLD','1');
+TRIALBALANCE.CONSOLIDATED.REPORT('STYLE','TOTALNETPROFIT_TAX','BOLD','1');
+TRIALBALANCE.CONSOLIDATED.REPORT('STYLE','TOTALDIVTAXFREEINCOME','BOLD','1','ABCNO2TRUSTDEMO','2026');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;STYLE&#x27;, row name, &#x27;DEBIT&#x27; / &#x27;CREDIT&#x27; / &#x27;NAME&#x27; / &#x27;SIZE&#x27; / &#x27;BOLD&#x27; / &#x27;UNDERLINE&#x27; / &#x27;FORMAT&#x27; / &#x27;PICTURE&#x27;, value[, entity, year])</code></td><td>Restyles a report row.</td></tr></table></details>
+<div class="nav"><a href="fmt-account-styles.html"><small>&larr; Previous</small><b>Account styles</b></a><a class="nx" href="fmt-headings.html"><small>Next &rarr;</small><b>Banner, titles and headings</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

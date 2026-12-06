@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The nzimputation Service - New Zealand Imputation Credit Accounts - DACS services guide</title>
+<meta name="description" content="A company&#x27;s imputation credit account for each imputation year.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>The nzimputation Service - New Zealand Imputation Credit Accounts</h1><p>A company&#x27;s imputation credit account for each imputation year.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <a href="index.html"><b>New Zealand</b></a></p><h3>On this page</h3><ul class="toc"><li><a href="#s0">About this guide</a></li><li><a href="#s1">Before you start</a></li><li><a href="#s2">How the account works</a></li><li><a href="#s3">Entry types</a></li><li><a href="#s4">Which company, year and entry a command works on</a></li><li><a href="#s5">Commands</a></li><li><a href="#s6">Shareholder continuity and refunds</a></li><li><a href="#s7">Saving, loading and folders</a></li><li><a href="#s8">Reading and changing fields</a></li><li><a href="#s9">Worked example - loss of continuity</a></li><li><a href="#s10">Worked example - printing the default report</a></li><li><a href="#s11">Rules to remember</a></li></ul></div>
+<div class="card" id="s0"><h2>About this guide</h2>
+<p>The nzimputation service keeps the imputation credit account (ICA) of a New Zealand private company. For each company it holds the dated credits and debits, builds a year row for each imputation year with the lines of the Annual Imputation Return (IR4 page 7), and can add the accounts of several companies into one consolidated account and print them in a report. This guide is for people who write DACS scripts that fill in, calculate, save and report these accounts.</p>
+<p>The service does not cover a public company, an imputation group or shareholdings. Shareholdings are kept in a separate shareholding ledger; your script reads the dates from that ledger and passes them to continuitydebit (section 6).</p></div>
+<div class="card" id="s1"><h2>Before you start</h2>
+<h3>Loading the service</h3>
+<div class="sub"><p>Add these two lines to your script before you use nzimputation:</p></div>
+<div class="code" data-code="DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
+nztaxledger.createimputation();"><button class="copy" type="button">Copy</button>DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');
+nztaxledger.createimputation();</div>
+<h3>Writing the script</h3>
+<div class="sub"><p>A script cannot hold comment lines. Leave all notes out of the script itself.</p></div>
+<div class="sub"><p>Text values are compared with $== ; numbers are compared with == .</p></div></div>
+<div class="card" id="s2"><h2>How the account works</h2>
+<p>These rules have not yet been confirmed by a tax agent. Check the results before you file a return.</p>
+<h3>The imputation year</h3>
+<div class="sub"><p>An imputation year runs from 1 April to 31 March and is numbered by the year in which it ends. An entry dated April to December belongs to the next year number. For example, 15/06/2025 is in imputation year 2026.</p></div>
+<h3>The closing balance</h3>
+<div class="sub"><p>Closing balance = opening balance + total credits - total debits. A credit balance is positive.</p></div>
+<div class="sub"><p>The opening balance of the next year is the closing balance of this year, unless you have set openingbalancefiled to 1 on the next year (section 8).</p></div>
+<pre class="tbl">A debit (negative) closing balance
+  When the closing balance is negative, the service sets:
+      further income tax     the debit balance less the adjustments, but not below 0
+      penalty tax            10% of the further income tax
+      total payable          further income tax + penalty tax</pre>
+<h3>The maximum credit on a dividend paid</h3>
+<div class="sub"><p>net dividend x 28 / 72</p></div>
+<h3>The ordering rule</h3>
+<div class="sub"><p>Debits are taken off the credits in the order the credits arose, oldest first. The opening balance of the first year held counts as the oldest credit.</p></div></div>
+<div class="card" id="s3"><h2>Entry types</h2>
+<p>Each entry has a type. The type decides which line of the return it goes to, and whether it is a credit or a debit.</p>
+<pre class="tbl">Entry type                        Line of the return                                      Side
+--------------------------------  ------------------------------------------------------  ------
+PROV1, PROV2, PROV3, TERMINAL     7A Income tax paid                                      Credit
+INTRWT                            7B RWT on interest received                             Credit
+IMPCREDIT                         7C Imputation credits attached to dividends received    Credit
+DIVRWT, OTHERCREDIT               7D Other credits                                        Credit
+REFUND                            8A Income tax refunded                                  Debit
+DIVDECLARED                       8B Imputation credits attached to dividends paid        Debit
+OTHERDEBIT, CONTINUITYDEBIT       8C Other debits                                         Debit
+ADJUSTMENT                        9A Adjustments to reduce further income tax payable     Neither</pre>
+<ul><li>Always enter the amount as a positive number. The type decides the side.</li><li>Enter RWT on interest as INTRWT. In DACS builds before 24 November 2026, DIVRWT was added into line 7B; it now goes to line 7D.</li><li>An entry above the maximum credit is stored as entered. It is not rejected.</li></ul></div>
+<div class="card" id="s4"><h2>Which company, year and entry a command works on</h2>
+<p>Most commands work on whatever is "in focus" - the last company, year row or entry you chose.</p>
+<pre class="tbl">In focus         Chosen by
+---------------  ------------------------------------------------------------------------
+Account          entity, company.add, company.get, company.row, consolidated
+                 (the account of one company, or the consolidated account)
+Year row         year, yearrow, ledger.add, ledger.get, ledger.row
+Entry            entry, entryrow, entries.add, entries.row</pre></div>
+<div class="card" id="s5"><h2>Commands</h2>
+<p>Every command is written nzimputation.&lt;command&gt;(...). Dates are text in day/month/year form, for example '15/01/2023'. A two-digit year is read as 20xx.</p>
+<h3>Companies</h3>
+<div class="sub"><h3>entity(entityid, headingname)</h3>
+<div class="sub"><p>Adds the company if it is not already held, and puts its account in focus. headingname is the name shown in reports and can be left off. Returns the company's row.</p>
+<div class="code" data-code="nzimputation.entity(&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABC NO 3 COY LTD&#x27;);"><button class="copy" type="button">Copy</button>nzimputation.entity('ABC NO 3 COY LTD','ABC NO 3 COY LTD');</div></div></div>
+<div class="sub"><h3>entities()</h3>
+<div class="sub"><p>Returns the companies held.</p></div></div>
+<h3>Entries</h3>
+<div class="sub"><h3>entry(type, date, amount, netdividend, description)</h3>
+<div class="sub"><p>Adds a dated entry to the company in focus. type is one of the entry types in section 3. netdividend and description can be left off. Returns the entry's row.</p>
+<div class="code" data-code="nzimputation.entry(&#x27;PROV3&#x27;,&#x27;15/01/2023&#x27;,100.00);"><button class="copy" type="button">Copy</button>nzimputation.entry('PROV3','15/01/2023',100.00);</div></div></div>
+<div class="sub"><h3>entries()</h3>
+<div class="sub"><p>Returns the entries of the company in focus.</p></div></div>
+<div class="sub"><h3>entryrow(rowno)</h3>
+<div class="sub"><p>Puts entry number rowno in focus. Returns the row.</p></div></div>
+<h3>Year rows</h3>
+<div class="sub"><h3>year(yearno)</h3>
+<div class="sub"><p>Adds the year row if it is not already held, and puts it in focus. Returns the row.</p></div></div>
+<div class="sub"><h3>years()</h3>
+<div class="sub"><p>Returns the year rows of the account in focus.</p></div></div>
+<div class="sub"><h3>yearrow(rowno)</h3>
+<div class="sub"><p>Puts year row number rowno in focus. Returns the row.</p></div></div>
+<div class="sub"><h3>deleteyear(yearno)</h3>
+<div class="sub"><p>Deletes the year row for yearno. Returns the row deleted.</p></div></div>
+<h3>Calculating</h3>
+<div class="sub"><h3>calculate()</h3>
+<div class="sub"><p>Adds up the entries into the year rows, calculates each year in order, and carries each closing balance to the next year held. Returns the year rows built. Run it again after adding or changing entries.</p></div></div>
+<div class="sub"><h3>carryforward(yearno)</h3>
+<div class="sub"><p>Sets the opening balance of yearno + 1 to the closing balance of yearno, and clears openingbalancefiled on that row. Returns the row of yearno + 1.</p></div></div>
+<div class="sub"><h3>imputationyear(date)</h3>
+<div class="sub"><p>Returns the imputation year a date falls in.</p></div></div>
+<div class="sub"><h3>maximumcredit(netdividend)</h3>
+<div class="sub"><p>Returns netdividend x 28 / 72.</p></div></div>
+<div class="sub"><h3>unusedcredits(date)</h3>
+<div class="sub"><p>Applies the ordering rule as at the date: sets unusedamount on every entry, and returns the total credit still unused at that date.</p></div></div>
+<h3>Continuity and refunds (see section 6)</h3>
+<div class="sub"><p>continuitydebit(breachdate, creditstodate) checkcontinuity(yearno) refundlimit(yearno, refundamount)</p></div>
+<h3>The consolidated account</h3>
+<div class="sub"><h3>consolidate()</h3>
+<div class="sub"><p>Builds the consolidated account from the year rows of every company, and puts it in focus. Returns the year rows read.</p></div></div>
+<div class="sub"><h3>consolidated()</h3>
+<div class="sub"><p>Puts the consolidated account in focus. Returns its number of year rows.</p></div></div>
+<div class="sub"><p>The consolidated account simply adds up the year rows the companies hold. A company with no row for a year adds nothing to that year. It is not the account of an imputation group.</p></div>
+<h3>Saving, loading and folders (see section 7)</h3>
+<div class="sub"><p>save(path, filename), load(path, filename), datafolder(...), hostfolder(...)</p></div>
+<h3>Reports</h3>
+<div class="sub"><h3>printparagraph(paragraphname, yearno, startrow)</h3>
+<div class="sub"><p>Prints the default report of the imputation credit accounts for yearno into a report paragraph, starting at row startrow. The report has a title, the company headings, lines 6 to 10A for each company, and the consolidated account. Returns the next free row, or startrow if nothing was printed. See section 10.</p></div></div>
+<div class="sub"><p>The default report prints its own title and line labels. If you print your own layout instead, it must carry its own titles and labels.</p></div></div>
+<div class="card" id="s6"><h2>Shareholder continuity and refunds</h2>
+<p>A company of type QUALIFYING (section 8, companytype) is exempt from the continuity debit and is not limited on refunds. Any other company type has no special rule.</p>
+<h3>Losing shareholder continuity</h3>
+<div class="sub"><p>When continuity is lost, the unused part of each credit that fails is debited on the date continuity is lost.</p></div>
+<div class="sub"><h3>continuitydebit(breachdate, creditstodate)</h3>
+<div class="sub"><p>Adds one CONTINUITYDEBIT entry dated breachdate for the unused amount of the opening balance and of the credits dated up to creditstodate. If you leave off creditstodate, breachdate is used. Returns the amount debited, or 0 for a QUALIFYING company. Run calculate() afterwards. See section 9 for an example.</p></div></div>
+<pre class="tbl">Checking the 66% continuity test (IR274 page 14)
+  checkcontinuity(yearno)
+    Tests lowesteconomicinterest on the year row of yearno against 66%, and sets continuitymet.
+    Returns:
+        1    continuity met
+        2    continuity not met
+        3    a QUALIFYING company
+        0    the year has no row, or lowesteconomicinterest is not set</pre>
+<h3>Limiting a refund</h3>
+<div class="sub"><p>A refund is limited to the credit closing balance of the latest year that has ended.</p></div>
+<div class="sub"><h3>refundlimit(yearno, refundamount)</h3>
+<div class="sub"><p>Returns the part of refundamount that the credit closing balance of yearno covers.</p></div></div></div>
+<div class="card" id="s7"><h2>Saving, loading and folders</h2>
+<pre class="tbl">Saving and loading a company's account
+  save(path, filename)     saves the account as XML. Returns the year rows.
+  load(path, filename)     loads the account from XML. Returns the year rows.</pre>
+<div class="sub"><p>A path always ends with a backslash. Both values can be left empty - save('','') or load('','') - and the path and name held on the company in focus (lentitypath and lentityname) are used.</p></div>
+<div class="sub"><p>The files are named:</p>
+<div class="sub"><p>&lt;name&gt; ImputationAccount &lt;name&gt; ImputationEntries</p></div></div>
+<h3>Saving and loading the list of companies</h3>
+<div class="sub"><h3>nzimputation.company.save(path, filename)</h3>
+<div class="sub"><p>Saves every company row as XML, in the file &lt;filename&gt; ImputationCompanies.</p></div></div>
+<div class="sub"><h3>nzimputation.company.load(path, filename)</h3>
+<div class="sub"><p>Adds a company for each row in that file, with its fields. It does not load the year rows and entries - load each company's account with load afterwards (load('','') uses the path and name held on the company row).</p></div></div>
+<h3>Pointing a company at its DACS data folder</h3>
+<div class="sub"><h3>datafolder(basepath, group, entityfolder, taxyear)</h3>
+<div class="sub"><p>Sets the file path of the company in focus to its DACS data folder:</p>
+<div class="sub"><p>&lt;basepath&gt;\&lt;group&gt;\&lt;entityfolder&gt;\FINANCE MODELS &lt;taxyear&gt;\</p></div>
+<p>Returns the path, or '' if no company is in focus or any value is empty.</p></div></div>
+<div class="sub"><h3>hostfolder(entityfolder, taxyear)</h3>
+<div class="sub"><p>Sets the file path of the company in focus to the data folder DACS holds for that company and year. Returns the path, or '' if DACS has none.</p></div></div></div>
+<div class="card" id="s8"><h2>Reading and changing fields</h2>
+<h3>The three parts of the service</h3>
+<div class="sub"><p>As well as the commands, the service has three parts you can name directly. A field named through a part is read from that part only.</p></div>
+<div class="sub"><h3>nzimputation.company    the company row of the company in focus</h3>
+<div class="sub"><p>add(entityid, headingname), get(entityid), row(rowno), count(), save(path, filename), load(path, filename), and the company fields</p></div></div>
+<pre class="tbl">nzimputation.ledger     the year rows of the account in focus
+    add(yearno), get(yearno), row(rowno), count(), delete(yearno), and the year row fields</pre>
+<div class="sub"><h3>nzimputation.entries    the dated entries of the company in focus</h3>
+<div class="sub"><p>add(type, date, amount, netdividend, description), row(rowno), count(), free(), and the entry fields</p></div></div>
+<div class="code" data-code="Examples:
+    nzimputation.company.companytype = &#x27;QUALIFYING&#x27;;
+    nzimputation.ledger.get(2025);
+    closing = nzimputation.ledger.closingbalanceica + 0;
+    nzimputation.entries.row(2);
+    unused = nzimputation.entries.unusedamount + 0;"><button class="copy" type="button">Copy</button>Examples:
+    nzimputation.company.companytype = 'QUALIFYING';
+    nzimputation.ledger.get(2025);
+    closing = nzimputation.ledger.closingbalanceica + 0;
+    nzimputation.entries.row(2);
+    unused = nzimputation.entries.unusedamount + 0;</div>
+<div class="sub"><p>The commands in section 5 also work without naming a part. Note that entries() without a part returns the entries.</p></div>
+<pre class="tbl">Year row fields
+  Read only:          entityid, yearno
+  Read and write:     openingbalance, incometaxpaid, rwtpaid, impcrfdp, othercredits,
+                      totalicacredit, incometaxrefund, impcrdivpaid, otherdebits, totalicadebit,
+                      closingbalanceica, adjustments, furtherincometax, imputationpenaltytax,
+                      totalpayable, openingbalancedifference, lowesteconomicinterest,
+                      openingbalanceestimated, openingbalancefiled
+  Set by checkcontinuity:  continuitymet</pre>
+<pre class="tbl">The lines of the return:
+    6   openingbalance              8B  impcrdivpaid
+    7A  incometaxpaid               8C  otherdebits
+    7B  rwtpaid                     9   closingbalanceica
+    7C  impcrfdp                    9A  adjustments
+    7D  othercredits                9B  furtherincometax
+    8A  incometaxrefund             10  imputationpenaltytax
+                                    10A totalpayable</pre>
+<div class="sub"><p>calculate() sets the credit and debit fields and adjustments from the entries. Anything your script wrote to those fields is replaced.</p></div>
+<div class="sub"><h3>openingbalanceestimated</h3>
+<div class="sub"><p>Set to 1 when the opening balance is an estimate. It is copied to the next year when the balance is carried forward.</p></div></div>
+<div class="sub"><h3>openingbalancefiled</h3>
+<div class="sub"><p>Set to 1 when your script has set the opening balance from line 6 of the filed return. calculate() then keeps that opening balance, and sets openingbalancedifference to it less the closing balance of the year before.</p></div></div>
+<div class="sub"><h3>lowesteconomicinterest</h3>
+<div class="sub"><p>IR4 Question 40: a percentage your script sets. It is used by checkcontinuity and is not added into the consolidated account.</p></div></div>
+<div class="sub"><p>On the consolidated account, a year is marked estimated, or filed, when that year is so marked for any company.</p></div>
+<h3>Entry fields (read only)</h3>
+<div class="sub"><p>entryid, entrytype, entrydescription, entrydate, entrydateno, icayearno, taxyearno, entryamount, netdividend, maximumcredit, unusedamount</p></div>
+<h3>Company fields (read and write)</h3>
+<div class="sub"><p>entityheadingname, lentityname, lentitypath, irdnumber, companytype</p></div>
+<div class="sub"><p>companytype: QUALIFYING is exempt from continuitydebit and refundlimit. Any other text has no special rule.</p></div>
+<h3>Using a field without naming a part</h3>
+<div class="sub"><p>If you write a field without company, ledger or entries, the service looks for it first in the year row in focus, then the entry in focus, then the company in focus.</p></div>
+<div class="code" data-code="nzimputation.openingbalance = 100.00;
+x = nzimputation.closingbalanceica();
+x = nzimputation.closingbalanceica + 0;"><button class="copy" type="button">Copy</button>nzimputation.openingbalance = 100.00;
+x = nzimputation.closingbalanceica();
+x = nzimputation.closingbalanceica + 0;</div>
+<div class="sub"><p>To read a field's value, use brackets, put it inside a sum, or pass it straight to a command. See section 11.</p></div></div>
+<div class="card" id="s9"><h2>Worked example - loss of continuity</h2>
+<p>This is the example on IR274 page 15. The company starts the 2023 year with 1,000.00, pays two provisional tax amounts, and loses continuity on 31/03/2023. Only the credits up to 31/01/2023 fail.</p>
+<div class="code" data-code="nzimputation.entity(&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABC NO 3 COY LTD&#x27;);
+nzimputation.company.companytype = &#x27;COMPANY&#x27;;
+nzimputation.ledger.add(2023);
+nzimputation.ledger.openingbalance = 1000.00;
+nzimputation.entry(&#x27;PROV3&#x27;,&#x27;15/01/2023&#x27;,100.00);
+nzimputation.entry(&#x27;PROV3&#x27;,&#x27;15/03/2023&#x27;,200.00);
+debit = nzimputation.continuitydebit(&#x27;31/03/2023&#x27;,&#x27;31/01/2023&#x27;);
+nzimputation.calculate();
+nzimputation.ledger.get(2023);
+closing = nzimputation.ledger.closingbalanceica + 0;"><button class="copy" type="button">Copy</button>nzimputation.entity('ABC NO 3 COY LTD','ABC NO 3 COY LTD');
+nzimputation.company.companytype = 'COMPANY';
+nzimputation.ledger.add(2023);
+nzimputation.ledger.openingbalance = 1000.00;
+nzimputation.entry('PROV3','15/01/2023',100.00);
+nzimputation.entry('PROV3','15/03/2023',200.00);
+debit = nzimputation.continuitydebit('31/03/2023','31/01/2023');
+nzimputation.calculate();
+nzimputation.ledger.get(2023);
+closing = nzimputation.ledger.closingbalanceica + 0;</div>
+<div class="sub"><p>Result: debit is 1,100.00 (the opening 1,000.00 plus the 100.00 paid on 15/01/2023), and closing is 200.00.</p></div></div>
+<div class="card" id="s10"><h2>Worked example - printing the default report</h2>
+<p>Put printparagraph inside a report event script. This prints the 2026 accounts into the paragraph TAXSCHEDULE:</p>
+<div class="code" data-code="wgui(guievents(&#x27;MULTIENTITYREPORTS&#x27;,&#x27;EVENTS&#x27;,&#x27;PRINTREPORTEND&#x27;,&#x27;&#x27;,&#x27;2026&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;ONCE&#x27;)) {
+   paragraphs.excel.addparagraph(&#x27;TAXSCHEDULE&#x27;, 1, 1);
+   printrow = 1;
+   printrow = nzimputation.printparagraph(&#x27;TAXSCHEDULE&#x27;, 2026, printrow);
+   report.command(&#x27;GENERATEPARAGRAPHS&#x27;);
+};"><button class="copy" type="button">Copy</button>wgui(guievents('MULTIENTITYREPORTS','EVENTS','PRINTREPORTEND','','2026','','','','ONCE')) {
+   paragraphs.excel.addparagraph('TAXSCHEDULE', 1, 1);
+   printrow = 1;
+   printrow = nzimputation.printparagraph('TAXSCHEDULE', 2026, printrow);
+   report.command('GENERATEPARAGRAPHS');
+};</div></div>
+<div class="card note" id="s11"><h2>Rules to remember</h2>
+<ul><li>Read a field with brackets: x = nzimputation.irdnumber(); Without brackets x holds the field itself, not its value. A field used inside a sum, or passed straight to a command, needs no brackets.</li><li>calculate() replaces the credit and debit fields and the adjustments of a year row from its entries. Add an entry rather than writing to those fields.</li><li>The opening balance comes from the filed return only when openingbalancefiled is 1 on the year row. carryforward clears openingbalancefiled on the next year.</li><li>Run calculate() after continuitydebit, so the closing balance includes it.</li><li>A company whose companytype is QUALIFYING is exempt: continuitydebit returns 0 and refundlimit does not limit the refund.</li><li>checkcontinuity returns 0 when the year has no row or lowesteconomicinterest is not set on it.</li><li>Imputation years end on 31 March. An entry dated April to December belongs to the next year number.</li><li>Enter RWT on interest as INTRWT. DIVRWT is reported in line 7D.</li><li>Compare text with $== ; == compares numbers.</li><li>The consolidated account adds only the year rows each company holds. Run calculate() on each company before consolidate().</li><li>company.load adds the company rows only. Load each company's account with load afterwards.</li><li>datafolder returns '' when no company is in focus or one of its values is empty. hostfolder returns '' when DACS holds no data folder for that company and year.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="nzimputation.entity(&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABC NO 3 COY LTD&#x27;);
+nzimputation.company.companytype = &#x27;COMPANY&#x27;;
+nzimputation.ledger.add(2023);
+nzimputation.ledger.openingbalance = 1000.00;
+nzimputation.entry(&#x27;PROV3&#x27;,&#x27;15/01/2023&#x27;,100.00);
+nzimputation.entry(&#x27;PROV3&#x27;,&#x27;15/03/2023&#x27;,200.00);
+debit = nzimputation.continuitydebit(&#x27;31/03/2023&#x27;,&#x27;31/01/2023&#x27;);
+nzimputation.calculate();
+nzimputation.ledger.get(2023);
+closing = nzimputation.ledger.closingbalanceica + 0;"><button class="copy" type="button">Copy</button>nzimputation.entity('ABC NO 3 COY LTD','ABC NO 3 COY LTD');
+nzimputation.company.companytype = 'COMPANY';
+nzimputation.ledger.add(2023);
+nzimputation.ledger.openingbalance = 1000.00;
+nzimputation.entry('PROV3','15/01/2023',100.00);
+nzimputation.entry('PROV3','15/03/2023',200.00);
+debit = nzimputation.continuitydebit('31/03/2023','31/01/2023');
+nzimputation.calculate();
+nzimputation.ledger.get(2023);
+closing = nzimputation.ledger.closingbalanceica + 0;</div></div>
+<div class="nav"><a href="nztaxpaymentschedule.html"><small>&larr; Previous</small><b>nztaxpaymentschedule</b></a><a class="nx" href="nzgrouptaxledger.html"><small>Next &rarr;</small><b>nzgrouptaxledger</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI generated - Plug and play add-ins - DACS services guide</title>
+<meta name="description" content="AI writes the add-in, its test scripts and its guide page from the interface and these pages.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../add-ins.html">&larr; Plug and play add-ins</a><span class="brand">Accounting Dynamics</span><h1>AI generated</h1><p>AI writes the add-in, its test scripts and its guide page from the interface and these pages.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../add-ins.html"><b>Plug and play add-ins</b></a></p><p class="intro">Every add-in follows the same small interface: one entry point with two addresses, a module bound under a script name, services made on request, and data kept by entity and year. That is exactly what AI follows well. Given the interface, the rules and these pages, AI writes the add-in, its test scripts and its guide page.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Describe the service wanted.</p></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">AI writes the add-in module, its classes and its guide.</p></div></div><div class="step"><div class="num">3</div><div class="sb"><p style="margin:6px 0">Build it, load it with DACS.ADDIN, and run its test scripts automatically.</p><div class="code" data-code="addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;&lt;name&gt;&#x27;,&#x27;&lt;folder&gt;&#x27;);"><button class="copy" type="button">Copy</button>addinresult = DACS.ADDIN('CLA','&lt;name&gt;','&lt;folder&gt;');</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>The New Zealand tax add-in and its command guides were developed this way.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;&lt;name&gt;&#x27;,&#x27;&lt;folder&gt;&#x27;);"><button class="copy" type="button">Copy</button>addinresult = DACS.ADDIN('CLA','&lt;name&gt;','&lt;folder&gt;');</div></div>
+<div class="nav"><a href="asks-dacs-by-word.html"><small>&larr; Previous</small><b>Asks DACS by word</b></a><a class="nx" href="part-of-the-ubs-world.html"><small>Next &rarr;</small><b>Part of the UBS world</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

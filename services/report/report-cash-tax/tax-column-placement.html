@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tax column placement - Cash and tax side by side - DACS services guide</title>
+<meta name="description" content="Move the TAX column further from CASH, or limit it to chosen sections.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../report-cash-tax.html">&larr; Cash and tax side by side</a><span class="brand">Accounting Dynamics</span><h1>Tax column placement</h1><p>Move the TAX column further from CASH, or limit it to chosen sections.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../report-cash-tax.html"><b>Cash and tax side by side</b></a></p><p class="intro">The TAX column sits one column after CASH. The offset moves it further, and the entity's width grows to fit. The TAX column can also be limited to chosen sections.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Move the TAX column.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TAXCOLUMN&#x27;,&#x27;OFFSET&#x27;,2);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('TAXCOLUMN','OFFSET',2);</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Print TAX figures for profit and loss only.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TAXCOLUMN&#x27;,&#x27;PROFITLOSS&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('TAXCOLUMN','PROFITLOSS');</div></div></div><div class="step"><div class="num">3</div><div class="sb"><p style="margin:6px 0">Or for every section, or none.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TAXCOLUMN&#x27;,&#x27;ALL&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TAXCOLUMN&#x27;,&#x27;NONE&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('TAXCOLUMN','ALL');
+TRIALBALANCE.CONSOLIDATED.REPORT('TAXCOLUMN','NONE');</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TAXCOLUMN&#x27;,&#x27;OFFSET&#x27;,2);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TAXCOLUMN&#x27;,&#x27;PROFITLOSS&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TAXCOLUMN&#x27;,&#x27;ALL&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TAXCOLUMN&#x27;,&#x27;NONE&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('TAXCOLUMN','OFFSET',2);
+TRIALBALANCE.CONSOLIDATED.REPORT('TAXCOLUMN','PROFITLOSS');
+TRIALBALANCE.CONSOLIDATED.REPORT('TAXCOLUMN','ALL');
+TRIALBALANCE.CONSOLIDATED.REPORT('TAXCOLUMN','NONE');</div></div>
+<div class="nav"><a href="column-rules.html"><small>&larr; Previous</small><b>Column rules</b></a><a class="nx" href="../report-cash-tax.html"><small>Back to &rarr;</small><b>Cash and tax side by side</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

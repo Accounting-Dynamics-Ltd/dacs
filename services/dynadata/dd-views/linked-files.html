@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked files - Views and joins - DACS services guide</title>
+<meta name="description" content="Join a program&#x27;s compiled file to a dynamic table.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../dd-views.html">&larr; Views and joins</a><span class="brand">Accounting Dynamics</span><h1>Linked files</h1><p>Join a program's compiled file to a dynamic table.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../dd-views.html"><b>Views and joins</b></a></p><p class="intro">A FILE compiled into the program is linked into the dictionary as a table and joined like any other.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Use the linked file.</p><div class="code" data-code="dynadict.opentable(&#x27;LINKTEST&#x27;);
+dynadict.linktest.clear();
+dynadict.linktest.id = 10;
+dynadict.linktest.add();"><button class="copy" type="button">Copy</button>dynadict.opentable('LINKTEST');
+dynadict.linktest.clear();
+dynadict.linktest.id = 10;
+dynadict.linktest.add();</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.opentable(&#x27;LINKTEST&#x27;);
+dynadict.linktest.clear();
+dynadict.linktest.id = 10;
+dynadict.linktest.add();"><button class="copy" type="button">Copy</button>dynadict.opentable('LINKTEST');
+dynadict.linktest.clear();
+dynadict.linktest.id = 10;
+dynadict.linktest.add();</div></div>
+<div class="nav"><a href="order.html"><small>&larr; Previous</small><b>Order</b></a><a class="nx" href="../dd-views.html"><small>Back to &rarr;</small><b>Views and joins</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

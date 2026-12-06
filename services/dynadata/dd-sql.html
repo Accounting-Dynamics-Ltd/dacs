@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL connections - DACS services guide</title>
+<meta name="description" content="Connect to a database, ask questions, run commands, disconnect.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>SQL connections</h1><p>Connect to a database, ask questions, run commands, disconnect.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Dyna Data Group</b></a></p><p class="intro">An SQL connection is named and opened with its database kind and source. Questions load their answers; commands insert, update or delete. In a script string a backtick stands for a single quote in SQL.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="dd-sql/connect.html"><b>&#128268; Connect</b><span>Name a connection, its kind and its source.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="dd-sql/ask.html"><b>&#10067; Ask</b><span>Run a SELECT and load its rows.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="dd-sql/change.html"><b>&#9997; Change</b><span>INSERT, UPDATE and DELETE.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Tested over an Access database through ODBC.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.sqlconnect(&#x27;TESTDB&#x27;,&#x27;ACCESS&#x27;,&#x27;SqlData/dlibsqltest.mdb&#x27;);
+dynadict.sqlquery(&#x27;TESTDB&#x27;,&#x27;SELECT ID,NAME,BALANCE FROM CUSTOMER ORDER BY ID&#x27;);
+dynadict.sqlexec(&#x27;TESTDB&#x27;,&#x27;INSERT INTO CUSTOMER (ID,NAME,BALANCE) VALUES (9,`Temp`,1)&#x27;);
+dynadict.sqlquery(&#x27;TESTDB&#x27;,&#x27;SELECT COUNT(*) AS ROWS FROM CUSTOMER&#x27;);
+dynadict.sqlexec(&#x27;TESTDB&#x27;,&#x27;DELETE FROM CUSTOMER WHERE ID = 9&#x27;);
+dynadict.sqldisconnect(&#x27;TESTDB&#x27;);"><button class="copy" type="button">Copy</button>dynadict.sqlconnect('TESTDB','ACCESS','SqlData/dlibsqltest.mdb');
+dynadict.sqlquery('TESTDB','SELECT ID,NAME,BALANCE FROM CUSTOMER ORDER BY ID');
+dynadict.sqlexec('TESTDB','INSERT INTO CUSTOMER (ID,NAME,BALANCE) VALUES (9,`Temp`,1)');
+dynadict.sqlquery('TESTDB','SELECT COUNT(*) AS ROWS FROM CUSTOMER');
+dynadict.sqlexec('TESTDB','DELETE FROM CUSTOMER WHERE ID = 9');
+dynadict.sqldisconnect('TESTDB');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>dynadict.sqlconnect(name, kind, source)</code></td><td>Connect.</td></tr><tr><td><code>dynadict.sqlquery(name, sql)</code></td><td>Ask.</td></tr><tr><td><code>dynadict.sqlexec(name, sql)</code></td><td>Change.</td></tr><tr><td><code>dynadict.sqldisconnect(name)</code></td><td>Disconnect.</td></tr></table></details>
+<div class="nav"><a href="dd-drivers.html"><small>&larr; Previous</small><b>Enterprise databases</b></a><a class="nx" href="dd-views.html"><small>Next &rarr;</small><b>Views and joins</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

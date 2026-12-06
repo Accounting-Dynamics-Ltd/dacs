@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create and open - Tables and keys - DACS services guide</title>
+<meta name="description" content="Create the file, open it, close it.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../dd-tables.html">&larr; Tables and keys</a><span class="brand">Accounting Dynamics</span><h1>Create and open</h1><p>Create the file, open it, close it.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../dd-tables.html"><b>Tables and keys</b></a></p><p class="intro">createtable makes the file; opentable opens it. Both answer 0 when done.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Create and open.</p><div class="code" data-code="created = dynadict.createtable(&#x27;CUSTOMER&#x27;);
+opened = dynadict.opentable(&#x27;CUSTOMER&#x27;);"><button class="copy" type="button">Copy</button>created = dynadict.createtable('CUSTOMER');
+opened = dynadict.opentable('CUSTOMER');</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Close.</p><div class="code" data-code="dynadict.customer.close();"><button class="copy" type="button">Copy</button>dynadict.customer.close();</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="created = dynadict.createtable(&#x27;CUSTOMER&#x27;);
+opened = dynadict.opentable(&#x27;CUSTOMER&#x27;);
+dynadict.customer.close();"><button class="copy" type="button">Copy</button>created = dynadict.createtable('CUSTOMER');
+opened = dynadict.opentable('CUSTOMER');
+dynadict.customer.close();</div></div>
+<div class="nav"><a href="declare.html"><small>&larr; Previous</small><b>Declare</b></a><a class="nx" href="add-rows.html"><small>Next &rarr;</small><b>Add rows</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

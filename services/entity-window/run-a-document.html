@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run a document - The DACS entity window - DACS services guide</title>
+<meta name="description" content="Select a document and press Run Document. DACS opens it, runs it and posts the results to the entity.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../entity-window.html">&larr; The DACS entity window</a><span class="brand">Accounting Dynamics</span><h1>Run a document</h1><p>Select a document and press <b>Run Document</b>. DACS opens it, runs it and posts the results to the entity.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../entity-window.html"><b>The DACS entity window</b></a></p><p class="intro">Running a document does what the document is for: a chart setup builds the smart chart, an Excel workbook imports its journal, a journal document posts, a report script prints the report.</p><p>DACS chooses how to run it from the document's service: DACS documents and scripts run as scripts, Excel workbooks open in Excel and run their import, Word documents open in Word.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Get the documents for the year.</p></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Select the document in the list.</p></div></div><div class="step"><div class="num">3</div><div class="sb"><p style="margin:6px 0">Press <b>Run Document</b>.</p></div></div><div class="step"><div class="num">4</div><div class="sb"><p style="margin:6px 0">Check the result in the entity's FINANCE MODELS or FINANCIAL REPORTS folder for the year.</p></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>An Excel workbook registered with AUTOCLOSE is saved and Excel is closed at the end of the run.</li><li>The same steps can run with no one at the screen - see <a href="../automation/run-in-order.html">Run in order</a>.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="row = guidacdacsdocs.GETKEYVALUE(&#x27;EntityID,EntityYearNo,DocService,DocName&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;DACSDOCUMENT&#x27;,&#x27;ABCDCODIVS 2026 Two Entity Report.txt&#x27;);
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Select and run the report&#x27;));
+{ LISTFolderDACSEntityScripts.controlevent(row,&#x27;NEWSELECTION&#x27;); OkRunDacButton.controlevent(0,&#x27;ACCEPTED&#x27;); };
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Close the window&#x27;));
+{ guidacsentitywindow.close(); };"><button class="copy" type="button">Copy</button>row = guidacdacsdocs.GETKEYVALUE('EntityID,EntityYearNo,DocService,DocName','ABCNO3COYDEMO','2026','DACSDOCUMENT','ABCDCODIVS 2026 Two Entity Report.txt');
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Select and run the report'));
+{ LISTFolderDACSEntityScripts.controlevent(row,'NEWSELECTION'); OkRunDacButton.controlevent(0,'ACCEPTED'); };
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Close the window'));
+{ guidacsentitywindow.close(); };</div></div>
+<div class="nav"><a href="documents-for-the-year.html"><small>&larr; Previous</small><b>Documents for the year</b></a><a class="nx" href="finance-models.html"><small>Next &rarr;</small><b>Finance models</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Per entity - Fonts, colours and number formats - DACS services guide</title>
+<meta name="description" content="Each entity&#x27;s pictures and styles are saved with its chart.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../smartchart-appearance.html">&larr; Fonts, colours and number formats</a><span class="brand">Accounting Dynamics</span><h1>Per entity</h1><p>Each entity's pictures and styles are saved with its chart.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../smartchart-appearance.html"><b>Fonts, colours and number formats</b></a></p><p class="intro">Styles and pictures are saved with each entity's chart, so two entities in one group report can format the same account differently.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Save the chart; the style and picture files are written beside it.</p><div class="code" data-code="SMARTCHART.SAVE();"><button class="copy" type="button">Copy</button>SMARTCHART.SAVE();</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Files: &lt;entity&gt; TBACCOUNTGROUPTYPES AccountColorProperties.XML and AccountPictures.XML.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.SAVE();"><button class="copy" type="button">Copy</button>SMARTCHART.SAVE();</div></div>
+<div class="nav"><a href="named-formats.html"><small>&larr; Previous</small><b>Named formats</b></a><a class="nx" href="../smartchart-appearance.html"><small>Back to &rarr;</small><b>Fonts, colours and number formats</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

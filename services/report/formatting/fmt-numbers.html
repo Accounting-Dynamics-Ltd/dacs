@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number formats and pictures - DACS services guide</title>
+<meta name="description" content="Named formats with a version for each application, per entity.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Number formats and pictures</h1><p>Named formats with a version for each application, per entity.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Report formatting</b></a></p><p class="intro">A <b>picture</b> is a named number format. Each picture holds a format for each application - EXCEL, DEFAULT (the DACS screens), WORD and HTML - so one name gives the right format wherever the report goes. An account names its picture; with none, its own Excel number format is used.</p><p>Pictures are saved with each entity's chart, so the same account can be formatted differently by two entities in one report. A report can also define pictures for one run, for every entity or one.</p></div>
+<div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>MONEY2</code></td><td>EXCEL &#x27;#,##0.00;(#,##0.00);-&#x27;, DEFAULT &#x27;@N-15.2&#x27;</td><td>Two decimals, negatives in brackets, zero as a dash.</td></tr><tr><td><code>WHOLE</code></td><td>EXCEL &#x27;#,##0;(#,##0);-&#x27;, DEFAULT &#x27;@N-15&#x27;</td><td>Whole numbers.</td></tr></table></div>
+<div class="card"><h2>Where to find it</h2><h3>Where they are kept</h3><p>&lt;entity&gt; TBACCOUNTGROUPTYPES AccountPictures.XML, beside the styles.</p></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.PICTURE(&#x27;MONEY2&#x27;,&#x27;EXCEL&#x27;,&#x27;#,##0.00;(#,##0.00);-&#x27;);
+SMARTCHART.PICTURE(&#x27;MONEY2&#x27;,&#x27;DEFAULT&#x27;,&#x27;@N-15.2&#x27;);
+SMARTCHART.PICTURE(&#x27;WHOLE&#x27;,&#x27;EXCEL&#x27;,&#x27;#,##0;(#,##0);-&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PICTURE&#x27;,&#x27;WHOLE&#x27;,&#x27;EXCEL&#x27;,&#x27;#,##0;(#,##0);-&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.PICTURE('MONEY2','EXCEL','#,##0.00;(#,##0.00);-');
+SMARTCHART.PICTURE('MONEY2','DEFAULT','@N-15.2');
+SMARTCHART.PICTURE('WHOLE','EXCEL','#,##0;(#,##0);-');
+TRIALBALANCE.CONSOLIDATED.REPORT('PICTURE','WHOLE','EXCEL','#,##0;(#,##0);-','ABCNO3COYDEMO','2026');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>SMARTCHART.PICTURE(name, application, format)</code></td><td>Defines a picture in the chart.</td></tr><tr><td><code>SMARTCHART.ACCOUNT.FONT.PICTURE(name)</code></td><td>Gives the account in focus its picture.</td></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PICTURE&#x27;, name, application, format[, entity, year])</code></td><td>Defines a picture for one run.</td></tr></table></details>
+<div class="nav"><a href="fmt-sections.html"><small>&larr; Previous</small><b>How each section looks</b></a><a class="nx" href="fmt-colours.html"><small>Next &rarr;</small><b>Colours</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

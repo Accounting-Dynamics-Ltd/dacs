@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B2B application plug-in to the world - Plug and play add-ins - DACS services guide</title>
+<meta name="description" content="Through UBS, DACS reaches the world&#x27;s web services, AI services and web sites, and hands work to HTTP job servers that any program can call.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../add-ins.html">&larr; Plug and play add-ins</a><span class="brand">Accounting Dynamics</span><h1>B2B application plug-in to the world</h1><p>Through UBS, DACS reaches the world's web services, AI services and web sites, and hands work to HTTP job servers that any program can call.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../add-ins.html"><b>Plug and play add-ins</b></a></p><p class="intro">Plugging into UBS makes DACS a business to business application. Every service UBS has, DACS scripts and add-ins have too: <b>web services and JSON</b> to talk to any service on the internet and read its answers; <b>AI services</b> - hosted ones such as Google Gemini, and AI models running on the same computer; a <b>browser</b> UBS drives itself, to open web pages, fill them in, press their buttons and read the answers; <b>email</b> to send results; and <b>Excel, Word and PDF</b> to produce them.</p><p>The <b>HTTP job server</b> lets other programs hand work to UBS. A program posts a job - a UBS script with its request - carries on with its own work, and collects the answer later. Several jobs run at once, each on its own worker, and lanes with spacing and retries keep a busy web service or a free AI account from being overloaded. Any program that can make a web request can use it: a business application, a UBS script, a batch file with curl, or another service.</p><p>The Tax AI Co Pilot works this way: it hands each tax mapping question to the job server, which asks the AI model and returns the answer - for a New Zealand return, and in the same way for US and German returns, where only the job script's question changes.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Load the process add-in and point it at the job server.</p><div class="code" data-code="r = addon(&#x27;process&#x27;, &#x27;C:\\UBS\\addons\\&#x27;);
+process.http.server = &#x27;http://127.0.0.1:18110&#x27;;"><button class="copy" type="button">Copy</button>r = addon('process', 'C:\\UBS\\addons\\');
+process.http.server = 'http://127.0.0.1:18110';</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Hand a job to the server in its own lane, with spacing and retries.</p><div class="code" data-code="j = process.http.post(&#x27;aiask&#x27;, jsonbuild(&#x27;port&#x27;, 5273, &#x27;model&#x27;, &#x27;phi-3.5-mini&#x27;, &#x27;question&#x27;, &#x27;Which IR4 line does account 302 Bank Charges belong to?&#x27;), &#x27;ai&#x27;, 4000, 6);"><button class="copy" type="button">Copy</button>j = process.http.post('aiask', jsonbuild('port', 5273, 'model', 'phi-3.5-mini', 'question', 'Which IR4 line does account 302 Bank Charges belong to?'), 'ai', 4000, 6);</div></div></div><div class="step"><div class="num">3</div><div class="sb"><p style="margin:6px 0">Wait for the answer.</p><div class="code" data-code="ok = process.http.wait(j, 120000);"><button class="copy" type="button">Copy</button>ok = process.http.wait(j, 120000);</div></div></div><div class="step"><div class="num">4</div><div class="sb"><p style="margin:6px 0">Or open a web page with the browser add-in and read it.</p><div class="code" data-code="r = addon(&#x27;browser&#x27;, &#x27;C:\\UBS\\addons\\&#x27;);
+ok = browser.open(&#x27;https://www.example.com&#x27;);
+t = browser.title;
+browser.close();"><button class="copy" type="button">Copy</button>r = addon('browser', 'C:\\UBS\\addons\\');
+ok = browser.open('https://www.example.com');
+t = browser.title;
+browser.close();</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Today the job server answers programs on the same computer. AI will extend it to accept and talk to the world - business partners' programs and services calling in, as well as DACS calling out.</li><li>The job server, the process and browser add-ins and the hosted AI services are part of the 64-bit UBS edition - see <a href="https://quantum-dynamics-ltd.github.io/iubss/services/win64/http-job-server.html">The 64-bit HTTP job server</a> and <a href="https://quantum-dynamics-ltd.github.io/iubss/services/win64/ubs-64bit.html">UBS on 64-bit Windows</a> in the UBS Services Guide.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="r = addon(&#x27;process&#x27;, &#x27;C:\\UBS\\addons\\&#x27;);
+process.http.server = &#x27;http://127.0.0.1:18110&#x27;;
+j = process.http.post(&#x27;aiask&#x27;, jsonbuild(&#x27;port&#x27;, 5273, &#x27;model&#x27;, &#x27;phi-3.5-mini&#x27;, &#x27;question&#x27;, &#x27;Which IR4 line does account 302 Bank Charges belong to?&#x27;), &#x27;ai&#x27;, 4000, 6);
+ok = process.http.wait(j, 120000);
+r = addon(&#x27;browser&#x27;, &#x27;C:\\UBS\\addons\\&#x27;);
+ok = browser.open(&#x27;https://www.example.com&#x27;);
+t = browser.title;
+browser.close();"><button class="copy" type="button">Copy</button>r = addon('process', 'C:\\UBS\\addons\\');
+process.http.server = 'http://127.0.0.1:18110';
+j = process.http.post('aiask', jsonbuild('port', 5273, 'model', 'phi-3.5-mini', 'question', 'Which IR4 line does account 302 Bank Charges belong to?'), 'ai', 4000, 6);
+ok = process.http.wait(j, 120000);
+r = addon('browser', 'C:\\UBS\\addons\\');
+ok = browser.open('https://www.example.com');
+t = browser.title;
+browser.close();</div></div>
+<div class="nav"><a href="prints-in-the-report.html"><small>&larr; Previous</small><b>Prints in the report</b></a><a class="nx" href="external-database-connection-accessing.html"><small>Next &rarr;</small><b>External database connection accessing</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

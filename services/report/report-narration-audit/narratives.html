@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Narratives - Narration and audit - DACS services guide</title>
+<meta name="description" content="Choose a narrative by name, or a combination by number.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../report-narration-audit.html">&larr; Narration and audit</a><span class="brand">Accounting Dynamics</span><h1>Narratives</h1><p>Choose a narrative by name, or a combination by number.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../report-narration-audit.html"><b>Narration and audit</b></a></p><p class="intro">NARRATION switches the narrative on and chooses what it covers.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Choose a narrative.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;NARRATION&#x27;,&#x27;ENTITYOVERVIEW&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('NARRATION','ENTITYOVERVIEW');</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Switch it off.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;NARRATION&#x27;,&#x27;OFF&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('NARRATION','OFF');</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Names: DEFAULT, ENTITYOVERVIEW, PLSTATEMENT, ALLSUMMINGTOTALS, NZCOMPLIANCE, REPORTSTRUCTURE, FULLNARRATIVE, DIAGNOSTICALL, ZEROSUPPRESSED; or a number for any combination.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;NARRATION&#x27;,&#x27;ENTITYOVERVIEW&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;NARRATION&#x27;,&#x27;OFF&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('NARRATION','ENTITYOVERVIEW');
+TRIALBALANCE.CONSOLIDATED.REPORT('NARRATION','OFF');</div></div>
+<div class="nav"><a href="../report-narration-audit.html"><small>&larr; Back to</small><b>Narration and audit</b></a><a class="nx" href="audit-of-totals.html"><small>Next &rarr;</small><b>Audit of totals</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

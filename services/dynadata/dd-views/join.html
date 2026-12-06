@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join - Views and joins - DACS services guide</title>
+<meta name="description" content="Join tables on a key, at any depth.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../dd-views.html">&larr; Views and joins</a><span class="brand">Accounting Dynamics</span><h1>Join</h1><p>Join tables on a key, at any depth.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../dd-views.html"><b>Views and joins</b></a></p><p class="intro">A JOIN names the key of the joined table and the field it matches; its PROJECT lists the fields taken; END closes each level.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Customers and their orders.</p><div class="code" data-code="dynadict.addview(&#x27;ORDVIEW&#x27;,&#x27;OrdView VIEW(CUSTOMER),ORDER(`+CUS:ID`)|PROJECT(CUS:ID,CUS:NAME)|JOIN(ORD:KEYCUST,CUS:ID)|PROJECT(ORD:ORDNO,ORD:AMOUNT)|END|END&#x27;);
+dynadict.openview(&#x27;ORDVIEW&#x27;);
+dynadict.viewload(&#x27;ORDVIEW&#x27;);
+dynadict.closeview(&#x27;ORDVIEW&#x27;);"><button class="copy" type="button">Copy</button>dynadict.addview('ORDVIEW','OrdView VIEW(CUSTOMER),ORDER(`+CUS:ID`)|PROJECT(CUS:ID,CUS:NAME)|JOIN(ORD:KEYCUST,CUS:ID)|PROJECT(ORD:ORDNO,ORD:AMOUNT)|END|END');
+dynadict.openview('ORDVIEW');
+dynadict.viewload('ORDVIEW');
+dynadict.closeview('ORDVIEW');</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.addview(&#x27;ORDVIEW&#x27;,&#x27;OrdView VIEW(CUSTOMER),ORDER(`+CUS:ID`)|PROJECT(CUS:ID,CUS:NAME)|JOIN(ORD:KEYCUST,CUS:ID)|PROJECT(ORD:ORDNO,ORD:AMOUNT)|END|END&#x27;);
+dynadict.openview(&#x27;ORDVIEW&#x27;);
+dynadict.viewload(&#x27;ORDVIEW&#x27;);
+dynadict.closeview(&#x27;ORDVIEW&#x27;);"><button class="copy" type="button">Copy</button>dynadict.addview('ORDVIEW','OrdView VIEW(CUSTOMER),ORDER(`+CUS:ID`)|PROJECT(CUS:ID,CUS:NAME)|JOIN(ORD:KEYCUST,CUS:ID)|PROJECT(ORD:ORDNO,ORD:AMOUNT)|END|END');
+dynadict.openview('ORDVIEW');
+dynadict.viewload('ORDVIEW');
+dynadict.closeview('ORDVIEW');</div></div>
+<div class="nav"><a href="../dd-views.html"><small>&larr; Back to</small><b>Views and joins</b></a><a class="nx" href="order.html"><small>Next &rarr;</small><b>Order</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

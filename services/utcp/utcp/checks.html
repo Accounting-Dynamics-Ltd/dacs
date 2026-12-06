@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checks - UTCP - Universal Tax Calculator Processor - DACS services guide</title>
+<meta name="description" content="Validate a form, and run check scripts against expected results.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../index.html">&larr; UTCP - Universal Tax Calculator Processor</a><span class="brand">Accounting Dynamics</span><h1>Checks</h1><p>Validate a form, and run check scripts against expected results.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../index.html"><b>UTCP - Universal Tax Calculator Processor</b></a></p><p class="intro">A form can be validated, and check scripts compare calculated returns with expected results.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Run the checks of a form.</p></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>The New Zealand IR3 and IR4 templates are checked against worked cases, including 17 IR3 2025 cases with 498 checks.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="taxformmanager(&#x27;FORM&#x27;,&#x27;ASSIGN&#x27;,&#x27;NZ&#x27;,&#x27;IR4&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;2026&#x27;,&#x27;TAXFORM&#x27;);
+taxform.calculate();
+taxformmanager(&#x27;FORM&#x27;,&#x27;SAVE&#x27;,&#x27;NZ&#x27;,&#x27;IR4&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;2026&#x27;,&#x27;TAXFORM&#x27;);"><button class="copy" type="button">Copy</button>taxformmanager('FORM','ASSIGN','NZ','IR4','ABC NO 3 COY LTD','2026','TAXFORM');
+taxform.calculate();
+taxformmanager('FORM','SAVE','NZ','IR4','ABC NO 3 COY LTD','2026','TAXFORM');</div></div>
+<div class="nav"><a href="entity-returns.html"><small>&larr; Previous</small><b>Entity returns</b></a><a class="nx" href="../index.html"><small>Back to &rarr;</small><b>UTCP - Universal Tax Calculator Processor</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nested groups - Named structures and references - DACS services guide</title>
+<meta name="description" content="GROUP within GROUP, with prefixes and DIM.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../dd-structures.html">&larr; Named structures and references</a><span class="brand">Accounting Dynamics</span><h1>Nested groups</h1><p>GROUP within GROUP, with prefixes and DIM.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../dd-structures.html"><b>Named structures and references</b></a></p><p class="intro">Groups nest inside queues and records, each with its prefix; a group can be an array.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">A queue with a group.</p><div class="code" data-code="dynadict.addqueue(&#x27;REFQ&#x27;,&#x27;RefQ QUEUE,PRE(RQ),THREAD|ID LONG|ADDR GROUP,PRE(ADR)|STREET STRING(20)|END|END&#x27;);"><button class="copy" type="button">Copy</button>dynadict.addqueue('REFQ','RefQ QUEUE,PRE(RQ),THREAD|ID LONG|ADDR GROUP,PRE(ADR)|STREET STRING(20)|END|END');</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.addqueue(&#x27;REFQ&#x27;,&#x27;RefQ QUEUE,PRE(RQ),THREAD|ID LONG|ADDR GROUP,PRE(ADR)|STREET STRING(20)|END|END&#x27;);"><button class="copy" type="button">Copy</button>dynadict.addqueue('REFQ','RefQ QUEUE,PRE(RQ),THREAD|ID LONG|ADDR GROUP,PRE(ADR)|STREET STRING(20)|END|END');</div></div>
+<div class="nav"><a href="references.html"><small>&larr; Previous</small><b>References</b></a><a class="nx" href="../dd-structures.html"><small>Back to &rarr;</small><b>Named structures and references</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

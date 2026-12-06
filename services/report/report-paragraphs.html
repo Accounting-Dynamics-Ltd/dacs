@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report paragraphs and events - DACS services guide</title>
+<meta name="description" content="Notes, schedules and tables printed with a report, at the moment you choose.">
+<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Report paragraphs and events</h1><p>Notes, schedules and tables printed with a report, at the moment you choose.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>The entity report</b></a></p><p class="intro">A report can carry <b>paragraphs</b>: notes to the accounts, dividend schedules, tax statements and any other table. Paragraph sets are kept with the entity and can be loaded into a report, and new sets can be made and saved.</p><p>Paragraphs can be printed on <b>report events</b> - when the report opens, before or after each entity, before or after the totals, at the header or footer, or at the end - and only when a condition holds, such as an account not being zero.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="report-paragraphs/paragraph-sets.html"><b>&#128221; Paragraph sets</b><span>Make, load and save sets of paragraphs for an entity.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-paragraphs/print-with-the-report.html"><b>&#128424; Print with the report</b><span>Load a set into the report for the first entity or a named entity.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-paragraphs/read-the-figures.html"><b>&#128202; Read the figures</b><span>A paragraph can read any figure of the report: an account's CASH, TAX, virtual or consolidated value, the entity's name or tax rate.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-paragraphs/on-report-events.html"><b>&#9200; On report events</b><span>Print at the event you choose, for one entity and year, once or for every entity, in the order you set.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-paragraphs/conditions.html"><b>&#10067; Conditions</b><span>Print only when an account or figure is zero, not zero, greater than or less than a value.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-paragraphs/tax-tables.html"><b>&#127475;&#127487; Tax tables</b><span>The tax add-in services print their own tables as paragraphs: tax statements, payment schedules, imputation accounts, group tax ledgers and the tax filing table.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card"><h2>Where to find it</h2><h3>Where they are kept</h3><p>Paragraph scripts are kept in the paragraphdocs folder of the entity's chart folder.</p></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Report events include REPORTOPEN, PREENTITYLOOP, POSTENTITYLOOP, PRETOTALSCALCULATION, POSTTOTALSCALCULATION, PRINTHEADER, PRINTFOOTER, PRINTDETAIL and REPORTCLOSE.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="wgui(guievents(&#x27;MULTIENTITYREPORTS&#x27;,&#x27;EVENTS&#x27;,&#x27;PRINTREPORTEND&#x27;,&#x27;&#x27;,&#x27;2026&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;ONCE&#x27;)) {
+   paragraphs.excel.addparagraph(&#x27;TAXSCHEDULE&#x27;, 1, 1);
+   printrow = 1;
+   printrow = nztaxfiled.printparagraph(&#x27;TAXSCHEDULE&#x27;, 2026, printrow);
+   report.command(&#x27;GENERATEPARAGRAPHS&#x27;);
+};"><button class="copy" type="button">Copy</button>wgui(guievents('MULTIENTITYREPORTS','EVENTS','PRINTREPORTEND','','2026','','','','ONCE')) {
+   paragraphs.excel.addparagraph('TAXSCHEDULE', 1, 1);
+   printrow = 1;
+   printrow = nztaxfiled.printparagraph('TAXSCHEDULE', 2026, printrow);
+   report.command('GENERATEPARAGRAPHS');
+};</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>PARAGRAPHMANAGER.NEWPARAGRAPHS(name) / LOADPARAGRAPHS(name) / SAVEPARAGRAPHS(name)</code></td><td>The entity&#x27;s paragraph sets.</td></tr><tr><td><code>report.loadparagraphs(name[, entity])</code></td><td>In a report script: runs the paragraph set into the report.</td></tr><tr><td><code>tb.account = code; x = tb.tax.ytd; x = tb.cash.ob; x = tb.virtual.ytd; x = tb.consolidated.ytd</code></td><td>In a report script: reads figures.</td></tr><tr><td><code>x = tb.lentityname; x = tb.entitytaxrate</code></td><td>In a report script: the entity in focus.</td></tr><tr><td><code>paragraphs.excel.addparagraph(name, ...)</code></td><td>Adds a paragraph to the report.</td></tr><tr><td><code>wgui(guievents(&#x27;MULTIENTITYREPORTS&#x27;,&#x27;EVENTS&#x27;, event, entity, year, condition, account, second event, scope, order)) { ... };</code></td><td>Runs the body on a report event; scope ONCE or EVERYENTITY.</td></tr><tr><td><code>report.command(&#x27;GENERATEPARAGRAPHS&#x27;)</code></td><td>Prints the paragraphs added.</td></tr></table></details>
+<div class="nav"><a href="multi-entity-report.html"><small>&larr; Previous</small><b>Multi entity report layout</b></a><a class="nx" href="../dynadata/index.html"><small>Next &rarr;</small><b>Dyna Data Group</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build it once - The smart chart - DACS services guide</title>
+<meta name="description" content="The chart is built by the entity&#x27;s chart setup document and saved with the entity for the year.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../index.html">&larr; The smart chart</a><span class="brand">Accounting Dynamics</span><h1>Build it once</h1><p>The chart is built by the entity's chart setup document and saved with the entity for the year.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../index.html"><b>The smart chart</b></a></p><p class="intro">The chart is built by the entity's chart setup document: it creates and opens the entity, then adds each account with its properties, and saves the chart. Running the document again rebuilds the chart the same way.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Start the setup document with the entity.</p><div class="code" data-code="FINANCIALFOLDER.CREATEENTITY(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;,&#x27;ABCDCODIVSGROUP&#x27;);
+FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.CREATEENTITY('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026','ABCDCODIVSGROUP');
+FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Add each account and its properties.</p><div class="code" data-code="SMARTCHART.ADD(&#x27;302&#x27;,&#x27;ANZ Bank Charges&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;302&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;GENEXP&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.ADD('302','ANZ Bank Charges');
+SMARTCHART.SETPROPERTY('GET','302');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','GENEXP');</div></div></div><div class="step"><div class="num">3</div><div class="sb"><p style="margin:6px 0">Save the chart.</p><div class="code" data-code="SMARTCHART.SAVE();"><button class="copy" type="button">Copy</button>SMARTCHART.SAVE();</div></div></div><div class="step"><div class="num">4</div><div class="sb"><p style="margin:6px 0">Register the setup document and run it from the entity window.</p></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>A chart saved without first loading holds only the accounts added in that run. Keep chart changes in the setup document.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.CREATEENTITY(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;,&#x27;ABCDCODIVSGROUP&#x27;);
+FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+SMARTCHART.ADD(&#x27;302&#x27;,&#x27;ANZ Bank Charges&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;302&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;GENEXP&#x27;);
+SMARTCHART.SAVE();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.CREATEENTITY('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026','ABCDCODIVSGROUP');
+FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+SMARTCHART.ADD('302','ANZ Bank Charges');
+SMARTCHART.SETPROPERTY('GET','302');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','GENEXP');
+SMARTCHART.SAVE();</div></div>
+<div class="nav"><a href="../index.html"><small>&larr; Back to</small><b>The smart chart</b></a><a class="nx" href="automatic-coding.html"><small>Next &rarr;</small><b>Automatic coding</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

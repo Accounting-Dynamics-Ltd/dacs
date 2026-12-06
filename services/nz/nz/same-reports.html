@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same reports - New Zealand - DACS services guide</title>
+<meta name="description" content="New Zealand tables print as paragraphs in the same group reports.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../index.html">&larr; New Zealand</a><span class="brand">Accounting Dynamics</span><h1>Same reports</h1><p>New Zealand tables print as paragraphs in the same group reports.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../index.html"><b>New Zealand</b></a></p><p class="intro">Each New Zealand service prints its table as paragraphs of the group report, on the report event chosen.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Print the tax filing table at the end of the report.</p><div class="code" data-code="wgui(guievents(&#x27;MULTIENTITYREPORTS&#x27;,&#x27;EVENTS&#x27;,&#x27;PRINTREPORTEND&#x27;,&#x27;&#x27;,&#x27;2026&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;ONCE&#x27;)) {
+   paragraphs.excel.addparagraph(&#x27;TAXSCHEDULE&#x27;, 1, 1);
+   printrow = nztaxfiled.printparagraph(&#x27;TAXSCHEDULE&#x27;, 2026, 1);
+   report.command(&#x27;GENERATEPARAGRAPHS&#x27;);
+};"><button class="copy" type="button">Copy</button>wgui(guievents('MULTIENTITYREPORTS','EVENTS','PRINTREPORTEND','','2026','','','','ONCE')) {
+   paragraphs.excel.addparagraph('TAXSCHEDULE', 1, 1);
+   printrow = nztaxfiled.printparagraph('TAXSCHEDULE', 2026, 1);
+   report.command('GENERATEPARAGRAPHS');
+};</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="wgui(guievents(&#x27;MULTIENTITYREPORTS&#x27;,&#x27;EVENTS&#x27;,&#x27;PRINTREPORTEND&#x27;,&#x27;&#x27;,&#x27;2026&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;ONCE&#x27;)) {
+   paragraphs.excel.addparagraph(&#x27;TAXSCHEDULE&#x27;, 1, 1);
+   printrow = nztaxfiled.printparagraph(&#x27;TAXSCHEDULE&#x27;, 2026, 1);
+   report.command(&#x27;GENERATEPARAGRAPHS&#x27;);
+};"><button class="copy" type="button">Copy</button>wgui(guievents('MULTIENTITYREPORTS','EVENTS','PRINTREPORTEND','','2026','','','','ONCE')) {
+   paragraphs.excel.addparagraph('TAXSCHEDULE', 1, 1);
+   printrow = nztaxfiled.printparagraph('TAXSCHEDULE', 2026, 1);
+   report.command('GENERATEPARAGRAPHS');
+};</div></div>
+<div class="nav"><a href="plug-in.html"><small>&larr; Previous</small><b>Plug in</b></a><a class="nx" href="../index.html"><small>Back to &rarr;</small><b>New Zealand</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

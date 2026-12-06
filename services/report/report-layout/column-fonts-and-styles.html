@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Column fonts and styles - Layouts and columns - DACS services guide</title>
+<meta name="description" content="Font, size, colour, bold, underline, shadow and wrap per column.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../report-layout.html">&larr; Layouts and columns</a><span class="brand">Accounting Dynamics</span><h1>Column fonts and styles</h1><p>Font, size, colour, bold, underline, shadow and wrap per column.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../report-layout.html"><b>Layouts and columns</b></a></p><p class="intro">Each column of the column report can have its own font and style.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Font.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;FIELDFONT&#x27;,&#x27;&lt;layout&gt;&#x27;,4,&#x27;Arial&#x27;,10,&#x27;&lt;colour&gt;&#x27;,1);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('FIELDFONT','&lt;layout&gt;',4,'Arial',10,'&lt;colour&gt;',1);</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Style.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;FIELDSTYLES&#x27;,&#x27;&lt;layout&gt;&#x27;,4,1,0,0,1);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('FIELDSTYLES','&lt;layout&gt;',4,1,0,0,1);</div></div></div><div class="step"><div class="num">3</div><div class="sb"><p style="margin:6px 0">Any other property.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;FIELDSTYLEPROP&#x27;,&#x27;&lt;layout&gt;&#x27;,4,&#x27;&lt;property&gt;&#x27;,&#x27;&lt;value&gt;&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('FIELDSTYLEPROP','&lt;layout&gt;',4,'&lt;property&gt;','&lt;value&gt;');</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>FIELDFONT values: layout, column, font, size, colour, bold. FIELDSTYLES: layout, column, underline, double underline, shadow, wrap.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;FIELDFONT&#x27;,&#x27;&lt;layout&gt;&#x27;,4,&#x27;Arial&#x27;,10,&#x27;&lt;colour&gt;&#x27;,1);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;FIELDSTYLES&#x27;,&#x27;&lt;layout&gt;&#x27;,4,1,0,0,1);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;FIELDSTYLEPROP&#x27;,&#x27;&lt;layout&gt;&#x27;,4,&#x27;&lt;property&gt;&#x27;,&#x27;&lt;value&gt;&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('FIELDFONT','&lt;layout&gt;',4,'Arial',10,'&lt;colour&gt;',1);
+TRIALBALANCE.CONSOLIDATED.REPORT('FIELDSTYLES','&lt;layout&gt;',4,1,0,0,1);
+TRIALBALANCE.CONSOLIDATED.REPORT('FIELDSTYLEPROP','&lt;layout&gt;',4,'&lt;property&gt;','&lt;value&gt;');</div></div>
+<div class="nav"><a href="your-own-columns.html"><small>&larr; Previous</small><b>Your own columns</b></a><a class="nx" href="compact.html"><small>Next &rarr;</small><b>Compact</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same results - The extended version - DACS services guide</title>
+<meta name="description" content="Each change is checked against the base engine&#x27;s output.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../dd-extended.html">&larr; The extended version</a><span class="brand">Accounting Dynamics</span><h1>Same results</h1><p>Each change is checked against the base engine's output.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../dd-extended.html"><b>The extended version</b></a></p><p class="intro">Each change in the extended version is checked by running the same scripts on the base engine and comparing the output.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Run the dictionary tests on both versions and compare.</p><div class="code" data-code="python3 Run_DictionaryTests.py"><button class="copy" type="button">Copy</button>python3 Run_DictionaryTests.py</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="python3 Run_DictionaryTests.py"><button class="copy" type="button">Copy</button>python3 Run_DictionaryTests.py</div></div>
+<div class="nav"><a href="c-auxiliaries.html"><small>&larr; Previous</small><b>C++ auxiliaries</b></a><a class="nx" href="../dd-extended.html"><small>Back to &rarr;</small><b>The extended version</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI proposed mapping - Tax AI Co Pilot - DACS services guide</title>
+<meta name="description" content="An AI model suggests the form item for each account and value; you accept or change it.">
+<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../tax-ai-copilot.html">&larr; Tax AI Co Pilot</a><span class="brand">Accounting Dynamics</span><h1>AI proposed mapping</h1><p>An AI model suggests the form item for each account and value; you accept or change it.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../tax-ai-copilot.html"><b>Tax AI Co Pilot</b></a></p><p class="intro">An AI model is asked, for each account and value, which form item it belongs to. The choices offered are the items of the form, and the answer is checked against them. A local model on the computer or a hosted service can be used.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Switch the AI service on.</p><div class="code" data-code="aitaxcopilot.service = 1;"><button class="copy" type="button">Copy</button>aitaxcopilot.service = 1;</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Run the mapping; review the proposals and accept or change them.</p></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>The service is off by default.</li><li>The accuracy of the proposals is still being measured.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="aitaxcopilot.service = 1;"><button class="copy" type="button">Copy</button>aitaxcopilot.service = 1;</div></div>
+<div class="nav"><a href="a-four-step-wizard.html"><small>&larr; Previous</small><b>A four step wizard</b></a><a class="nx" href="form-items-from-utcp.html"><small>Next &rarr;</small><b>Form items from UTCP</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>
