@@ -4,22 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Queues and loading - DACS services guide</title>
-<meta name="description" content="Load a table into a queue, with a filter; declare queues of your own.">
-<link rel="stylesheet" href="../../css/site.css?v=6">
+<meta name="description" content="Load a table into a queue, with a filter.">
+<link rel="stylesheet" href="../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
 </head>
 <body>
-<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Queues and loading</h1><p>Load a table into a queue, with a filter; declare queues of your own.</p></section>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Queues and loading</h1><p>Load a table into a queue, with a filter.</p></section>
 <main>
-<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Dyna Data Group</b></a></p><p class="intro">tableload loads a table into a queue, all rows or those that pass a filter, whether the table is open or closed. A queue can also be declared from QUEUE text, with a prefix and THREAD.</p></div>
-<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="dd-queues/load-a-table.html"><b>&#128229; Load a table</b><span>All rows, or with a filter such as CUS:ID &gt; 1.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="dd-queues/declare-a-queue.html"><b>&#10133; Declare a queue</b><span>From QUEUE text, with prefix, THREAD, groups and references.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Dyna Data Group</b></a></p><p class="intro">tableload loads a table into a queue - all rows, or those that pass a filter - whether the table is open or closed. The queue is declared like the table's record and becomes the named structure LOADQUE.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="dd-queues/load-a-table.html"><b>&#128229; Load a table</b><span>All rows, or with a filter such as CUS:ID &gt; 1.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="dd-queues/the-loadque-structure.html"><b>&#128209; The LOADQUE structure</b><span>The loaded queue, shaped like the table, usable by name.</span><i class="more">Read more &rarr;</i></a></div></div>
 <div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.tableload(&#x27;CUSTOMER&#x27;,&#x27;&#x27;);
-dynadict.tableload(&#x27;CUSTOMER&#x27;,&#x27;CUS:ID &gt; 1&#x27;);
-dynadict.addqueue(&#x27;TARGETQ&#x27;,&#x27;TargetQ QUEUE,PRE(TQ)|ID LONG|END&#x27;);"><button class="copy" type="button">Copy</button>dynadict.tableload('CUSTOMER','');
-dynadict.tableload('CUSTOMER','CUS:ID &gt; 1');
-dynadict.addqueue('TARGETQ','TargetQ QUEUE,PRE(TQ)|ID LONG|END');</div></div>
-<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>dynadict.tableload(table, filter)</code></td><td>Loads a queue.</td></tr><tr><td><code>dynadict.addqueue(name, &#x27;QUEUE text&#x27;)</code></td><td>Declares a queue.</td></tr></table></details>
-<div class="nav"><a href="dd-views.html"><small>&larr; Previous</small><b>Views and joins</b></a><a class="nx" href="dd-structures.html"><small>Next &rarr;</small><b>Named structures and references</b></a></div>
+dynadict.tableload(&#x27;CUSTOMER&#x27;,&#x27;CUS:ID &gt; 1&#x27;);"><button class="copy" type="button">Copy</button>dynadict.tableload('CUSTOMER','');
+dynadict.tableload('CUSTOMER','CUS:ID &gt; 1');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>dynadict.tableload(table, filter)</code></td><td>Loads a queue; returns the rows, or -1 when the table is not declared.</td></tr></table></details>
+<div class="nav"><a href="dd-views.html"><small>&larr; Previous</small><b>Views and joins</b></a><a class="nx" href="dd-structures.html"><small>Next &rarr;</small><b>Named structures</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
 <script>

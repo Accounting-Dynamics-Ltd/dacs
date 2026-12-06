@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The financial entity model - executive summary - DACS model diagrams</title>
+<meta name="description" content="Many financial entities and years held in memory at once - each a container of its whole model, each stored automatically in its own folders - in a small memory footprint.">
+<link rel="stylesheet" href="../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="index.html">&larr; All models</a><span class="brand">Accounting Dynamics</span><h1>The financial entity model - executive summary</h1><p>Many financial entities and years held in memory at once - each a container of its whole model, each stored automatically in its own folders - in a small memory footprint.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <a href="index.html"><b>Model diagrams</b></a> &middot; Guide: <a href="../services/entities.html"><b>Financial entities and groups</b></a></p></div>
+<div class="card"><h2>In one paragraph</h2><p class="intro">DACS starts from <b>many financial entities</b>, not one. Companies, trusts, partnerships and individuals are kept in <b>groups</b> and registered <b>year by year</b> in <b>entity dictionaries</b>. Registering an entity builds its <b>folders</b> under Documents automatically. Opening an entity and year builds its <b>container</b> - chart, journals, trial balances, reports and tax - and any number of entities and years stay <b>in memory together</b>, one in focus at a time. Every data set is a compact list loaded from its own file only when it is used, so a very large model fits in a small memory footprint.</p></div>
+<div class="card"><h2>The layers, top to bottom</h2><div class="dg"><div class="node t6"><b>Entity dictionaries</b><small>FinancialEntities - central, or one per group</small><span>Every entity and year, with its group, type, state, tax country and folder.</span></div><div class="down"><em>register</em></div><div class="node t3"><b>Automatic folders</b><small>Documents\DACS\ENTITYDATA\&lt;group&gt;\&lt;entity&gt;\FINANCE MODELS &lt;year&gt;</small><span>Built by DACS for each entity and year; every part of the model is a file there.</span></div><div class="down"><em>open</em></div><div class="row3"><div class="node t1"><b>ABC NO 2 TRUST 2026</b><small>entity container</small><span>Its own chart, journals, trial balances, reports.</span></div><div class="node t1"><span class="tag">IN FOCUS</span><b>ABC NO 3 COY LTD 2026</b><small>entity container</small><span>In focus: every service points here.</span></div><div class="node t1"><b>ABC NO 3 COY LTD 2025</b><small>entity container</small><span>Last year, open beside this year.</span></div></div><div class="down"><em>the services act on the entity in focus</em></div><div class="node t2"><b>Journals, smart chart, trial balances, reports, tax</b><span>One set of commands for every entity - the focus decides which one.</span></div></div></div>
+<div class="card"><h2>The diagrams</h2><div class="grid" style="padding:0"><a class="svc" href="entity-dictionary-model.html"><b>Entity dictionaries</b><span>Groups, entities and years registered in entity dictionaries - an entity relationship diagram.</span></a><a class="svc" href="entity-folders-model.html"><b>Automatic entity folders</b><span>The folder tree DACS builds under Documents for every group, entity and year.</span></a><a class="svc" href="entity-container-model.html"><b>The entity container</b><span>What one entity and year holds in memory.</span></a><a class="svc" href="entities-memory-model.html"><b>Many entities in memory, one in focus</b><span>Entities and years side by side; focus, next and back; open a whole group.</span></a></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.OPENALL(&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+name = FINANCIALFOLDER.INFOCUSNAME();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPENALL('ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
+name = FINANCIALFOLDER.INFOCUSNAME();</div></div>
+<div class="nav"><a href="auto-journal-model.html"><small>&larr; Previous model</small><b>The automatic journal</b></a><a class="nx" href="entity-dictionary-model.html"><small>Next model &rarr;</small><b>Entity dictionaries</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

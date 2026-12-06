@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The entity window and its documents - DACS model diagrams</title>
+<meta name="description" content="One base window runs every document of an entity and year; new windows are GUI scripts written by AI and run from its Document Automation Manager.">
+<link rel="stylesheet" href="../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="index.html">&larr; All models</a><span class="brand">Accounting Dynamics</span><h1>The entity window and its documents</h1><p>One base window runs every document of an entity and year; new windows are GUI scripts written by AI and run from its Document Automation Manager.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <a href="index.html"><b>Model diagrams</b></a> &middot; Guide: <a href="../services/entity-window.html"><b>The DACS entity window</b></a></p></div>
+<div class="card"><h2>From the window to the services</h2><div class="dg"><div class="node t6"><b>Entity Document Automation window</b><small>the base DACS window</small><span>Lists the documents of the entity and year in focus, each registered by entity, year, service and name.</span></div><div class="down"><em>the documents of the entity</em></div><div class="row3"><div class="node t3"><b>Excel workbooks</b><small>EXCEL</small><span>Bank statements, journals and business records exported from other accounting systems - read, mapped and imported.</span></div><div class="node t3"><b>Word documents</b><small>WORD</small><span>Business records read in, and letters and reports written out from the model.</span></div><div class="node t3"><b>DACS scripts</b><span>Automatic journals, chart set up, reports - any DACS work by script.</span></div></div><div class="down"><em>a document is selected and run</em></div><div class="node t1"><b>Run the document</b><small>Run Document</small><span>The same as pressing the button - or done by script with no one at the mouse.</span></div><div class="down"><em>the document calls DACS objects</em></div><div class="row3"><div class="node t2"><b>FINANCIALFOLDER</b><span>Entities and years.</span></div><div class="node t2"><b>JOURNAL, AUTOJOURNAL</b><span>Journals and posting.</span></div><div class="node t2"><b>SMARTCHART</b><span>The chart and its rules.</span></div><div class="node t2"><b>TRIALBALANCE</b><span>Trial balances and the entity report.</span></div><div class="node t2"><b>DATASOURCE, COLUMNRANGE</b><span>Imports.</span></div><div class="node t2"><b>IRD10 and add-ins</b><span>Country modules.</span></div></div><div class="down"><em>new screens</em></div><div class="node t3"><b>GUI scripts</b><span>AI writes a GUI script; the Document Automation Manager runs it as a new window over the same services.</span></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+row = guidacdacsdocs.GETKEYVALUE(&#x27;EntityID,EntityYearNo,DocService,DocName&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;EXCEL&#x27;,&#x27;&lt;workbook&gt;.xlsm&#x27;);
+LISTFolderDACSEntityScripts.controlevent(row,&#x27;NEWSELECTION&#x27;);
+OkRunDacButton.controlevent(0,&#x27;ACCEPTED&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
+row = guidacdacsdocs.GETKEYVALUE('EntityID,EntityYearNo,DocService,DocName','ABCNO3COYDEMO','2026','EXCEL','&lt;workbook&gt;.xlsm');
+LISTFolderDACSEntityScripts.controlevent(row,'NEWSELECTION');
+OkRunDacButton.controlevent(0,'ACCEPTED');</div></div>
+<div class="nav"><a href="index.html"><small>&larr; Back to</small><b>Model diagrams</b></a><a class="nx" href="automation-model.html"><small>Next model &rarr;</small><b>Running DACS with no one at the mouse</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

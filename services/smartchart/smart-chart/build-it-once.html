@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Build it once - The smart chart - DACS services guide</title>
 <meta name="description" content="The chart is built by the entity&#x27;s chart setup document and saved with the entity for the year.">
-<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -20,16 +20,74 @@ SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,
 SMARTCHART.SETPROPERTY('GET','302');
 SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','GENEXP');</div></div></div><div class="step"><div class="num">3</div><div class="sb"><p style="margin:6px 0">Save the chart.</p><div class="code" data-code="SMARTCHART.SAVE();"><button class="copy" type="button">Copy</button>SMARTCHART.SAVE();</div></div></div><div class="step"><div class="num">4</div><div class="sb"><p style="margin:6px 0">Register the setup document and run it from the entity window.</p></div></div></div>
 <div class="card note"><h2>Good to know</h2><ul><li>A chart saved without first loading holds only the accounts added in that run. Keep chart changes in the setup document.</li></ul></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.CREATEENTITY(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;,&#x27;ABCDCODIVSGROUP&#x27;);
-FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;302&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;GENEXP&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.SETPROPERTY('GET','302');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','GENEXP');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Entity Smartchart Setup</h3><p>From the DACS script &ldquo;Entity Smartchart Setup&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.CREATEENTITY(&#x27;ABCLOADTEST&#x27;,&#x27;ABC LOAD TEST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;,&#x27;ABCDCODIVSGROUP&#x27;);
+FINANCIALFOLDER.OPEN(&#x27;ABCLOADTEST&#x27;,&#x27;ABC LOAD TEST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+SMARTCHART.ADD(&#x27;180&#x27;,&#x27;Dividends Received&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;180&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;INDIVINCOME&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;MultPartTypeID&#x27;,&#x27;DIV&#x27;);
+SMARTCHART.CONSOLIDATED.ACCOUNTTYPEDESCRIPTION(&#x27;Dividends Received&#x27;);
+SMARTCHART.ADD(&#x27;181&#x27;,&#x27;Pie Dividend Income&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;181&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;INDIVINCOME&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;MultPartTypeID&#x27;,&#x27;PIE&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountCodeMapTo&#x27;,&#x27;691&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountCodeFieldMap&#x27;,&#x27;YTD=PIEDIvExcluded&#x27;);
+SMARTCHART.CONSOLIDATED.ACCOUNTTYPEDESCRIPTION(&#x27;PIE Dividends Received&#x27;);
 SMARTCHART.ADD(&#x27;302&#x27;,&#x27;ANZ Bank Charges&#x27;);
 SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;302&#x27;);
 SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;GENEXP&#x27;);
-SMARTCHART.SAVE();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.CREATEENTITY('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026','ABCDCODIVSGROUP');
-FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+SMARTCHART.CONSOLIDATED.ACCOUNTTYPEDESCRIPTION(&#x27;Bank Charges&#x27;);
+SMARTCHART.ADD(&#x27;680&#x27;,&#x27;Bank ANZ Account Cheque&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;680&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;AC&#x27;,&#x27;SumTo&#x27;,&#x27;TOTALCURRENTASSETS&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountCRDRContra&#x27;,&#x27;1&#x27;);
+SMARTCHART.CONSOLIDATED.ACCOUNTTYPEDESCRIPTION(&#x27;ANZ Bank&#x27;);
+SMARTCHART.ADD(&#x27;690&#x27;,&#x27;ABC No 2 Trust Beneficiary Account&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;690&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;L&#x27;,&#x27;SumTo&#x27;,&#x27;TOTALLIABILITIES&#x27;);
+SMARTCHART.CONSOLIDATED.ACCOUNTTYPEDESCRIPTION(&#x27;Beneficiary Account&#x27;);
+SMARTCHART.ADD(&#x27;691&#x27;,&#x27;PIE Tax Free Reserve&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;691&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;LC&#x27;,&#x27;SumTo&#x27;,&#x27;TOTALCURRENTLIABILITIES&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;VIRTUAL&#x27;);
+SMARTCHART.CONSOLIDATED.ACCOUNTTYPEDESCRIPTION(&#x27;PIE Tax Free Reserve&#x27;);
+SMARTCHART.SAVE();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.CREATEENTITY('ABCLOADTEST','ABC LOAD TEST','ABCDCODIVSGROUP','2026','ABCDCODIVSGROUP');
+FINANCIALFOLDER.OPEN('ABCLOADTEST','ABC LOAD TEST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+SMARTCHART.ADD('180','Dividends Received');
+SMARTCHART.SETPROPERTY('GET','180');
+<mark>SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','INDIVINCOME');</mark>
+<mark>SMARTCHART.SETPROPERTY('ASSIGN','MultPartTypeID','DIV');</mark>
+<mark>SMARTCHART.CONSOLIDATED.ACCOUNTTYPEDESCRIPTION('Dividends Received');</mark>
+SMARTCHART.ADD('181','Pie Dividend Income');
+SMARTCHART.SETPROPERTY('GET','181');
+<mark>SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','INDIVINCOME');</mark>
+<mark>SMARTCHART.SETPROPERTY('ASSIGN','MultPartTypeID','PIE');</mark>
+<mark>SMARTCHART.SETPROPERTY('ASSIGN','AccountCodeMapTo','691');</mark>
+<mark>SMARTCHART.SETPROPERTY('ASSIGN','AccountCodeFieldMap','YTD=PIEDIvExcluded');</mark>
+<mark>SMARTCHART.CONSOLIDATED.ACCOUNTTYPEDESCRIPTION('PIE Dividends Received');</mark>
 SMARTCHART.ADD('302','ANZ Bank Charges');
-SMARTCHART.SETPROPERTY('GET','302');
-SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','GENEXP');
+<mark>SMARTCHART.SETPROPERTY('GET','302');</mark>
+<mark>SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','GENEXP');</mark>
+<mark>SMARTCHART.CONSOLIDATED.ACCOUNTTYPEDESCRIPTION('Bank Charges');</mark>
+SMARTCHART.ADD('680','Bank ANZ Account Cheque');
+SMARTCHART.SETPROPERTY('GET','680');
+<mark>SMARTCHART.SETPROPERTY('ASSIGN','AccountType','AC','SumTo','TOTALCURRENTASSETS');</mark>
+<mark>SMARTCHART.SETPROPERTY('ASSIGN','AccountCRDRContra','1');</mark>
+<mark>SMARTCHART.CONSOLIDATED.ACCOUNTTYPEDESCRIPTION('ANZ Bank');</mark>
+SMARTCHART.ADD('690','ABC No 2 Trust Beneficiary Account');
+SMARTCHART.SETPROPERTY('GET','690');
+<mark>SMARTCHART.SETPROPERTY('ASSIGN','AccountType','L','SumTo','TOTALLIABILITIES');</mark>
+<mark>SMARTCHART.CONSOLIDATED.ACCOUNTTYPEDESCRIPTION('Beneficiary Account');</mark>
+SMARTCHART.ADD('691','PIE Tax Free Reserve');
+SMARTCHART.SETPROPERTY('GET','691');
+<mark>SMARTCHART.SETPROPERTY('ASSIGN','AccountType','LC','SumTo','TOTALCURRENTLIABILITIES');</mark>
+SMARTCHART.SETPROPERTY('VIRTUAL');
+<mark>SMARTCHART.CONSOLIDATED.ACCOUNTTYPEDESCRIPTION('PIE Tax Free Reserve');</mark>
 SMARTCHART.SAVE();</div></div>
 <div class="nav"><a href="../index.html"><small>&larr; Back to</small><b>The smart chart</b></a><a class="nx" href="automatic-coding.html"><small>Next &rarr;</small><b>Automatic coding</b></a></div>
 </main>

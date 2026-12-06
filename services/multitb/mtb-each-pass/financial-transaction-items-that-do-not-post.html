@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Financial Transaction Items that do not post - What each posting does - DACS services guide</title>
+<meta name="description" content="No account code, no change since the last posting, or an account not in the chart.">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../mtb-each-pass.html">&larr; What each posting does</a><span class="brand">Accounting Dynamics</span><h1>Financial Transaction Items that do not post</h1><p>No account code, no change since the last posting, or an account not in the chart.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../mtb-each-pass.html"><b>What each posting does</b></a></p><p class="intro">A Financial Transaction Item with no account code, a Financial Transaction Item unchanged since its last posting, and a Financial Transaction Item whose account is not in the chart, do not post. Unmatched accounts are counted on the page.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Add the account to the chart first.</p><div class="code" data-code="SMARTCHART.ADD(&#x27;305&#x27;,&#x27;Accounting Fees&#x27;);
+SMARTCHART.SAVE();"><button class="copy" type="button">Copy</button>SMARTCHART.ADD('305','Accounting Fees');
+SMARTCHART.SAVE();</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.ADD(&#x27;305&#x27;,&#x27;Accounting Fees&#x27;);
+SMARTCHART.SAVE();"><button class="copy" type="button">Copy</button>SMARTCHART.ADD('305','Accounting Fees');
+SMARTCHART.SAVE();</div></div>
+<div class="nav"><a href="../mtb-each-pass.html"><small>&larr; Back to</small><b>What each posting does</b></a><a class="nx" href="accounts-added.html"><small>Next &rarr;</small><b>Accounts added</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

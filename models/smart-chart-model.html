@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How accounts add up to totals - DACS model diagrams</title>
+<meta name="description" content="Accounts sum to totals, totals sum to totals, a virtual account carries a figure without building a balance, and every row can map to a tax form line.">
+<link rel="stylesheet" href="../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="index.html">&larr; All models</a><span class="brand">Accounting Dynamics</span><h1>How accounts add up to totals</h1><p>Accounts sum to totals, totals sum to totals, a virtual account carries a figure without building a balance, and every row can map to a tax form line.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <a href="index.html"><b>Model diagrams</b></a> &middot; Guide: <a href="../services/smartchart/index.html"><b>The smart chart</b></a></p></div>
+<div class="card"><h2>From accounts to the net figure</h2><div class="dg"><div class="flow"><div class="node t1"><b>180 Dividends Received</b><small>AccountType P</small><span>SumTo INDIVINCOME</span></div><div class="rt">&#10140;</div><div class="node t1"><b>181 Pie Dividend Income</b><small>AccountType P</small><span>SumTo INDIVINCOME</span></div><div class="rt">&#10140;</div><div class="node t1"><b>302 ANZ Bank Charges</b><small>AccountType P</small><span>SumTo GENEXP</span></div></div><div class="down"><em>SumTo</em></div><div class="flow"><div class="node t2"><b>INDIVINCOME</b><small>AccountType X, TOTAL</small><span>Investment income</span></div><div class="rt">&#10140;</div><div class="node t2"><b>GENEXP</b><small>AccountType X, TOTAL</small><span>General expenses</span></div></div><div class="down"><em>SumTo</em></div><div class="node t4"><b>NETBEFORETAX</b><small>AccountType X, TOTAL</small><span>Net profit before tax.</span></div></div></div>
+<div class="card"><h2>A virtual account</h2><div class="dg"><div class="flow"><div class="node t1"><b>181 Pie Dividend Income</b><small>AccountCodeMapTo 691, AccountCodeFieldMap YTD=PIEDIvExcluded</small><span>Carries its excluded PIE part across.</span></div><div class="rt">&#10140;</div><div class="node t3"><b>691 PIE Tax Free Reserve</b><small>SETPROPERTY('VIRTUAL')</small><span>Shows the figure, builds no balance, joins no total.</span></div></div></div></div>
+<div class="card"><h2>Mapped to the tax return</h2><div class="dg"><div class="flow"><div class="node t1"><b>Account or total</b><small>SETPROPERTY('ASSIGN','IRTEN', line)</small><span>Each row names its IR10 line.</span></div><div class="rt">&#10140;</div><div class="node t5"><b>IR10</b><small>IRD10.CALCULATE</small><span>Each row's balance is added to its line.</span></div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;181&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;INDIVINCOME&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;691&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;VIRTUAL&#x27;);
+SMARTCHART.SAVE();"><button class="copy" type="button">Copy</button>SMARTCHART.SETPROPERTY('GET','181');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','INDIVINCOME');
+SMARTCHART.SETPROPERTY('GET','691');
+SMARTCHART.SETPROPERTY('VIRTUAL');
+SMARTCHART.SAVE();</div></div>
+<div class="nav"><a href="entities-memory-model.html"><small>&larr; Previous model</small><b>Many entities in memory, one in focus</b></a><a class="nx" href="multi-tb-model.html"><small>Next model &rarr;</small><b>Multi trial balances</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

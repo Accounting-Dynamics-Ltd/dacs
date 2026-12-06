@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GUI scripts - The DACS entity window - DACS services guide</title>
-<meta name="description" content="Windows and forms written by AI as GUI scripts run from the script manager on top of this window.">
-<link rel="stylesheet" href="../../css/site.css?v=6">
+<meta name="description" content="Windows and forms written by AI as GUI scripts run from the Document Automation Manager on top of this window.">
+<link rel="stylesheet" href="../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
 </head>
 <body>
-<section class="hero"><a class="back" href="../entity-window.html">&larr; The DACS entity window</a><span class="brand">Accounting Dynamics</span><h1>GUI scripts</h1><p>Windows and forms written by AI as GUI scripts run from the script manager on top of this window.</p></section>
+<section class="hero"><a class="back" href="../entity-window.html">&larr; The DACS entity window</a><span class="brand">Accounting Dynamics</span><h1>GUI scripts</h1><p>Windows and forms written by AI as GUI scripts run from the Document Automation Manager on top of this window.</p></section>
 <main>
-<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../entity-window.html"><b>The DACS entity window</b></a></p><p class="intro">New windows and forms are written by AI as <b>GUI scripts</b>. A GUI script is run from the Entity DACS script manager, on top of the base Entity Document Automation window, and reaches the window's lists, buttons and forms by name.</p><p>So the screens grow with the work: a new review form, a new list or a new set of buttons is a script, registered and run like any other document.</p></div>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../entity-window.html"><b>The DACS entity window</b></a></p><p class="intro">New windows and forms are written by AI as <b>GUI scripts</b>. A GUI script is run from the Entity DACS Document Automation Manager, on top of the base Entity Document Automation window, and reaches the window's lists, buttons and forms by name.</p><p>So the screens grow with the work: a new review form, a new list or a new set of buttons is a script, registered and run like any other document.</p></div>
 <div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Write the GUI script and register it for the entity and year.</p></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Run it from the document list, or from a macro.</p></div></div><div class="step"><div class="num">3</div><div class="sb"><p style="margin:6px 0">The script's window steps run once the entity window is open.</p><div class="code" data-code="autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Select the first document&#x27;));
 { LISTFolderDACSEntityScripts.controlevent(1,&#x27;NEWSELECTION&#x27;); };"><button class="copy" type="button">Copy</button>autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Select the first document'));
 { LISTFolderDACSEntityScripts.controlevent(1,'NEWSELECTION'); };</div></div></div></div>

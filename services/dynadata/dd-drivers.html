@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enterprise databases - DACS services guide</title>
 <meta name="description" content="Enterprise database servers from Microsoft SQL Server to Oracle, and data files - chosen per table.">
-<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="stylesheet" href="../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
 </head>
 <body>
 <section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Enterprise databases</h1><p>Enterprise database servers from Microsoft SQL Server to Oracle, and data files - chosen per table.</p></section>
 <main>
-<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Dyna Data Group</b></a></p><p class="intro">The driver is the third value of addtable, so each table can live in a different database system, and one view can join them.</p></div>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Dyna Data Group</b></a></p><p class="intro">The Dyna Data Group ships with native drivers for all the major databases - MS SQL Server, Oracle, SQL Anywhere, SQLite, Btrieve and TopSpeed - and ODBC for every other database. The driver is named per table or per connection, so file tables and SQL server tables sit side by side in one dictionary and can be joined in one view.</p></div>
 <div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>TOPSPEED</code></td><td>file</td><td>TopSpeed data files.</td></tr><tr><td><code>MSSQL</code></td><td>server</td><td>Microsoft SQL Server.</td></tr><tr><td><code>ORACLE</code></td><td>server</td><td>Oracle.</td></tr><tr><td><code>ODBC</code></td><td>data source</td><td>Any ODBC database.</td></tr><tr><td><code>BTRIEVE, SCALABLE</code></td><td>file</td><td>Btrieve and Scalable (Pervasive) databases.</td></tr><tr><td><code>SQLANYWHERE, INFORMIX</code></td><td>server</td><td>SQL Anywhere and Informix.</td></tr><tr><td><code>DBASE3, DBASE4, FOXPRO</code></td><td>file</td><td>dBase and FoxPro files.</td></tr><tr><td><code>ASCII, BASIC, DOS</code></td><td>file</td><td>Text, comma separated and binary files.</td></tr></table></div>
 <div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.addtable(&#x27;CUSTOMER&#x27;,&#x27;CUS&#x27;,&#x27;TOPSPEED&#x27;,&#x27;customer.tps&#x27;);
 dynadict.addtable(&#x27;LEDGER&#x27;,&#x27;LED&#x27;,&#x27;MSSQL&#x27;,&#x27;dbo.Ledger&#x27;);

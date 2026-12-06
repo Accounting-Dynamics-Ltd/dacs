@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year by year - Financial entities and groups - DACS services guide</title>
+<meta name="description" content="Each year of an entity is its own row; the year exchange adds the next one.">
+<link rel="stylesheet" href="../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../entities.html">&larr; Financial entities and groups</a><span class="brand">Accounting Dynamics</span><h1>Year by year</h1><p>Each year of an entity is its own row; the year exchange adds the next one.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../entities.html"><b>Financial entities and groups</b></a></p><p class="intro">Each year of an entity is its own row, found by entity and year together. The year exchange adds next year's row in the state TO CREATE; opening it creates the year.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Carry into the next year.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.EXCHANGEYEAR(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.EXCHANGEYEAR('ABCNO3COYDEMO','2026');</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.EXCHANGEYEAR(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.EXCHANGEYEAR('ABCNO3COYDEMO','2026');</div></div>
+<div class="nav"><a href="choose-the-entity-dictionary.html"><small>&larr; Previous</small><b>Choose the entity dictionary</b></a><a class="nx" href="read-an-entitys-properties.html"><small>Next &rarr;</small><b>Read an entity&#x27;s properties</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

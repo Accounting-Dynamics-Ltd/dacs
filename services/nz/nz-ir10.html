@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IR10 financial statements summary - DACS services guide</title>
 <meta name="description" content="Map the chart to the IR10 lines once; DACS fills in the form from the trial balance.">
-<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="stylesheet" href="../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -15,35 +15,153 @@
 <div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="nz-ir10/map-accounts-to-lines.html"><b>&#128279; Map accounts to lines</b><span>Give each account, total or expression row its IR10 line number.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="nz-ir10/calculate.html"><b>&#10135; Calculate</b><span>Calculate every line of the form from the trial balance.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="nz-ir10/read-the-form.html"><b>&#128269; Read the form</b><span>Read a line, its description, the number of lines, or a total.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="nz-ir10/save-and-load.html"><b>&#128190; Save and load</b><span>Keep the results in the entity's finance model folder for the year.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="nz-ir10/fill-taxfiled.html"><b>&#128209; Fill TAXFILED</b><span>Write the IR10 figures into the TAXFILED trial balance where no figure has been filed.</span><i class="more">Read more &rarr;</i></a></div></div>
 <div class="card"><h2>Where to find it</h2><h3>Tax form map</h3><p>The chart's tax form map holds, for each country and form, the line of each account.</p></div>
 <div class="card note"><h2>Good to know</h2><ul><li>An expression row can run its own calculation when the form is calculated.</li></ul></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;180&#x27;);
+SMARTCHART.TAXFORMMAP.ADD(&#x27;NZ&#x27;,&#x27;IR10&#x27;,&#x27;8&#x27;,&#x27;180&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.SETPROPERTY('GET','180');
+SMARTCHART.TAXFORMMAP.ADD('NZ','IR10','8','180');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>IR10 Setup</h3><p>From the DACS script &ldquo;IR10 Setup&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
 FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
 SMARTCHART.LOAD();
 SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;180&#x27;);
 SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;IRTEN&#x27;,&#x27;8&#x27;);
-SMARTCHART.TAXFORMMAP.ADD(&#x27;NZ&#x27;,&#x27;IR10&#x27;,&#x27;8&#x27;,&#x27;180&#x27;);
-SMARTCHART.SAVE();
-TRIALBALANCE.LOAD();
-rows = IRD10.CALCULATE();
-n = IRD10.TAXFORMITEMS();
-loop(n) {
-   line = IRD10.TAXFORMITEMROW(key + 1);
-   debug(line .. &#x27; &#x27; .. IRD10.TAXFORMITEMDESCRIPTION(line) .. &#x27; = &#x27; .. IRD10.TAXFORMITEM(line));
-};
-IRD10.SAVE();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;181&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;IRTEN&#x27;,&#x27;8&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;302&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;IRTEN&#x27;,&#x27;24&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;680&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;IRTEN&#x27;,&#x27;31&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;690&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;IRTEN&#x27;,&#x27;46&#x27;);
+SMARTCHART.ADD(&#x27;GENEXP&#x27;,&#x27;General Expenses&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;GENEXP&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;X&#x27;,&#x27;AccountExpressionCategory&#x27;,&#x27;TOTAL&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;SumTo&#x27;,&#x27;NETBEFORETAX&#x27;,&#x27;IRTEN&#x27;,&#x27;25&#x27;);
+SMARTCHART.ADD(&#x27;INDIVINCOME&#x27;,&#x27;Investment Income&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;INDIVINCOME&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;X&#x27;,&#x27;AccountExpressionCategory&#x27;,&#x27;TOTAL&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;SumTo&#x27;,&#x27;NETBEFORETAX&#x27;,&#x27;IRTEN&#x27;,&#x27;11&#x27;);
+SMARTCHART.ADD(&#x27;NETBEFORETAX&#x27;,&#x27;Net Profit before Tax&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;NETBEFORETAX&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;X&#x27;,&#x27;AccountExpressionCategory&#x27;,&#x27;TOTAL&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;IRTEN&#x27;,&#x27;27&#x27;);
+SMARTCHART.ADD(&#x27;TOTALCURRENTASSETS&#x27;,&#x27;Total Current Assets&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;TOTALCURRENTASSETS&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;X&#x27;,&#x27;AccountExpressionCategory&#x27;,&#x27;TOTAL&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;IRTEN&#x27;,&#x27;43&#x27;);
+SMARTCHART.ADD(&#x27;IR10EXPRTEST&#x27;,&#x27;IR10 UBS expression test&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;IR10EXPRTEST&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;X&#x27;,&#x27;AccountExpressionCategory&#x27;,&#x27;EXPRESSION&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;IRDTENEXPRESSION&#x27;,&#x27;global.ir10exprran = 1;&#x27;,&#x27;IRTENEXPRESSIONTYPE&#x27;,&#x27;1&#x27;);
+SMARTCHART.TAXFORMMAP.ADD(&#x27;NZ&#x27;,&#x27;IR10&#x27;,&#x27;8&#x27;,&#x27;180&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
 FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
 SMARTCHART.LOAD();
-SMARTCHART.SETPROPERTY('GET','180');
+<mark>SMARTCHART.SETPROPERTY('GET','180');</mark>
 SMARTCHART.SETPROPERTY('ASSIGN','IRTEN','8');
-SMARTCHART.TAXFORMMAP.ADD('NZ','IR10','8','180');
-SMARTCHART.SAVE();
-TRIALBALANCE.LOAD();
-rows = IRD10.CALCULATE();
-n = IRD10.TAXFORMITEMS();
-loop(n) {
-   line = IRD10.TAXFORMITEMROW(key + 1);
-   debug(line .. ' ' .. IRD10.TAXFORMITEMDESCRIPTION(line) .. ' = ' .. IRD10.TAXFORMITEM(line));
-};
-IRD10.SAVE();</div></div>
+SMARTCHART.SETPROPERTY('GET','181');
+SMARTCHART.SETPROPERTY('ASSIGN','IRTEN','8');
+SMARTCHART.SETPROPERTY('GET','302');
+SMARTCHART.SETPROPERTY('ASSIGN','IRTEN','24');
+SMARTCHART.SETPROPERTY('GET','680');
+SMARTCHART.SETPROPERTY('ASSIGN','IRTEN','31');
+SMARTCHART.SETPROPERTY('GET','690');
+SMARTCHART.SETPROPERTY('ASSIGN','IRTEN','46');
+SMARTCHART.ADD('GENEXP','General Expenses');
+SMARTCHART.SETPROPERTY('GET','GENEXP');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','X','AccountExpressionCategory','TOTAL');
+SMARTCHART.SETPROPERTY('ASSIGN','SumTo','NETBEFORETAX','IRTEN','25');
+SMARTCHART.ADD('INDIVINCOME','Investment Income');
+SMARTCHART.SETPROPERTY('GET','INDIVINCOME');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','X','AccountExpressionCategory','TOTAL');
+SMARTCHART.SETPROPERTY('ASSIGN','SumTo','NETBEFORETAX','IRTEN','11');
+SMARTCHART.ADD('NETBEFORETAX','Net Profit before Tax');
+SMARTCHART.SETPROPERTY('GET','NETBEFORETAX');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','X','AccountExpressionCategory','TOTAL');
+SMARTCHART.SETPROPERTY('ASSIGN','IRTEN','27');
+SMARTCHART.ADD('TOTALCURRENTASSETS','Total Current Assets');
+SMARTCHART.SETPROPERTY('GET','TOTALCURRENTASSETS');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','X','AccountExpressionCategory','TOTAL');
+SMARTCHART.SETPROPERTY('ASSIGN','IRTEN','43');
+SMARTCHART.ADD('IR10EXPRTEST','IR10 UBS expression test');
+SMARTCHART.SETPROPERTY('GET','IR10EXPRTEST');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','X','AccountExpressionCategory','EXPRESSION');
+SMARTCHART.SETPROPERTY('ASSIGN','IRDTENEXPRESSION','global.ir10exprran = 1;','IRTENEXPRESSIONTYPE','1');
+<mark>SMARTCHART.TAXFORMMAP.ADD('NZ','IR10','8','180');</mark></div><h3>IR10 Map</h3><p>From the DACS script &ldquo;IR10 Map&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NZP HOLDINGS  LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+SMARTCHART.LOAD();
+SMARTCHART.TAXFORMMAP.ADD(&#x27;NZ&#x27;,&#x27;IR10&#x27;,&#x27;8&#x27;,&#x27;180&#x27;);
+SMARTCHART.TAXFORMMAP.ADD(&#x27;NZ&#x27;,&#x27;IR10&#x27;,&#x27;8&#x27;,&#x27;181&#x27;);
+SMARTCHART.TAXFORMMAP.ADD(&#x27;NZ&#x27;,&#x27;IR10&#x27;,&#x27;24&#x27;,&#x27;313&#x27;);
+SMARTCHART.SAVE();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NZP HOLDINGS  LTD','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+SMARTCHART.LOAD();
+<mark>SMARTCHART.TAXFORMMAP.ADD('NZ','IR10','8','180');</mark>
+<mark>SMARTCHART.TAXFORMMAP.ADD('NZ','IR10','8','181');</mark>
+<mark>SMARTCHART.TAXFORMMAP.ADD('NZ','IR10','24','313');</mark>
+SMARTCHART.SAVE();</div><h3>SmartChart Setup</h3><p>From the DACS script &ldquo;SmartChart Setup&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2025&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;PLBALANCSHEETTITLE&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;X&#x27;,&#x27;AccountExpressionCategory&#x27;,&#x27;TITLE&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;PLTTITLE&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;X&#x27;,&#x27;AccountExpressionCategory&#x27;,&#x27;TITLE&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;177&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;INDIVINCOME&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;ReportConditionVar&#x27;,&#x27;TotalNetDIVincome&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;179&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;INDIVINCOME&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;ReportConditionVar&#x27;,&#x27;TotalNetDIVincome&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;180&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;INDIVINCOME&#x27;,&#x27;MultPartTypeID&#x27;,&#x27;DIV&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;ReportConditionVar&#x27;,&#x27;TotalNetDIVincome&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;181&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;INDIVINCOME&#x27;,&#x27;MultPartTypeID&#x27;,&#x27;PIE&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountCodeMapTo&#x27;,&#x27;691&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountCodeFieldMap&#x27;,&#x27;YTD=PIEDIvExcluded&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;ReportConditionVar&#x27;,&#x27;TotalNetDIVincome&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;INDIVINCOME&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;X&#x27;,&#x27;AccountExpressionCategory&#x27;,&#x27;TOTAL&#x27;,&#x27;SumTo&#x27;,&#x27;PLTOTALINCOME&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;PLSTTITLE&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;X&#x27;,&#x27;AccountExpressionCategory&#x27;,&#x27;TITLE&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;231&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;GROSSPROFIT&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;ReportConditionVar&#x27;,&#x27;GROSSPROFIT&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;232&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;GROSSPROFIT&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;ReportConditionVar&#x27;,&#x27;GROSSPROFIT&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;250&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;GROSSPROFIT&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;ReportConditionVar&#x27;,&#x27;GROSSPROFIT&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;290&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;GROSSPROFIT&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2025');
+SMARTCHART.SETPROPERTY('GET','PLBALANCSHEETTITLE');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','X','AccountExpressionCategory','TITLE');
+SMARTCHART.SETPROPERTY('GET','PLTTITLE');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','X','AccountExpressionCategory','TITLE');
+SMARTCHART.SETPROPERTY('GET','177');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','INDIVINCOME');
+SMARTCHART.SETPROPERTY('ASSIGN','ReportConditionVar','TotalNetDIVincome');
+SMARTCHART.SETPROPERTY('GET','179');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','INDIVINCOME');
+SMARTCHART.SETPROPERTY('ASSIGN','ReportConditionVar','TotalNetDIVincome');
+<mark>SMARTCHART.SETPROPERTY('GET','180');</mark>
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','INDIVINCOME','MultPartTypeID','DIV');
+SMARTCHART.SETPROPERTY('ASSIGN','ReportConditionVar','TotalNetDIVincome');
+SMARTCHART.SETPROPERTY('GET','181');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','INDIVINCOME','MultPartTypeID','PIE');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountCodeMapTo','691');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountCodeFieldMap','YTD=PIEDIvExcluded');
+SMARTCHART.SETPROPERTY('ASSIGN','ReportConditionVar','TotalNetDIVincome');
+SMARTCHART.SETPROPERTY('GET','INDIVINCOME');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','X','AccountExpressionCategory','TOTAL','SumTo','PLTOTALINCOME');
+SMARTCHART.SETPROPERTY('GET','PLSTTITLE');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','X','AccountExpressionCategory','TITLE');
+SMARTCHART.SETPROPERTY('GET','231');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','GROSSPROFIT');
+SMARTCHART.SETPROPERTY('ASSIGN','ReportConditionVar','GROSSPROFIT');
+SMARTCHART.SETPROPERTY('GET','232');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','GROSSPROFIT');
+SMARTCHART.SETPROPERTY('ASSIGN','ReportConditionVar','GROSSPROFIT');
+SMARTCHART.SETPROPERTY('GET','250');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','GROSSPROFIT');
+SMARTCHART.SETPROPERTY('ASSIGN','ReportConditionVar','GROSSPROFIT');
+SMARTCHART.SETPROPERTY('GET','290');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','GROSSPROFIT');</div></div>
 <details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;IRTEN&#x27;, line)</code></td><td>The IR10 line of the account in focus.</td></tr><tr><td><code>SMARTCHART.TAXFORMMAP.ADD(&#x27;NZ&#x27;,&#x27;IR10&#x27;, line, account)</code></td><td>Adds a line to the tax form map.</td></tr><tr><td><code>IRD10.CALCULATE()</code></td><td>Calculates the form; returns the chart rows processed.</td></tr><tr><td><code>IRD10.TAXFORMITEM(line) / TAXFORMITEMS() / TAXFORMITEMROW(n) / TAXFORMITEMDESCRIPTION(line)</code></td><td>Reads the form.</td></tr><tr><td><code>IRD10.TAXFORMTOTAL(total)</code></td><td>A total of the chart.</td></tr><tr><td><code>IRD10.SAVE() / LOAD()</code></td><td>Keeps the results.</td></tr><tr><td><code>IRD10.FILETAXFILED()</code></td><td>Fills TAXFILED where no figure is filed.</td></tr></table></details>
 <div class="nav"><a href="nz-pie-dividends.html"><small>&larr; Previous</small><b>PIE and dividend income</b></a><a class="nx" href="tax-addin.html"><small>Next &rarr;</small><b>The tax add-in</b></a></div>
 </main>

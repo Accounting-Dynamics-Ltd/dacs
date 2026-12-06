@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Colour by sign - Fonts, colours and number formats - DACS services guide</title>
 <meta name="description" content="Show debits and credits in different colours.">
-<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -15,9 +15,35 @@
 <div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Set the colours of the account in focus.</p><div class="code" data-code="SMARTCHART.ACCOUNT.FONT.DEBIT(&#x27;PURPLE&#x27;);
 SMARTCHART.ACCOUNT.FONT.CREDIT(&#x27;PURPLE&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.ACCOUNT.FONT.DEBIT('PURPLE');
 SMARTCHART.ACCOUNT.FONT.CREDIT('PURPLE');</div></div></div></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.ACCOUNT.FONT.DEBIT(&#x27;PURPLE&#x27;);
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="SMARTCHART.ACCOUNT.FONT.DEBIT(&#x27;PURPLE&#x27;);
 SMARTCHART.ACCOUNT.FONT.CREDIT(&#x27;PURPLE&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.ACCOUNT.FONT.DEBIT('PURPLE');
-SMARTCHART.ACCOUNT.FONT.CREDIT('PURPLE');</div></div>
+SMARTCHART.ACCOUNT.FONT.CREDIT('PURPLE');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Entity Smartchart Setup</h3><p>From the DACS script &ldquo;Entity Smartchart Setup&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCLOADTEST&#x27;,&#x27;ABC LOAD TEST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+SMARTCHART.ACCOUNT.FONT.DEBIT(&#x27;GREEN&#x27;);
+SMARTCHART.ACCOUNT.FONT.CREDIT(&#x27;GREEN&#x27;);
+SMARTCHART.ACCOUNT.FONT.DEBIT(&#x27;GREEN&#x27;);
+SMARTCHART.ACCOUNT.FONT.CREDIT(&#x27;GREEN&#x27;);
+SMARTCHART.ACCOUNT.FONT.DEBIT(&#x27;PURPLE&#x27;);
+SMARTCHART.ACCOUNT.FONT.CREDIT(&#x27;PURPLE&#x27;);
+SMARTCHART.ACCOUNT.FONT.DEBIT(&#x27;PURPLE&#x27;);
+SMARTCHART.ACCOUNT.FONT.CREDIT(&#x27;PURPLE&#x27;);
+SMARTCHART.ACCOUNT.FONT.DEBIT(&#x27;PURPLE&#x27;);
+SMARTCHART.ACCOUNT.FONT.CREDIT(&#x27;PURPLE&#x27;);
+SMARTCHART.ACCOUNT.FONT.DEBIT(&#x27;BLUE&#x27;);
+SMARTCHART.ACCOUNT.FONT.CREDIT(&#x27;BLUE&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCLOADTEST','ABC LOAD TEST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+SMARTCHART.ACCOUNT.FONT.DEBIT('GREEN');
+SMARTCHART.ACCOUNT.FONT.CREDIT('GREEN');
+SMARTCHART.ACCOUNT.FONT.DEBIT('GREEN');
+SMARTCHART.ACCOUNT.FONT.CREDIT('GREEN');
+<mark>SMARTCHART.ACCOUNT.FONT.DEBIT('PURPLE');</mark>
+<mark>SMARTCHART.ACCOUNT.FONT.CREDIT('PURPLE');</mark>
+<mark>SMARTCHART.ACCOUNT.FONT.DEBIT('PURPLE');</mark>
+<mark>SMARTCHART.ACCOUNT.FONT.CREDIT('PURPLE');</mark>
+<mark>SMARTCHART.ACCOUNT.FONT.DEBIT('PURPLE');</mark>
+<mark>SMARTCHART.ACCOUNT.FONT.CREDIT('PURPLE');</mark>
+SMARTCHART.ACCOUNT.FONT.DEBIT('BLUE');
+SMARTCHART.ACCOUNT.FONT.CREDIT('BLUE');</div></div>
 <div class="nav"><a href="../smartchart-appearance.html"><small>&larr; Back to</small><b>Fonts, colours and number formats</b></a><a class="nx" href="fonts.html"><small>Next &rarr;</small><b>Fonts</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>

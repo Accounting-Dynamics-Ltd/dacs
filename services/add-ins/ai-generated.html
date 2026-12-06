@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI generated - Plug and play add-ins - DACS services guide</title>
 <meta name="description" content="AI writes the add-in, its test scripts and its guide page from the interface and these pages.">
-<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="stylesheet" href="../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -14,7 +14,45 @@
 <div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../add-ins.html"><b>Plug and play add-ins</b></a></p><p class="intro">Every add-in follows the same small interface: one entry point with two addresses, a module bound under a script name, services made on request, and data kept by entity and year. That is exactly what AI follows well. Given the interface, the rules and these pages, AI writes the add-in, its test scripts and its guide page.</p></div>
 <div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Describe the service wanted.</p></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">AI writes the add-in module, its classes and its guide.</p></div></div><div class="step"><div class="num">3</div><div class="sb"><p style="margin:6px 0">Build it, load it with DACS.ADDIN, and run its test scripts automatically.</p><div class="code" data-code="addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;&lt;name&gt;&#x27;,&#x27;&lt;folder&gt;&#x27;);"><button class="copy" type="button">Copy</button>addinresult = DACS.ADDIN('CLA','&lt;name&gt;','&lt;folder&gt;');</div></div></div></div>
 <div class="card note"><h2>Good to know</h2><ul><li>The New Zealand tax add-in and its command guides were developed this way.</li></ul></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;&lt;name&gt;&#x27;,&#x27;&lt;folder&gt;&#x27;);"><button class="copy" type="button">Copy</button>addinresult = DACS.ADDIN('CLA','&lt;name&gt;','&lt;folder&gt;');</div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;&lt;name&gt;&#x27;,&#x27;&lt;folder&gt;&#x27;);"><button class="copy" type="button">Copy</button>addinresult = DACS.ADDIN('CLA','&lt;name&gt;','&lt;folder&gt;');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>PIE Report Tax Ledger Paragraph</h3><p>From the DACS script &ldquo;PIE Report Tax Ledger Paragraph&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
+nztaxledger.createincomestatement();
+nztaxstatements.entity(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;ABC NO 2 TRUST&#x27;);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;INCOME&#x27;,&#x27;INTEREST&#x27;,&#x27;Income from interest&#x27;,100.00);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;INCOME&#x27;,&#x27;DIVIDENDS&#x27;,&#x27;Income from dividends&#x27;,250.00);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;INCOME&#x27;,&#x27;TAXABLEINCOME&#x27;,&#x27;Taxable income&#x27;,350.00);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;TAX&#x27;,&#x27;TAXONINCOME&#x27;,&#x27;Tax on taxable income&#x27;,115.50);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;CREDITS&#x27;,&#x27;IMPUTATIONCREDITS&#x27;,&#x27;Imputation credits&#x27;,70.00);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;CREDITS&#x27;,&#x27;INTERESTRWT&#x27;,&#x27;Interest RWT&#x27;,33.00);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;RESULT&#x27;,&#x27;RESIDUALTAX&#x27;,&#x27;Residual tax to pay&#x27;,12.50);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;PAYMENTSCHEDULE&#x27;,&#x27;TERMINALPAYMENT&#x27;,&#x27;Terminal payment 07/04/2027&#x27;,12.50);
+linecount = nztaxstatements.count();
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LAYOUT&#x27;,&#x27;CASHTAX&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;SCRIPT&#x27;,&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\ABCNO2TRUSTDEMO\\AI AUTOMATION SCRIPTS\\ABCNO2TRUSTDEMO Tax Ledger Paragraph Event.txt&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;EXCEL&#x27;,&#x27;2&#x27;,&#x27;2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;SAVE&#x27;,&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\ABCNO2TRUSTDEMO\\FINANCIAL REPORTS 2026\\ABCNO2TRUSTDEMO 2026 PIE Report Tax Ledger Paragraph.xlsx&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;CLOSE&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+<mark>addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');</mark>
+nztaxledger.createincomestatement();
+nztaxstatements.entity('ABC NO 2 TRUST',2026,'ABC NO 2 TRUST');
+nztaxstatements.add('ABC NO 2 TRUST',2026,'INCOME','INTEREST','Income from interest',100.00);
+nztaxstatements.add('ABC NO 2 TRUST',2026,'INCOME','DIVIDENDS','Income from dividends',250.00);
+nztaxstatements.add('ABC NO 2 TRUST',2026,'INCOME','TAXABLEINCOME','Taxable income',350.00);
+nztaxstatements.add('ABC NO 2 TRUST',2026,'TAX','TAXONINCOME','Tax on taxable income',115.50);
+nztaxstatements.add('ABC NO 2 TRUST',2026,'CREDITS','IMPUTATIONCREDITS','Imputation credits',70.00);
+nztaxstatements.add('ABC NO 2 TRUST',2026,'CREDITS','INTERESTRWT','Interest RWT',33.00);
+nztaxstatements.add('ABC NO 2 TRUST',2026,'RESULT','RESIDUALTAX','Residual tax to pay',12.50);
+nztaxstatements.add('ABC NO 2 TRUST',2026,'PAYMENTSCHEDULE','TERMINALPAYMENT','Terminal payment 07/04/2027',12.50);
+linecount = nztaxstatements.count();
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO2TRUSTDEMO','2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('LAYOUT','CASHTAX');
+TRIALBALANCE.CONSOLIDATED.REPORT('SCRIPT','&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\ABCNO2TRUSTDEMO\\AI AUTOMATION SCRIPTS\\ABCNO2TRUSTDEMO Tax Ledger Paragraph Event.txt');
+TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','TRIALBALANCE','EXCEL','2','2');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','SAVE','&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\ABCNO2TRUSTDEMO\\FINANCIAL REPORTS 2026\\ABCNO2TRUSTDEMO 2026 PIE Report Tax Ledger Paragraph.xlsx');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','CLOSE');</div></div>
 <div class="nav"><a href="asks-dacs-by-word.html"><small>&larr; Previous</small><b>Asks DACS by word</b></a><a class="nx" href="part-of-the-ubs-world.html"><small>Next &rarr;</small><b>Part of the UBS world</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>

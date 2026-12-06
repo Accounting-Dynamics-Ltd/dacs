@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the three postings achieve - DACS services guide</title>
+<meta name="description" content="Parallel books from one entry, always in step.">
+<link rel="stylesheet" href="../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>What the three postings achieve</h1><p>Parallel books from one entry, always in step.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Multi trial balances</b></a></p><p class="intro">Mainstream packages keep one ledger per legal entity. A second view - the cash position of the bank accounts, a share portfolio on its own, the tax position - means a second entity, extra books or adjusting journals. DACS posts the same entry to each view it belongs to.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="mtb-what-it-achieves/the-full-books.html"><b>&#128218; The full books</b><span>The default trial balance receives every journal, so it is always the complete set of accounts.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="mtb-what-it-achieves/a-ledger-of-one-kind.html"><b>&#127974; A ledger of one kind</b><span>A named trial balance receives only the journals of the types that name it - cash journals, a portfolio, one country's accounts - with no separate entry.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="mtb-what-it-achieves/the-tax-view.html"><b>&#129518; The tax view</b><span>The TAX trial balance receives the journals that carry tax parts, with those parts, and keeps tax opening balances of its own.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="mtb-what-it-achieves/always-in-step.html"><b>&#128260; Always in step</b><span>A corrected journal posts its difference to every trial balance it reaches.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="mtb-what-it-achieves/notional-figures-kept-out.html"><b>&#128065; Notional figures kept out</b><span>Virtual accounts take the posting in every pass but build no balance in any.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="JOURNALTYPE.AddType(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+JOURNALTYPE.AddType(&#x27;SHAREPORTFOLIO&#x27;,&#x27;Share portfolio&#x27;,&#x27;SHARES&#x27;,&#x27;CONSOLIDATED&#x27;);"><button class="copy" type="button">Copy</button>JOURNALTYPE.AddType('BNKCASHANZ','Bank Cash Anz','CASH','CONSOLIDATED');
+JOURNALTYPE.AddType('SHAREPORTFOLIO','Share portfolio','SHARES','CONSOLIDATED');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Automated Journal Contra Guide</h3><p>From the DACS script &ldquo;Automated Journal Contra Guide&rdquo;, with the example entities.</p><div class="code" data-code="AUTOJOURNAL.JOURNALNAME(&#x27;DIRECTBROKING&#x27;,&#x27;Direct Broking&#x27;,&#x27;683&#x27;);
+JOURNALTYPE.AddType(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+JOURNALTYPE.AddType(...,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;)
+JOURNAL.ENTITY(...) / JOURNAL.YEARNO(...)
+FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABCD CO LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABCD CO LTD&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;&lt;NAME&gt;&#x27;,&#x27;&lt;description&gt;&#x27;,&#x27;&lt;contra account&gt;&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;NO&#x27;);"><button class="copy" type="button">Copy</button>AUTOJOURNAL.JOURNALNAME('DIRECTBROKING','Direct Broking','683');
+<mark>JOURNALTYPE.AddType('BNKCASHANZ','Bank Cash Anz','CASH','CONSOLIDATED');</mark>
+JOURNALTYPE.AddType(...,'CASH','CONSOLIDATED')
+JOURNAL.ENTITY(...) / JOURNAL.YEARNO(...)
+FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABCD CO LTD','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABCD CO LTD');
+AUTOJOURNAL.YEARNO('2026');
+AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','BNKCASHANZ','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('&lt;NAME&gt;','&lt;description&gt;','&lt;contra account&gt;');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('NO');</div></div>
+<div class="nav"><a href="mtb-trial-balances.html"><small>&larr; Previous</small><b>The trial balances of an entity</b></a><a class="nx" href="mtb-passes.html"><small>Next &rarr;</small><b>How the postings run</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

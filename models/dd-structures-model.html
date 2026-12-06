@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Named structures - DACS model diagrams</title>
+<meta name="description" content="Every queue, record, file and view registers itself by name - so it can be found, reused as a shape, and used from script.">
+<link rel="stylesheet" href="../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="index.html">&larr; All models</a><span class="brand">Accounting Dynamics</span><h1>Named structures</h1><p>Every queue, record, file and view registers itself by name - so it can be found, reused as a shape, and used from script.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <a href="index.html"><b>Model diagrams</b></a> &middot; Guide: <a href="../services/dynadata/dd-structures.html"><b>Named structures</b></a></p></div>
+<div class="card"><h2>Register, find, reuse</h2><div class="dg"><div class="row3"><div class="node t3"><b>Queues</b><small>LOADQUE, SqlQue, ViewQue ...</small><span>Made by a load or a query.</span></div><div class="node t1"><b>Records and files</b><small>a table's record</small><span>Made by createtable or a linked file.</span></div><div class="node t2"><b>Views</b><span>Made by addview.</span></div></div><div class="down"><em>each registers itself when made, and removes itself when disposed</em></div><div class="node t6"><b>Named structures</b><small>kind, name, address</small><span>Group types, groups, queues, records, files and views.</span></div><div class="down"><em>found by name</em></div><div class="flow"><div class="node t1"><b>GROUP(name).</b><small>adddbfield</small><span>A field shaped as the whole structure.</span></div><div class="rt">&#10140;</div><div class="node t1"><b>LIKE(name)</b><small>adddbfield</small><span>A field like another.</span></div><div class="rt">&#10140;</div><div class="node t2"><b>A script member</b><small>dynadict.loadque</small><span>A queue, file or view used directly by name.</span></div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.tableload(&#x27;CUSTOMER&#x27;,&#x27;&#x27;);
+dynadict.addtable(&#x27;ORDERS&#x27;,&#x27;ORD&#x27;,&#x27;TOPSPEED&#x27;,&#x27;orders.tps&#x27;);
+dynadict.adddbfield(&#x27;ORDERS&#x27;,&#x27;BUYER&#x27;,&#x27;GROUP(LOADQUE).&#x27;);"><button class="copy" type="button">Copy</button>dynadict.tableload('CUSTOMER','');
+dynadict.addtable('ORDERS','ORD','TOPSPEED','orders.tps');
+dynadict.adddbfield('ORDERS','BUYER','GROUP(LOADQUE).');</div></div>
+<div class="nav"><a href="dd-views-model.html"><small>&larr; Previous model</small><b>Views over tables</b></a><a class="nx" href="dd-errors-model.html"><small>Next model &rarr;</small><b>Errors and unattended runs</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

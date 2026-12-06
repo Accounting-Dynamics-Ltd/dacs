@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Styles of the report&#x27;s own rows - DACS services guide</title>
 <meta name="description" content="Every total the report adds has its own style row - for CASH and for TAX.">
-<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -14,11 +14,69 @@
 <div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Report formatting</b></a></p><p class="intro">The report adds its own rows - gross profit, expenses, net profit, capital, the balance sheet totals and more. Each has a style row of its own, and so does its linked TAX row, so the CASH and TAX figures of a total can be styled apart.</p><p>The defaults colour profit red when it is a debit and green when it is a credit; income totals green; the other totals purple. Any of them can be restyled by name for a run.</p></div>
 <div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>TOTALNETPROFIT, TOTALNETPROFITADJ</code></td><td>red debit, green credit</td><td>Net profit and net profit after adjustments.</td></tr><tr><td><code>TOTALOTHERINCOME, TotalNetDIVincome, TotalDIVTaxFreeIncome</code></td><td>green</td><td>Income totals and the tax free adjustment.</td></tr><tr><td><code>GROSSPROFIT, TOTALEXPENSES</code></td><td>purple</td><td>Profit and loss totals.</td></tr><tr><td><code>TOTALCURRENTASSETS, TOTALCURRENTLIABILITIES, TOTALASSETS, TOTALLIABILITIES</code></td><td>purple</td><td>Balance sheet totals.</td></tr><tr><td><code>TOTALTAXRECONCILIATION, NETASSETS</code></td><td>purple</td><td>Tax reconciliation total and net assets.</td></tr><tr><td><code>&lt;name&gt;_TAX</code></td><td>as its row</td><td>The TAX row of each total has its own style row.</td></tr></table></div>
 <div class="card"><h2>Where to find it</h2><h3>Bare headings</h3><p>ADJUSTMENTSHEADER prints as a heading with no figure, and only when there is tax free income.</p></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;STYLE&#x27;,&#x27;TOTALNETPROFIT&#x27;,&#x27;BOLD&#x27;,&#x27;1&#x27;);
-TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;STYLE&#x27;,&#x27;TOTALNETPROFIT_TAX&#x27;,&#x27;BOLD&#x27;,&#x27;1&#x27;);
-TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;STYLE&#x27;,&#x27;TOTALDIVTAXFREEINCOME&#x27;,&#x27;BOLD&#x27;,&#x27;1&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('STYLE','TOTALNETPROFIT','BOLD','1');
-TRIALBALANCE.CONSOLIDATED.REPORT('STYLE','TOTALNETPROFIT_TAX','BOLD','1');
-TRIALBALANCE.CONSOLIDATED.REPORT('STYLE','TOTALDIVTAXFREEINCOME','BOLD','1','ABCNO2TRUSTDEMO','2026');</div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;STYLE&#x27;,&#x27;TOTALNETPROFIT&#x27;,&#x27;BOLD&#x27;,&#x27;1&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;STYLE&#x27;,&#x27;TOTALNETPROFIT_TAX&#x27;,&#x27;BOLD&#x27;,&#x27;1&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('STYLE','TOTALNETPROFIT','BOLD','1');
+TRIALBALANCE.CONSOLIDATED.REPORT('STYLE','TOTALNETPROFIT_TAX','BOLD','1');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Two Entity Report FormatD</h3><p>From the DACS script &ldquo;Two Entity Report FormatD&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ORDER&#x27;,&#x27;691&#x27;,&#x27;LISTTYPE&#x27;,&#x27;PIE EXCLUDED INCOME RETAINED&#x27;,&#x27;C&#x27;,&#x27;CAPITALACCOUNT&#x27;,&#x27;CAPITAL&#x27;,&#x27;BALANCESHEET&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ORDER&#x27;,&#x27;691&#x27;,2,8,4);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;VIRTUAL&#x27;,&#x27;SECTION&#x27;,&#x27;CHART&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PICTURE&#x27;,&#x27;MONEY2&#x27;,&#x27;EXCEL&#x27;,&#x27;#,##0.00;(#,##0.00);-&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PICTURE&#x27;,&#x27;MONEY2&#x27;,&#x27;DEFAULT&#x27;,&#x27;@N-15.2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;STYLE&#x27;,&#x27;691&#x27;,&#x27;PICTURE&#x27;,&#x27;MONEY2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;REPORTCONDITIONVAR&#x27;,&#x27;TOTALTAXRECONCILIATION&#x27;,&#x27;TAXRECONTITLE&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LAYOUT&#x27;,&#x27;CASHTAX&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;AUDIT&#x27;,&#x27;OFF&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;EXCEL&#x27;,&#x27;2&#x27;,&#x27;2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;SAVE&#x27;,&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\GROUP FINANCIAL REPORTS ALL YEARS\\ABCDCODIVS 2026 Two Entity CashTax FORMATD.xlsx&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;CLOSE&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO2TRUSTDEMO','2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO3COYDEMO','2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('ORDER','691','LISTTYPE','PIE EXCLUDED INCOME RETAINED','C','CAPITALACCOUNT','CAPITAL','BALANCESHEET');
+TRIALBALANCE.CONSOLIDATED.REPORT('ORDER','691',2,8,4);
+TRIALBALANCE.CONSOLIDATED.REPORT('VIRTUAL','SECTION','CHART');
+TRIALBALANCE.CONSOLIDATED.REPORT('PICTURE','MONEY2','EXCEL','#,##0.00;(#,##0.00);-');
+TRIALBALANCE.CONSOLIDATED.REPORT('PICTURE','MONEY2','DEFAULT','@N-15.2');
+<mark>TRIALBALANCE.CONSOLIDATED.REPORT('STYLE','691','PICTURE','MONEY2');</mark>
+TRIALBALANCE.CONSOLIDATED.REPORT('REPORTCONDITIONVAR','TOTALTAXRECONCILIATION','TAXRECONTITLE');
+TRIALBALANCE.CONSOLIDATED.REPORT('LAYOUT','CASHTAX');
+TRIALBALANCE.CONSOLIDATED.REPORT('AUDIT','OFF');
+TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','TRIALBALANCE','EXCEL','2','2');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','SAVE','&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\GROUP FINANCIAL REPORTS ALL YEARS\\ABCDCODIVS 2026 Two Entity CashTax FORMATD.xlsx');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','CLOSE');</div><h3>Two Entity Report FormatD</h3><p>From the DACS script &ldquo;Two Entity Report FormatD&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ORDER&#x27;,&#x27;691&#x27;,&#x27;LISTTYPE&#x27;,&#x27;PIE EXCLUDED INCOME RETAINED&#x27;,&#x27;C&#x27;,&#x27;CAPITALACCOUNT&#x27;,&#x27;CAPITAL&#x27;,&#x27;BALANCESHEET&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ORDER&#x27;,&#x27;691&#x27;,2,8,4);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;VIRTUAL&#x27;,&#x27;SECTION&#x27;,&#x27;CHART&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PICTURE&#x27;,&#x27;MONEY2&#x27;,&#x27;EXCEL&#x27;,&#x27;#,##0.00;(#,##0.00);-&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PICTURE&#x27;,&#x27;MONEY2&#x27;,&#x27;DEFAULT&#x27;,&#x27;@N-15.2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;STYLE&#x27;,&#x27;691&#x27;,&#x27;PICTURE&#x27;,&#x27;MONEY2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;REPORTCONDITIONVAR&#x27;,&#x27;TOTALTAXRECONCILIATION&#x27;,&#x27;TAXRECONTITLE&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LAYOUT&#x27;,&#x27;CASHTAX&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;AUDIT&#x27;,&#x27;OFF&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;EXCEL&#x27;,&#x27;2&#x27;,&#x27;2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;SAVE&#x27;,&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\GROUP FINANCIAL REPORTS ALL YEARS\\ABCDCODIVS 2026 Two Entity CashTax FORMATD POSTBUILD.xlsx&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;CLOSE&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO2TRUSTDEMO','2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO3COYDEMO','2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('ORDER','691','LISTTYPE','PIE EXCLUDED INCOME RETAINED','C','CAPITALACCOUNT','CAPITAL','BALANCESHEET');
+TRIALBALANCE.CONSOLIDATED.REPORT('ORDER','691',2,8,4);
+TRIALBALANCE.CONSOLIDATED.REPORT('VIRTUAL','SECTION','CHART');
+TRIALBALANCE.CONSOLIDATED.REPORT('PICTURE','MONEY2','EXCEL','#,##0.00;(#,##0.00);-');
+TRIALBALANCE.CONSOLIDATED.REPORT('PICTURE','MONEY2','DEFAULT','@N-15.2');
+<mark>TRIALBALANCE.CONSOLIDATED.REPORT('STYLE','691','PICTURE','MONEY2');</mark>
+TRIALBALANCE.CONSOLIDATED.REPORT('REPORTCONDITIONVAR','TOTALTAXRECONCILIATION','TAXRECONTITLE');
+TRIALBALANCE.CONSOLIDATED.REPORT('LAYOUT','CASHTAX');
+TRIALBALANCE.CONSOLIDATED.REPORT('AUDIT','OFF');
+TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','TRIALBALANCE','EXCEL','2','2');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','SAVE','&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\GROUP FINANCIAL REPORTS ALL YEARS\\ABCDCODIVS 2026 Two Entity CashTax FORMATD POSTBUILD.xlsx');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','CLOSE');</div></div>
 <details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;STYLE&#x27;, row name, &#x27;DEBIT&#x27; / &#x27;CREDIT&#x27; / &#x27;NAME&#x27; / &#x27;SIZE&#x27; / &#x27;BOLD&#x27; / &#x27;UNDERLINE&#x27; / &#x27;FORMAT&#x27; / &#x27;PICTURE&#x27;, value[, entity, year])</code></td><td>Restyles a report row.</td></tr></table></details>
 <div class="nav"><a href="fmt-account-styles.html"><small>&larr; Previous</small><b>Account styles</b></a><a class="nx" href="fmt-headings.html"><small>Next &rarr;</small><b>Banner, titles and headings</b></a></div>
 </main>

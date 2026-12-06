@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal pages - DACS services guide</title>
+<meta name="description" content="A statement or journal page: its contra account, balances, control totals, statistics and source - the whole record.">
+<link rel="stylesheet" href="../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Journal pages</h1><p>A statement or journal page: its contra account, balances, control totals, statistics and source - the whole record.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>The journal system</b></a></p><p class="intro">A journal page is one statement or one journal: the bank statement of an account, a broker's statement, a run of general journals. A bank statement is a journal like any other, linked to its bank account as the contra account. Besides its Financial Transaction Items, the page holds the figures that check them and the statistics of its last posting.</p></div>
+<div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>Journaldescription, JnlTypename, JournalGroup</code></td><td>names</td><td>The page, its journal type, and its group - cash book, general ledger, debtors, creditors, stock, asset depreciation.</td></tr><tr><td><code>JnlSourceType</code></td><td>statement or journal</td><td>A statement page carries opening and closing balances; a journal page does not.</td></tr><tr><td><code>JnlContraAccount, JnlContraStatus</code></td><td>contra</td><td>The bank, credit card or broker account that takes the other side of every Financial Transaction Item; status 1 is no contra, 2 a contra page.</td></tr><tr><td><code>JnlOpeningbalance, JnlClosingbalance, JnlBalance</code></td><td>statement</td><td>The statement balances, recalculated at each posting.</td></tr><tr><td><code>JnlReportedTotaldebits, JnlReportedTotalCredits</code></td><td>control</td><td>The totals the source document reports, to check the page against.</td></tr><tr><td><code>JnlCount, JnlPostedCount, JnlReposted, JnlNoChange, JnlNoCodes, JnlCodesUnmatched</code></td><td>statistics</td><td>What the last posting did - see <a href="jnl-statistics.html">Posting statistics</a>.</td></tr><tr><td><code>JnlFromDate, JnlToDate, YearNo</code></td><td>period</td><td>The period the page covers, and its year.</td></tr><tr><td><code>JnlPostYtdType</code></td><td>posting type</td><td>YTD, YTDMOD, YTDPERIODIC or YTDTAX - the kind of year to date figure the page posts to.</td></tr><tr><td><code>JnldataSourceType, JnldataSourceName, JnldataSourceDataName</code></td><td>source</td><td>Where the Financial Transaction Items came from - an Excel workbook and sheet, an XML file, a database or a client data request.</td></tr><tr><td><code>JnlTransIDNo, JnlTransIDNoLast</code></td><td>numbering</td><td>The page numbers its Financial Transaction Items from 1; a number is never given twice.</td></tr></table></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="jnl-pages/contra-account.html"><b>&#127974; Contra account</b><span>The account that takes the other side of every Financial Transaction Item.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="jnl-pages/control-totals.html"><b>&#9989; Control totals</b><span>Reported totals against posted totals.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="jnl-pages/statistics.html"><b>&#128202; Statistics</b><span>Posted, reposted, unchanged and uncoded Financial Transaction Items counted on the page.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>The pages of a journal type are saved together as &lt;entity name&gt; &lt;year&gt; JNLDESCRIPTIONS &lt;journal type&gt;.</li><li>A new page takes the next journal number, the journal type in focus and today's date as its creation date, and starts its Financial Transaction Item numbering again from 1.</li><li>The page's group - cash book, general ledger, debtors, creditors, stock, asset depreciation - comes from its journal type when the page is added.</li><li>Each change to the page stamps its modified date.</li><li>A contra account of blank or NONE gives contra status 1, a general journal; any account code gives status 2, a contra page.</li><li>On a statement page, posting recalculates the balance from the opening balance and the net posted, and sets the closing balance to it.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="JOURNAL.ADDSTATEMENT(&#x27;BNKCASHANZ&#x27;,&#x27;ANZ Cheque Account&#x27;,&#x27;ANZ BANK&#x27;,&#x27;680&#x27;);
+JOURNAL.REPORTEDDEBITS(&#x27;32000&#x27;);"><button class="copy" type="button">Copy</button>JOURNAL.ADDSTATEMENT('BNKCASHANZ','ANZ Cheque Account','ANZ BANK','680');
+JOURNAL.REPORTEDDEBITS('32000');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Automated Journal Contra Guide</h3><p>From the DACS script &ldquo;Automated Journal Contra Guide&rdquo;, with the example entities.</p><div class="code" data-code="AUTOJOURNAL.JOURNALNAME(&#x27;DIRECTBROKING&#x27;,&#x27;Direct Broking&#x27;,&#x27;683&#x27;);
+JOURNAL.ADDSTATEMENT(&#x27;BNKCASHANZ&#x27;,&#x27;ANZ Cheque Account &#x27;,&#x27;ANZ BANK&#x27;,&#x27;680&#x27;);
+JOURNAL.ENTITY(...) / JOURNAL.YEARNO(...)
+JOURNAL.ADDSTATEMENT(type, description, bank name, contra account)
+JOURNAL.REPORTEDDEBITS(...)      the statement&#x27;s own totals, for
+JOURNAL.REPORTEDCREDITS(...)     reconciliation against what posts
+FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABCD CO LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABCD CO LTD&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;&lt;NAME&gt;&#x27;,&#x27;&lt;description&gt;&#x27;,&#x27;&lt;contra account&gt;&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;NO&#x27;);"><button class="copy" type="button">Copy</button>AUTOJOURNAL.JOURNALNAME('DIRECTBROKING','Direct Broking','683');
+<mark>JOURNAL.ADDSTATEMENT('BNKCASHANZ','ANZ Cheque Account ','ANZ BANK','680');</mark>
+JOURNAL.ENTITY(...) / JOURNAL.YEARNO(...)
+JOURNAL.ADDSTATEMENT(type, description, bank name, contra account)
+JOURNAL.REPORTEDDEBITS(...)      the statement's own totals, for
+JOURNAL.REPORTEDCREDITS(...)     reconciliation against what posts
+FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABCD CO LTD','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABCD CO LTD');
+AUTOJOURNAL.YEARNO('2026');
+AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','BNKCASHANZ','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('&lt;NAME&gt;','&lt;description&gt;','&lt;contra account&gt;');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('NO');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>JOURNAL.ADDSTATEMENT(type, journal, description, contra)</code></td><td>A page from an import.</td></tr><tr><td><code>AUTOJOURNAL.JOURNALNAME(journal, description, contra)</code></td><td>A page from an automatic journal.</td></tr><tr><td><code>JOURNAL.REPORTEDDEBITS / REPORTEDCREDITS(amount)</code></td><td>Reported totals.</td></tr></table></details>
+<div class="nav"><a href="jnl-types.html"><small>&larr; Previous</small><b>Journal types</b></a><a class="nx" href="jnl-financial-transaction-items.html"><small>Next &rarr;</small><b>The Financial Transaction Item</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

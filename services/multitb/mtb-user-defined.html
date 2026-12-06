@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User defined trial balances - DACS services guide</title>
+<meta name="description" content="More trial balances, named by the model: a ledger for each country, portfolio or purpose.">
+<link rel="stylesheet" href="../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>User defined trial balances</h1><p>More trial balances, named by the model: a ledger for each country, portfolio or purpose.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Multi trial balances</b></a></p><p class="intro">The trial balances of an entity are held by a multi trial balance manager. Every entity registers its trial balances through it when it opens - TRIALBALANCEYTD, CASH, TAX, SHARES and TAXFILED - each with a name, an alias and a file, and the manager can hold any number more.</p><p>Any registered trial balance can be named by a journal type, so a new ledger - one for each country's bank accounts, each portfolio, each purpose - is posted from the same entries as the rest.</p><p>Trial balances are to be defined from script, so a model can name its own. The engine already registers them by name; the script command that adds one is to come.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="mtb-user-defined/any-number.html"><b>&#10133; Any number</b><span>The manager holds as many trial balances as the model needs.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="mtb-user-defined/a-ledger-per-country.html"><b>&#127757; A ledger per country</b><span>Each country's accounts posted to their own trial balance inside one entity.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="mtb-user-defined/defined-by-script.html"><b>&#128221; Defined by script</b><span>The script command to add a trial balance is to come.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="JOURNALTYPE.AddType(&#x27;BNKSHARES&#x27;,&#x27;Share portfolio journals&#x27;,&#x27;SHARES&#x27;,&#x27;CONSOLIDATED&#x27;);
+TRIALBALANCE.LOAD(&#x27;SHARES&#x27;,&#x27;SETFOCUS&#x27;);"><button class="copy" type="button">Copy</button>JOURNALTYPE.AddType('BNKSHARES','Share portfolio journals','SHARES','CONSOLIDATED');
+TRIALBALANCE.LOAD('SHARES','SETFOCUS');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>JOURNALTYPE.AddType(type, description, named TB, default TB)</code></td><td>A journal type names the trial balance its journals post to.</td></tr></table></details>
+<div class="nav"><a href="index.html"><small>&larr; Previous</small><b>Multi trial balances</b></a><a class="nx" href="mtb-trial-balances.html"><small>Next &rarr;</small><b>The trial balances of an entity</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

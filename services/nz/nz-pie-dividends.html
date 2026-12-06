@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PIE and dividend income - DACS services guide</title>
 <meta name="description" content="One dividend advice, seen as cash, gross income, taxable income and excluded income at once.">
-<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="stylesheet" href="../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -15,21 +15,197 @@
 <div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="nz-pie-dividends/enter-the-parts.html"><b>&#128178; Enter the parts</b><span>Enter PIEDivGross, PIEDivImputed, PIEDIvExcluded and PIEIMPCRDividend with the dividend.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="nz-pie-dividends/separate-cash-and-tax.html"><b>&#128202; Separate CASH and TAX</b><span>The cash figures stay gross; the tax free exclusion applies to the TAX column only.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="nz-pie-dividends/tax-free-reserve.html"><b>&#128065; Tax free reserve</b><span>The excluded income is carried to a virtual account for disclosure.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="nz-pie-dividends/dividend-columns.html"><b>&#128203; Dividend columns</b><span>Print the PIE parts as columns of a group report.</span><i class="more">Read more &rarr;</i></a></div></div>
 <div class="card"><h2>Where to find it</h2><h3>Worked example: a PIE advice of 640.07</h3><p>Imputed 161.67, excluded 478.40, imputation credit 62.87. Cash: bank 640.07. Profit and loss: income 640.07. Tax: taxable income 161.67, so net profit after adjustments is 640.07 in the CASH column and 161.67 in the TAX column. The 478.40 excluded income shows on the virtual account. The 62.87 credit reduces tax and is never added to taxable income.</p></div>
 <div class="card note"><h2>Good to know</h2><ul><li>Mark the income account with MultPartTypeID PIE or DIV in the smart chart.</li></ul></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,&#x27;181&#x27;);
-AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;-640.07&#x27;);
-AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27;,&#x27;-640.07&#x27;);
-AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,&#x27;-161.67&#x27;);
-AUTOJOURNAL.TRANSITEM(&#x27;PIEDIvExcluded&#x27;,&#x27;-478.40&#x27;);
-AUTOJOURNAL.TRANSITEM(&#x27;PIEIMPCRDividend&#x27;,&#x27;62.87&#x27;);
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27;,&#x27;-640.07&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,&#x27;-161.67&#x27;);"><button class="copy" type="button">Copy</button>AUTOJOURNAL.TRANSITEM('PIEDivGross','-640.07');
+AUTOJOURNAL.TRANSITEM('PIEDivImputed','-161.67');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>PIE Dividend</h3><p>From the DACS script &ldquo;PIE Dividend&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NZP HOLDINGS  LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;691&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;LC&#x27;,&#x27;SumTo&#x27;,&#x27;TOTALCURRENTLIABILITIES&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;VIRTUAL&#x27;,&#x27;TF&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;ReportConditionVar&#x27;,&#x27;TOTALCURRENTLIABILITIES&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;181&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;INDIVINCOME&#x27;,&#x27;MultPartTypeID&#x27;,&#x27;PIE&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountCodeMapTo&#x27;,&#x27;691&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountCodeFieldMap&#x27;,&#x27;YTD=PIEDIvExcluded&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;ReportConditionVar&#x27;,&#x27;TotalNetDIVincome&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NZP HOLDINGS  LTD&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Test Account&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;BANKACCOUNT&#x27;,&#x27;Bank Account&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;YES&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,&#x27;15/02/2026&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,&#x27;181&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;-1980.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,&#x27;PIE dividend - test PIE fund&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;YearNo&#x27;,&#x27;2026&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,&#x27;Test value&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;DocummentName&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27;,&#x27;-1980.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGrossNet&#x27;,&#x27;-1980.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,&#x27;-450.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDIvExcluded&#x27;,&#x27;-1530.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEIMPCRDividend&#x27;,&#x27;175.00&#x27;);
 AUTOJOURNAL.ADD();
-AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>AUTOJOURNAL.TRANSITEM('Accountcode','181');
-AUTOJOURNAL.TRANSITEM('GrossAmount','-640.07');
-AUTOJOURNAL.TRANSITEM('PIEDivGross','-640.07');
-AUTOJOURNAL.TRANSITEM('PIEDivImputed','-161.67');
-AUTOJOURNAL.TRANSITEM('PIEDIvExcluded','-478.40');
-AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend','62.87');
+rows = AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NZP HOLDINGS  LTD','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+SMARTCHART.SETPROPERTY('GET','691');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','LC','SumTo','TOTALCURRENTLIABILITIES');
+SMARTCHART.SETPROPERTY('VIRTUAL','TF');
+SMARTCHART.SETPROPERTY('ASSIGN','ReportConditionVar','TOTALCURRENTLIABILITIES');
+SMARTCHART.SETPROPERTY('GET','181');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','INDIVINCOME','MultPartTypeID','PIE');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountCodeMapTo','691');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountCodeFieldMap','YTD=PIEDIvExcluded');
+SMARTCHART.SETPROPERTY('ASSIGN','ReportConditionVar','TotalNetDIVincome');
+AUTOJOURNAL.ENTITY('ABC NZP HOLDINGS  LTD');
+AUTOJOURNAL.YEARNO('2026');
+AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Test Account','BNKCASHANZ','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('BANKACCOUNT','Bank Account','680');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('YES');
+AUTOJOURNAL.TRANSITEM('Date','15/02/2026');
+AUTOJOURNAL.TRANSITEM('Accountcode','181');
+AUTOJOURNAL.TRANSITEM('GrossAmount','-1980.00');
+AUTOJOURNAL.TRANSITEM('Description','PIE dividend - test PIE fund');
+AUTOJOURNAL.TRANSITEM('YearNo','2026');
+AUTOJOURNAL.TRANSITEM('TransactionNotes','Test value');
+AUTOJOURNAL.TRANSITEM('DocummentName','');
+<mark>AUTOJOURNAL.TRANSITEM('PIEDivGross','-1980.00');</mark>
+AUTOJOURNAL.TRANSITEM('PIEDivGrossNet','-1980.00');
+<mark>AUTOJOURNAL.TRANSITEM('PIEDivImputed','-450.00');</mark>
+AUTOJOURNAL.TRANSITEM('PIEDIvExcluded','-1530.00');
+AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend','175.00');
 AUTOJOURNAL.ADD();
-AUTOJOURNAL.PROCESS();</div></div>
+rows = AUTOJOURNAL.PROCESS();</div><h3>ARG PIE Post</h3><p>From the DACS script &ldquo;ARG PIE Post&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 2 TRUST&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;PIEDIVIDEND&#x27;,&#x27;Argosy PIE dividend&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;YES&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,trnaccount);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,trndesc);
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,trndate);
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,trnaccount);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,trndesc);
+AUTOJOURNAL.TRANSITEM(&#x27;YearNo&#x27;,&#x27;2026&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGrossNet&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,trnimputed);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDIvExcluded&#x27;,trnexcluded);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEIMPCRDividend&#x27;,trnimpcr);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,trnnotes);
+idno = AUTOJOURNAL.ADD();
+wasamt = AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,trndate);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGrossNet&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,trnimputed);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDIvExcluded&#x27;,trnexcluded);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEIMPCRDividend&#x27;,trnimpcr);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,trnnotes);
+nowamt  = AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;);
+posted  = AUTOJOURNAL.TRANSITEM(&#x27;postedAmount&#x27;);
+rows = AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC NO 2 TRUST');
+AUTOJOURNAL.YEARNO('2026');
+AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','BNKCASHANZ','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('PIEDIVIDEND','Argosy PIE dividend','680');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('YES');
+AUTOJOURNAL.TRANSITEM('Accountcode',trnaccount);
+AUTOJOURNAL.TRANSITEM('Description',trndesc);
+AUTOJOURNAL.TRANSITEM('Date',trndate);
+AUTOJOURNAL.TRANSITEM('Accountcode',trnaccount);
+AUTOJOURNAL.TRANSITEM('Description',trndesc);
+AUTOJOURNAL.TRANSITEM('YearNo','2026');
+AUTOJOURNAL.TRANSITEM('GrossAmount',trngross);
+<mark>AUTOJOURNAL.TRANSITEM('PIEDivGross',trngross);</mark>
+AUTOJOURNAL.TRANSITEM('PIEDivGrossNet',trngross);
+<mark>AUTOJOURNAL.TRANSITEM('PIEDivImputed',trnimputed);</mark>
+AUTOJOURNAL.TRANSITEM('PIEDIvExcluded',trnexcluded);
+AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend',trnimpcr);
+AUTOJOURNAL.TRANSITEM('TransactionNotes',trnnotes);
+idno = AUTOJOURNAL.ADD();
+wasamt = AUTOJOURNAL.TRANSITEM('GrossAmount');
+AUTOJOURNAL.TRANSITEM('Date',trndate);
+AUTOJOURNAL.TRANSITEM('GrossAmount',trngross);
+<mark>AUTOJOURNAL.TRANSITEM('PIEDivGross',trngross);</mark>
+AUTOJOURNAL.TRANSITEM('PIEDivGrossNet',trngross);
+<mark>AUTOJOURNAL.TRANSITEM('PIEDivImputed',trnimputed);</mark>
+AUTOJOURNAL.TRANSITEM('PIEDIvExcluded',trnexcluded);
+AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend',trnimpcr);
+AUTOJOURNAL.TRANSITEM('TransactionNotes',trnnotes);
+nowamt  = AUTOJOURNAL.TRANSITEM('GrossAmount');
+posted  = AUTOJOURNAL.TRANSITEM('postedAmount');
+rows = AUTOJOURNAL.PROCESS();</div><h3>AutoJournal Tax Shareholder Salary</h3><p>From the DACS script &ldquo;AutoJournal Tax Shareholder Salary&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2025&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 2 TRUST&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2025&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;TAXADJ&#x27;,&#x27;Tax return adjustments&#x27;,&#x27;TAXADJ&#x27;,&#x27;TAX&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;TAXSALARY&#x27;,&#x27;Shareholder salary per IR3 2025&#x27;,&#x27;690&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;NO&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,&#x27;31/03/2025&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,&#x27;496&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;-6997.55&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,&#x27;Shareholder salary from ABCNO3COYDEMO HLD LTD per IR3 2025&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;YearNo&#x27;,&#x27;2025&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,&#x27;IR3 2025 shareholder salary 6,997.55 from Financial Market Investments Holdings Limited (no PAYE). ABCNO3COYDEMO HLD LTD posts the expense to TAX only. Contra 690 (owed by ABCNO3COYDEMO HLD LTD).&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;DocummentName&#x27;,&#x27;2025 IR3 - Stephen Example.pdf&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;BankPaymentType&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;BankDetails&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;BankParticulars&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;BankCode&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;BankReference&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;ToFromAccountID&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GROSSDIVIDEND&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;NETDIVIDEND&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;IMPCRDIVIDEND&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;RWTDIVIDEND&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGrossNet&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDIvExcluded&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEIMPCRDividend&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.ADD();
+rows = AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2025');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC NO 2 TRUST');
+AUTOJOURNAL.YEARNO('2025');
+AUTOJOURNAL.JOURNALTYPE('TAXADJ','Tax return adjustments','TAXADJ','TAX','');
+AUTOJOURNAL.JOURNALNAME('TAXSALARY','Shareholder salary per IR3 2025','690');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('NO');
+AUTOJOURNAL.TRANSITEM('Date','31/03/2025');
+AUTOJOURNAL.TRANSITEM('Accountcode','496');
+AUTOJOURNAL.TRANSITEM('GrossAmount','-6997.55');
+AUTOJOURNAL.TRANSITEM('Description','Shareholder salary from ABCNO3COYDEMO HLD LTD per IR3 2025');
+AUTOJOURNAL.TRANSITEM('YearNo','2025');
+AUTOJOURNAL.TRANSITEM('TransactionNotes','IR3 2025 shareholder salary 6,997.55 from Financial Market Investments Holdings Limited (no PAYE). ABCNO3COYDEMO HLD LTD posts the expense to TAX only. Contra 690 (owed by ABCNO3COYDEMO HLD LTD).');
+AUTOJOURNAL.TRANSITEM('DocummentName','2025 IR3 - Stephen Example.pdf');
+AUTOJOURNAL.TRANSITEM('BankPaymentType','');
+AUTOJOURNAL.TRANSITEM('BankDetails','');
+AUTOJOURNAL.TRANSITEM('BankParticulars','');
+AUTOJOURNAL.TRANSITEM('BankCode','');
+AUTOJOURNAL.TRANSITEM('BankReference','');
+AUTOJOURNAL.TRANSITEM('ToFromAccountID','');
+AUTOJOURNAL.TRANSITEM('GROSSDIVIDEND','0.00');
+AUTOJOURNAL.TRANSITEM('NETDIVIDEND','0.00');
+AUTOJOURNAL.TRANSITEM('IMPCRDIVIDEND','0.00');
+AUTOJOURNAL.TRANSITEM('RWTDIVIDEND','0.00');
+<mark>AUTOJOURNAL.TRANSITEM('PIEDivGross','0.00');</mark>
+AUTOJOURNAL.TRANSITEM('PIEDivGrossNet','0.00');
+<mark>AUTOJOURNAL.TRANSITEM('PIEDivImputed','0.00');</mark>
+AUTOJOURNAL.TRANSITEM('PIEDIvExcluded','0.00');
+AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend','0.00');
+AUTOJOURNAL.ADD();
+rows = AUTOJOURNAL.PROCESS();</div></div>
 <details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;MultPartTypeID&#x27;,&#x27;PIE&#x27;)</code></td><td>A PIE income account.</td></tr><tr><td><code>AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27; / &#x27;PIEDivImputed&#x27; / &#x27;PIEDIvExcluded&#x27; / &#x27;PIEIMPCRDividend&#x27;, amount)</code></td><td>The parts of a PIE dividend.</td></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;FIELDS&#x27;,&#x27;STANDARD&#x27;,&#x27;PIEDIVEXCLUDED&#x27;,&#x27;PIE excluded income&#x27;,&#x27;PIE EXCLUDED&#x27;,7)</code></td><td>A PIE column in a report.</td></tr></table></details>
 <div class="nav"><a href="index.html"><small>&larr; Previous</small><b>New Zealand</b></a><a class="nx" href="nz-ir10.html"><small>Next &rarr;</small><b>IR10 financial statements summary</b></a></div>
 </main>

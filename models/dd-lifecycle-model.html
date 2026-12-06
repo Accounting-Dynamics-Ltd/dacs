@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The life of a table - DACS model diagrams</title>
+<meta name="description" content="Each step, the verb that does it, and the state of the table afterwards.">
+<link rel="stylesheet" href="../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="index.html">&larr; All models</a><span class="brand">Accounting Dynamics</span><h1>The life of a table</h1><p>Each step, the verb that does it, and the state of the table afterwards.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <a href="index.html"><b>Model diagrams</b></a> &middot; Guide: <a href="../services/dynadata/dd-tables.html"><b>Tables and keys</b></a></p></div>
+<div class="card"><h2>Step by step</h2><div class="dg"><div class="node t6"><span class="tag">DECLARED IN THE DICTIONARY</span><b>1. Declare</b><small>addtable(name, prefix, driver, file)</small><span>The table enters the dictionary: name, record prefix, driver and file name.</span></div><div class="down"></div><div class="flow"><div class="node t6"><b>2. Keys</b><small>addkey(table, key, components, attributes)</small><span>A KEY line added.</span></div><div class="rt">&#10140;</div><div class="node t6"><b>3. Fields</b><small>adddbfield(table, field, type)</small><span>A field line added; the field count rises.</span></div></div><div class="down"><em>createtable</em></div><div class="node t1"><span class="tag">DECLARED</span><b>4. Create</b><small>createtable(table)</small><span>The declaration is built - FILE with its DRIVER, NAME and PRE, the KEY lines, the RECORD and its fields - loaded, and the file created.</span></div><div class="down"><em>opentable</em></div><div class="node t2"><span class="tag">OPEN</span><b>5. Open</b><small>opentable(table)</small><span>Opened for reading and writing, shared.</span></div><div class="down"></div><div class="flow"><div class="node t2"><b>6. Write</b><small>table.clear / set / add</small><span>A record by field name.</span></div><div class="rt">&#10140;</div><div class="node t2"><b>7. Read</b><small>table.set / next</small><span>Records in order.</span></div><div class="rt">&#10140;</div><div class="node t3"><b>8. Load</b><small>tableload(table, filter)</small><span>Rows into the queue LOADQUE.</span></div></div><div class="down"><em>closetable</em></div><div class="node t6"><span class="tag">CLOSED</span><b>9. Close</b><small>closetable(table)</small><span>Closed; the declaration stays for the next open.</span></div></div><p>tableload works whether the table is open or closed. A file compiled into a program can also be linked as a table of the dictionary, already declared.</p></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.addtable(&#x27;CUSTOMER&#x27;,&#x27;CUS&#x27;,&#x27;TOPSPEED&#x27;,&#x27;customer.tps&#x27;);
+dynadict.adddbfield(&#x27;CUSTOMER&#x27;,&#x27;ID&#x27;,&#x27;LONG&#x27;);
+dynadict.adddbfield(&#x27;CUSTOMER&#x27;,&#x27;NAME&#x27;,&#x27;STRING(40)&#x27;);
+dynadict.createtable(&#x27;CUSTOMER&#x27;);
+dynadict.opentable(&#x27;CUSTOMER&#x27;);
+dynadict.customer.clear();
+dynadict.customer.set(&#x27;ID&#x27;,&#x27;1&#x27;);
+dynadict.customer.add();
+dynadict.closetable(&#x27;CUSTOMER&#x27;);"><button class="copy" type="button">Copy</button>dynadict.addtable('CUSTOMER','CUS','TOPSPEED','customer.tps');
+dynadict.adddbfield('CUSTOMER','ID','LONG');
+dynadict.adddbfield('CUSTOMER','NAME','STRING(40)');
+dynadict.createtable('CUSTOMER');
+dynadict.opentable('CUSTOMER');
+dynadict.customer.clear();
+dynadict.customer.set('ID','1');
+dynadict.customer.add();
+dynadict.closetable('CUSTOMER');</div></div>
+<div class="nav"><a href="dd-runtime-model.html"><small>&larr; Previous model</small><b>Run time architecture</b></a><a class="nx" href="dd-sql-model.html"><small>Next model &rarr;</small><b>SQL connections</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

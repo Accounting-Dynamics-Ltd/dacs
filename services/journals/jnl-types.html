@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal types - DACS services guide</title>
+<meta name="description" content="The kind of journal - general, bank, asset, portfolio, sundry creditors, tax adjustment - and the trial balances its journals post to.">
+<link rel="stylesheet" href="../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Journal types</h1><p>The kind of journal - general, bank, asset, portfolio, sundry creditors, tax adjustment - and the trial balances its journals post to.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>The journal system</b></a></p><p class="intro">A <b>journal type</b> is the kind of journal: general journals, bank journals, broker and portfolio journals, asset and depreciation journals, sundry creditors, tax adjustment journals. Every journal page belongs to one type.</p><p>Each type also carries two trial balance names: the trial balance its journals post to (such as CASH) and the default trial balance (such as CONSOLIDATED). When a page posts, DACS reads both from the page's journal type; with both named, the page posts to both.</p><p>The type keeps its description, its journal group, the entity and its identifier, and the last transaction number given on its pages.</p></div>
+<div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>JNLTypename</code></td><td>code</td><td>The journal type - for example BNKCASHANZ, a bank journal; or a tax type such as asset depreciation.</td></tr><tr><td><code>JNLTypedescription</code></td><td>text</td><td>Its description.</td></tr><tr><td><code>JNLTypesName</code></td><td>text</td><td>The kind of journals, for example TAX, CASH or OTHER.</td></tr><tr><td><code>JNLTrialBalance</code></td><td>trial balance</td><td>The trial balance the type's journals post to, for example CASH.</td></tr><tr><td><code>JNLTrialBalanceDefault</code></td><td>trial balance</td><td>The default trial balance, for example CONSOLIDATED.</td></tr><tr><td><code>JNLGroupName</code></td><td>text</td><td>The journal group.</td></tr><tr><td><code>JNLFinancialentity, JNLFinancialentityGUID</code></td><td>entity</td><td>The entity and its identifier.</td></tr><tr><td><code>JNLTransIDNo, JNLTransIDNoLast</code></td><td>numbers</td><td>Transaction numbering.</td></tr></table></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="jnl-types/add-a-type.html"><b>&#10133; Add a type</b><span>Name the kind of journal, describe it and give the trial balances its journals post to.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="jnl-types/select-a-type.html"><b>&#128269; Select a type</b><span>Put an existing type in focus.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>What posting to several trial balances achieves: <a href="../multitb/index.html">Multi trial balances</a>.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="JOURNALTYPE.AddType(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;TAXADJ&#x27;,&#x27;Tax return adjustments&#x27;,&#x27;TAXADJ&#x27;,&#x27;TAX&#x27;,&#x27;&#x27;);"><button class="copy" type="button">Copy</button>JOURNALTYPE.AddType('BNKCASHANZ','Bank Cash Anz','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALTYPE('TAXADJ','Tax return adjustments','TAXADJ','TAX','');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Set up a bank journal type and statement, and import the statement from Excel</h3><p>JOURNALTYPE.AddType names the type, its named trial balance and its default trial balance. JOURNAL.ADDSTATEMENT adds the statement page with its contra bank account; the reported totals are the statement's own, to check the import against.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+JOURNAL.TRANSACTION(&#x27;BEGIN&#x27;);
+JOURNALTYPE.AddType(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+JOURNAL.ENTITY(&#x27;ABCNO3COYDEMO&#x27;);
+JOURNAL.YEARNO(&#x27;2026&#x27;);
+JOURNAL.ADDSTATEMENT(&#x27;BNKCASHANZ&#x27;,&#x27;ANZ Cheque Account&#x27;,&#x27;ANZ BANK&#x27;,&#x27;680&#x27;);
+JOURNAL.REPORTEDCREDITS(&#x27;-413889.51&#x27;);
+JOURNAL.REPORTEDDEBITS(&#x27;413424.86&#x27;);
+JOURNAL.DELETEONLOAD();
+JOURNAL.ACTION(&#x27;POST&#x27;);
+TRIALBALANCE.DELETEONLOAD();
+MAPCOLUMNRANGE.TOOBJECT(&#x27;JOURNALTRANSACTIONLIST&#x27;);
+COLUMNRANGE.KEYCOL(&#x27;48&#x27;);
+COLUMNRANGE.COLUMNFIELDS(&quot;1&quot;,&quot;IDNO&quot;,&quot;2&quot;,&quot;DATE&quot;,&quot;3&quot;,&quot;ACCOUNTCODE&quot;,&quot;4&quot;,&quot;DESCRIPTION&quot;,&quot;6&quot;,&quot;GROSSAMOUNT&quot;,&quot;7&quot;,&quot;TAXAMOUNT&quot;,&quot;8&quot;,&quot;NETAMOUNT&quot;);
+COLUMNRANGE.ROW(&#x27;2&#x27;);
+COLUMNRANGE.COLUMN(&#x27;48&#x27;);
+COLUMNRANGE.COLUMNS(&#x27;8&#x27;);
+COLUMNRANGE.ROWS(&#x27;10&#x27;);
+DATASOURCE.CMD(&#x27;MSEXCEL&#x27;,&#x27;TABLE&#x27;,&#x27;READ&#x27;);
+DATASOURCE.SOURCETYPE(&#x27;MSEXCEL&#x27;);
+DATASOURCE.SOURCENAME(&#x27;Transactions&#x27;);
+DATASOURCE.NAME(&#x27;ABCNO3COYDEMO 2026 ANZ Cheque Account_Transactions.xlsm&#x27;);
+DATASOURCE.READ();
+JOURNAL.TRANSACTION(&#x27;END&#x27;);
+DATASOURCE.DATAEVENTOBJECT(&#x27;JOURNALTRANSACTIONLIST&#x27;);
+DATASOURCE.DESCRIPTION(&#x27;CASH JOURNAL IMPORT&#x27;);
+DATASOURCE.IMPORTMANUAL(&#x27;JOURNAL&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
+JOURNAL.TRANSACTION('BEGIN');
+<mark>JOURNALTYPE.AddType('BNKCASHANZ','Bank Cash Anz','CASH','CONSOLIDATED');</mark>
+JOURNAL.ENTITY('ABCNO3COYDEMO');
+JOURNAL.YEARNO('2026');
+JOURNAL.ADDSTATEMENT('BNKCASHANZ','ANZ Cheque Account','ANZ BANK','680');
+JOURNAL.REPORTEDCREDITS('-413889.51');
+JOURNAL.REPORTEDDEBITS('413424.86');
+JOURNAL.DELETEONLOAD();
+JOURNAL.ACTION('POST');
+TRIALBALANCE.DELETEONLOAD();
+MAPCOLUMNRANGE.TOOBJECT('JOURNALTRANSACTIONLIST');
+COLUMNRANGE.KEYCOL('48');
+COLUMNRANGE.COLUMNFIELDS("1","IDNO","2","DATE","3","ACCOUNTCODE","4","DESCRIPTION","6","GROSSAMOUNT","7","TAXAMOUNT","8","NETAMOUNT");
+COLUMNRANGE.ROW('2');
+COLUMNRANGE.COLUMN('48');
+COLUMNRANGE.COLUMNS('8');
+COLUMNRANGE.ROWS('10');
+DATASOURCE.CMD('MSEXCEL','TABLE','READ');
+DATASOURCE.SOURCETYPE('MSEXCEL');
+DATASOURCE.SOURCENAME('Transactions');
+DATASOURCE.NAME('ABCNO3COYDEMO 2026 ANZ Cheque Account_Transactions.xlsm');
+DATASOURCE.READ();
+JOURNAL.TRANSACTION('END');
+DATASOURCE.DATAEVENTOBJECT('JOURNALTRANSACTIONLIST');
+DATASOURCE.DESCRIPTION('CASH JOURNAL IMPORT');
+DATASOURCE.IMPORTMANUAL('JOURNAL');</div><h3>A tax adjustment journal that posts to TAX only</h3><p>Five values: type, description, type name, named trial balance and default trial balance. TAXADJ names TAX and no default, so it posts once - to the TAX trial balance - and the accounts are untouched.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 3 COY LTD&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;TAXADJ&#x27;,&#x27;Tax return adjustments&#x27;,&#x27;TAXADJ&#x27;,&#x27;TAX&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;TAXFEES&#x27;,&#x27;Accountancy fees per IR4 2026&#x27;,&#x27;690&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;NO&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,&#x27;31/03/2026&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,&#x27;313&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;115.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,&#x27;Accounting fees per IR4 2026&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;YearNo&#x27;,&#x27;2026&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,&#x27;IR4 2026 accounting fees 115.00. Contra 690 Shareholder Loans.&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;DocummentName&#x27;,&#x27;2026 Tax Return - ABC NO 3 COY LTD.pdf&#x27;);
+AUTOJOURNAL.ADD();
+rows = AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC NO 3 COY LTD');
+AUTOJOURNAL.YEARNO('2026');
+<mark>AUTOJOURNAL.JOURNALTYPE('TAXADJ','Tax return adjustments','TAXADJ','TAX','');</mark>
+AUTOJOURNAL.JOURNALNAME('TAXFEES','Accountancy fees per IR4 2026','690');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('NO');
+AUTOJOURNAL.TRANSITEM('Date','31/03/2026');
+AUTOJOURNAL.TRANSITEM('Accountcode','313');
+AUTOJOURNAL.TRANSITEM('GrossAmount','115.00');
+AUTOJOURNAL.TRANSITEM('Description','Accounting fees per IR4 2026');
+AUTOJOURNAL.TRANSITEM('YearNo','2026');
+AUTOJOURNAL.TRANSITEM('TransactionNotes','IR4 2026 accounting fees 115.00. Contra 690 Shareholder Loans.');
+AUTOJOURNAL.TRANSITEM('DocummentName','2026 Tax Return - ABC NO 3 COY LTD.pdf');
+AUTOJOURNAL.ADD();
+rows = AUTOJOURNAL.PROCESS();</div><h3>A bank journal type from an automatic journal</h3><p>The same type as the import, in the five value form: BNKCASHANZ posts to CASH and to the default CONSOLIDATED.</p><div class="code" data-code="AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;GENERALEXPENSE&#x27;,&#x27;General expense&#x27;,&#x27;680&#x27;);"><button class="copy" type="button">Copy</button>AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','BNKCASHANZ','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('GENERALEXPENSE','General expense','680');</div><h3>Select an existing type</h3><p>With one value the type is found and put in focus.</p><div class="code" data-code="AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;);"><button class="copy" type="button">Copy</button>AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>JOURNALTYPE.AddType(type, description, named TB, default TB)</code></td><td>From an import.</td></tr><tr><td><code>AUTOJOURNAL.JOURNALTYPE(type, description, type name, named TB, default TB)</code></td><td>From an automatic journal; with one value it selects an existing type.</td></tr></table></details>
+<div class="nav"><a href="jnl-structure.html"><small>&larr; Previous</small><b>Types, pages and Financial Transaction Items</b></a><a class="nx" href="jnl-pages.html"><small>Next &rarr;</small><b>Journal pages</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

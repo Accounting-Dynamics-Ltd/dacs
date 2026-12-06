@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Paragraph and fragment formatting - DACS services guide</title>
 <meta name="description" content="Text placed by row and column, with its own font - and any Excel property on top.">
-<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -13,19 +13,207 @@
 <main>
 <div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Report formatting</b></a></p><p class="intro">A paragraph is made of <b>fragments</b>: pieces of text, each placed at a row and column of the paragraph, each with its own bold, size, colour and underline, and optionally wrap, double underline and shadow.</p><p>After a fragment is added, any <b>Excel property</b> can be set on it - a fill, a border, a number format, a font name - and on a range around it, reached by Offset and Resize. This is how the tax tables get their shaded heading rows, total lines and formats.</p></div>
 <div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>addfragment</code></td><td>(paragraph, text, bold, size, colour, underline, row, column, wrap, double underline, shadow)</td><td>Adds a piece of text with its font.</td></tr><tr><td><code>setfragmentproperties</code></td><td>(paragraph, &#x27;EXCEL&#x27;, property, value, property, value, ...)</td><td>Sets Excel properties on the fragment just added.</td></tr><tr><td><code>Font.Name</code></td><td>typeface</td><td>For example 'Offset(0,-1).Resize(120,10).Font.Name', 'Arial'.</td></tr><tr><td><code>Interior.Color</code></td><td>colour number</td><td>A fill, for example 'Resize(1,8).Interior.Color', titlefill.</td></tr><tr><td><code>Borders(8).LineStyle</code></td><td>1</td><td>A continuous line along the top edge.</td></tr><tr><td><code>NumberFormat</code></td><td>Excel format</td><td>For example 'Resize(1,6).NumberFormat', '#,##0.00;(#,##0.00);-'.</td></tr></table></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="paragraphs.excel.addparagraph(&#x27;TAXSCHEDULE&#x27;, 1, 1);
-paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, &#x27;New Zealand Tax Statements&#x27;, 1, 12, 8388608, 1, 1, 3, 0, 0, 0);
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, &#x27;New Zealand Tax Statements&#x27;, 1, 12, 8388608, 1, 1, 3, 0, 0, 0);
+paragraphs.excel.setfragmentproperties(&#x27;TAXSCHEDULE&#x27;, &#x27;EXCEL&#x27;, &#x27;Offset(0,-1).Resize(120,10).Font.Name&#x27;, &#x27;Arial&#x27;);"><button class="copy" type="button">Copy</button>paragraphs.excel.addfragment('TAXSCHEDULE', 'New Zealand Tax Statements', 1, 12, 8388608, 1, 1, 3, 0, 0, 0);
+paragraphs.excel.setfragmentproperties('TAXSCHEDULE', 'EXCEL', 'Offset(0,-1).Resize(120,10).Font.Name', 'Arial');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Tax Statements and Payment Schedule Paragraph Event</h3><p>From the DACS script &ldquo;Tax Statements and Payment Schedule Paragraph Event&rdquo;, with the example entities.</p><div class="code" data-code="wgui(guievents(&#x27;MULTIENTITYREPORTS&#x27;,&#x27;EVENTS&#x27;,&#x27;PRINTREPORTEND&#x27;,&#x27;&#x27;,&#x27;2026&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;ONCE&#x27;)) {
+nztaxpaymentschedule.text(&#x27;SCRIPTCHECKONE&#x27;,&#x27;set by text(id, value)&#x27;);
+nztaxpaymentschedule.textscriptchecktwo = &#x27;set as a member&#x27;;
+paragraphs.excel.addparagraph(&#x27;TAXSCHEDULE&#x27;, 1, 1);
+navycolour = 8388608;
+purplecolour = 10498160;
+bluecolour = 12611584;
+tealcolour = 8421376;
+redcolour = 192;
+titlefill = 16247773;
+entityfill = 15523812;
+datefill = 13431551;
+totalfill = 15921906;
+amountformat = &#x27;#,##0.00;(#,##0.00);-&#x27;;
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, &#x27;New Zealand Tax Statements&#x27;, 1, 12, navycolour, 1, 1, 3, 0, 0, 0);
 paragraphs.excel.setfragmentproperties(&#x27;TAXSCHEDULE&#x27;, &#x27;EXCEL&#x27;, &#x27;Offset(0,-1).Resize(120,10).Font.Name&#x27;, &#x27;Arial&#x27;);
-paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, &#x27;Year 2026&#x27;, 1, 10, 8388608, 0, 2, 3, 0, 0, 0);
-paragraphs.excel.setfragmentproperties(&#x27;TAXSCHEDULE&#x27;, &#x27;EXCEL&#x27;, &#x27;Offset(0,-1).Resize(1,8).Interior.Color&#x27;, 16247773);
-paragraphs.excel.setfragmentproperties(&#x27;TAXSCHEDULE&#x27;, &#x27;EXCEL&#x27;, &#x27;Resize(1,8).Interior.Color&#x27;, 15921906, &#x27;Resize(1,8).Borders(8).LineStyle&#x27;, 1);
-paragraphs.excel.setfragmentproperties(&#x27;TAXSCHEDULE&#x27;, &#x27;EXCEL&#x27;, &#x27;Resize(1,6).NumberFormat&#x27;, &#x27;#,##0.00;(#,##0.00);-&#x27;);"><button class="copy" type="button">Copy</button>paragraphs.excel.addparagraph('TAXSCHEDULE', 1, 1);
-paragraphs.excel.addfragment('TAXSCHEDULE', 'New Zealand Tax Statements', 1, 12, 8388608, 1, 1, 3, 0, 0, 0);
-paragraphs.excel.setfragmentproperties('TAXSCHEDULE', 'EXCEL', 'Offset(0,-1).Resize(120,10).Font.Name', 'Arial');
-paragraphs.excel.addfragment('TAXSCHEDULE', 'Year 2026', 1, 10, 8388608, 0, 2, 3, 0, 0, 0);
-paragraphs.excel.setfragmentproperties('TAXSCHEDULE', 'EXCEL', 'Offset(0,-1).Resize(1,8).Interior.Color', 16247773);
-paragraphs.excel.setfragmentproperties('TAXSCHEDULE', 'EXCEL', 'Resize(1,8).Interior.Color', 15921906, 'Resize(1,8).Borders(8).LineStyle', 1);
-paragraphs.excel.setfragmentproperties('TAXSCHEDULE', 'EXCEL', 'Resize(1,6).NumberFormat', '#,##0.00;(#,##0.00);-');</div></div>
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, &#x27;Year 2026&#x27;, 1, 10, navycolour, 0, 2, 3, 0, 0, 0);
+paragraphs.excel.setfragmentproperties(&#x27;TAXSCHEDULE&#x27;, &#x27;EXCEL&#x27;, &#x27;Offset(0,-1).Resize(1,8).Interior.Color&#x27;, titlefill);
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, &#x27;ABC NO 2 TRUST&#x27;, 1, 10, navycolour, 0, 2, 4, 0, 0, 0);
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, &#x27;ABC NO 3 COY LTD&#x27;, 1, 10, navycolour, 0, 2, 7, 0, 0, 0);
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, &#x27;CONSOLIDATED&#x27;, 1, 10, navycolour, 0, 2, 9, 0, 0, 0);
+nztaxstatements.entity(&#x27;ABC NO 2 TRUST&#x27;,2026);
+statementlines = nztaxstatements.count();
+printrow = 3;
+for(lineno = 1; lineno &lt; statementlines; lineno = lineno + 1)
+{
+nztaxstatements.entity(&#x27;ABC NO 2 TRUST&#x27;,2026);
+nztaxstatements.row(lineno);
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, nztaxstatements.lineid, 0, 10, tealcolour, 0, printrow, 2, 0, 0, 0);
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, nztaxstatements.description, 0, 10, bluecolour, 0, printrow, 3, 0, 0, 0);
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, nztaxstatements.amount, 0, 10, bluecolour, 0, printrow, 4, 0, 0, 0);
+paragraphs.excel.setfragmentproperties(&#x27;TAXSCHEDULE&#x27;, &#x27;EXCEL&#x27;, &#x27;Resize(1,6).NumberFormat&#x27;, amountformat);
+nztaxstatements.entity(&#x27;ABC NO 3 COY LTD&#x27;,2026);
+nztaxstatements.row(lineno);"><button class="copy" type="button">Copy</button>wgui(guievents('MULTIENTITYREPORTS','EVENTS','PRINTREPORTEND','','2026','','','','ONCE')) {
+nztaxpaymentschedule.text('SCRIPTCHECKONE','set by text(id, value)');
+nztaxpaymentschedule.textscriptchecktwo = 'set as a member';
+paragraphs.excel.addparagraph('TAXSCHEDULE', 1, 1);
+navycolour = 8388608;
+purplecolour = 10498160;
+bluecolour = 12611584;
+tealcolour = 8421376;
+redcolour = 192;
+titlefill = 16247773;
+entityfill = 15523812;
+datefill = 13431551;
+totalfill = 15921906;
+amountformat = '#,##0.00;(#,##0.00);-';
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', 'New Zealand Tax Statements', 1, 12, navycolour, 1, 1, 3, 0, 0, 0);</mark>
+<mark>paragraphs.excel.setfragmentproperties('TAXSCHEDULE', 'EXCEL', 'Offset(0,-1).Resize(120,10).Font.Name', 'Arial');</mark>
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', 'Year 2026', 1, 10, navycolour, 0, 2, 3, 0, 0, 0);</mark>
+<mark>paragraphs.excel.setfragmentproperties('TAXSCHEDULE', 'EXCEL', 'Offset(0,-1).Resize(1,8).Interior.Color', titlefill);</mark>
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', 'ABC NO 2 TRUST', 1, 10, navycolour, 0, 2, 4, 0, 0, 0);</mark>
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', 'ABC NO 3 COY LTD', 1, 10, navycolour, 0, 2, 7, 0, 0, 0);</mark>
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', 'CONSOLIDATED', 1, 10, navycolour, 0, 2, 9, 0, 0, 0);</mark>
+nztaxstatements.entity('ABC NO 2 TRUST',2026);
+statementlines = nztaxstatements.count();
+printrow = 3;
+for(lineno = 1; lineno &lt; statementlines; lineno = lineno + 1)
+{
+nztaxstatements.entity('ABC NO 2 TRUST',2026);
+nztaxstatements.row(lineno);
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', nztaxstatements.lineid, 0, 10, tealcolour, 0, printrow, 2, 0, 0, 0);</mark>
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', nztaxstatements.description, 0, 10, bluecolour, 0, printrow, 3, 0, 0, 0);</mark>
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', nztaxstatements.amount, 0, 10, bluecolour, 0, printrow, 4, 0, 0, 0);</mark>
+<mark>paragraphs.excel.setfragmentproperties('TAXSCHEDULE', 'EXCEL', 'Resize(1,6).NumberFormat', amountformat);</mark>
+nztaxstatements.entity('ABC NO 3 COY LTD',2026);
+nztaxstatements.row(lineno);</div><h3>Tax Text Setting Paragraph Event</h3><p>From the DACS script &ldquo;Tax Text Setting Paragraph Event&rdquo;, with the example entities.</p><div class="code" data-code="wgui(guievents(&#x27;MULTIENTITYREPORTS&#x27;,&#x27;EVENTS&#x27;,&#x27;PRINTREPORTEND&#x27;,&#x27;&#x27;,&#x27;2026&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;ONCE&#x27;)) {
+nztaxpaymentschedule.textinstalment1 = &#x27;1st Prov&#x27;;
+nztaxpaymentschedule.textverticaltitle = &#x27;NZ Tax Payments by Due Date&#x27;;
+nztaxpaymentschedule.textcolumn1 = &#x27;First&#x27;;
+nztaxpaymentschedule.text(&#x27;TITLELAYOUT&#x27;,&#x27;[DUEDATE] [INSTALMENT] - [DESCRIPTION]&#x27;);
+nztaxpaymentschedule.text(&#x27;TOTALAMOUNTSDUE&#x27;,&#x27;Net Amounts Due&#x27;);
+nztaxpaymentschedule.text(&#x27;CROSSTITLE&#x27;,&#x27;NZ Tax Payment Schedules as Filed&#x27;);
+nztaxpaymentschedule.text(&#x27;CONSOLIDATED&#x27;,&#x27;GROUP&#x27;);
+nztaxpaymentschedule.text(&#x27;IRDNUMBER&#x27;,&#x27;IRD No.&#x27;);
+nztaxpaymentschedule.text(&#x27;YEAR&#x27;,&#x27;Tax Year&#x27;);
+nztaxpaymentschedule.text(&#x27;SCRIPTCHECKONE&#x27;,&#x27;set by text(id, value)&#x27;);
+nztaxpaymentschedule.textscriptchecktwo = &#x27;set as a member&#x27;;
+paragraphs.excel.addparagraph(&#x27;TAXSCHEDULE&#x27;, 1, 1);
+navycolour = 8388608;
+purplecolour = 10498160;
+bluecolour = 12611584;
+tealcolour = 8421376;
+redcolour = 192;
+titlefill = 16247773;
+entityfill = 15523812;
+datefill = 13431551;
+totalfill = 15921906;
+amountformat = &#x27;#,##0.00;(#,##0.00);-&#x27;;
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, &#x27;New Zealand Tax Statements&#x27;, 1, 12, navycolour, 1, 1, 3, 0, 0, 0);
+paragraphs.excel.setfragmentproperties(&#x27;TAXSCHEDULE&#x27;, &#x27;EXCEL&#x27;, &#x27;Offset(0,-1).Resize(120,10).Font.Name&#x27;, &#x27;Arial&#x27;);
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, &#x27;Year 2026&#x27;, 1, 10, navycolour, 0, 2, 3, 0, 0, 0);
+paragraphs.excel.setfragmentproperties(&#x27;TAXSCHEDULE&#x27;, &#x27;EXCEL&#x27;, &#x27;Offset(0,-1).Resize(1,8).Interior.Color&#x27;, titlefill);
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, &#x27;ABC NO 2 TRUST&#x27;, 1, 10, navycolour, 0, 2, 4, 0, 0, 0);
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, &#x27;ABC NO 3 COY LTD&#x27;, 1, 10, navycolour, 0, 2, 7, 0, 0, 0);
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, &#x27;CONSOLIDATED&#x27;, 1, 10, navycolour, 0, 2, 9, 0, 0, 0);
+nztaxstatements.entity(&#x27;ABC NO 2 TRUST&#x27;,2026);
+statementlines = nztaxstatements.count();
+printrow = 3;
+for(lineno = 1; lineno &lt; statementlines; lineno = lineno + 1)"><button class="copy" type="button">Copy</button>wgui(guievents('MULTIENTITYREPORTS','EVENTS','PRINTREPORTEND','','2026','','','','ONCE')) {
+nztaxpaymentschedule.textinstalment1 = '1st Prov';
+nztaxpaymentschedule.textverticaltitle = 'NZ Tax Payments by Due Date';
+nztaxpaymentschedule.textcolumn1 = 'First';
+nztaxpaymentschedule.text('TITLELAYOUT','[DUEDATE] [INSTALMENT] - [DESCRIPTION]');
+nztaxpaymentschedule.text('TOTALAMOUNTSDUE','Net Amounts Due');
+nztaxpaymentschedule.text('CROSSTITLE','NZ Tax Payment Schedules as Filed');
+nztaxpaymentschedule.text('CONSOLIDATED','GROUP');
+nztaxpaymentschedule.text('IRDNUMBER','IRD No.');
+nztaxpaymentschedule.text('YEAR','Tax Year');
+nztaxpaymentschedule.text('SCRIPTCHECKONE','set by text(id, value)');
+nztaxpaymentschedule.textscriptchecktwo = 'set as a member';
+paragraphs.excel.addparagraph('TAXSCHEDULE', 1, 1);
+navycolour = 8388608;
+purplecolour = 10498160;
+bluecolour = 12611584;
+tealcolour = 8421376;
+redcolour = 192;
+titlefill = 16247773;
+entityfill = 15523812;
+datefill = 13431551;
+totalfill = 15921906;
+amountformat = '#,##0.00;(#,##0.00);-';
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', 'New Zealand Tax Statements', 1, 12, navycolour, 1, 1, 3, 0, 0, 0);</mark>
+<mark>paragraphs.excel.setfragmentproperties('TAXSCHEDULE', 'EXCEL', 'Offset(0,-1).Resize(120,10).Font.Name', 'Arial');</mark>
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', 'Year 2026', 1, 10, navycolour, 0, 2, 3, 0, 0, 0);</mark>
+<mark>paragraphs.excel.setfragmentproperties('TAXSCHEDULE', 'EXCEL', 'Offset(0,-1).Resize(1,8).Interior.Color', titlefill);</mark>
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', 'ABC NO 2 TRUST', 1, 10, navycolour, 0, 2, 4, 0, 0, 0);</mark>
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', 'ABC NO 3 COY LTD', 1, 10, navycolour, 0, 2, 7, 0, 0, 0);</mark>
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', 'CONSOLIDATED', 1, 10, navycolour, 0, 2, 9, 0, 0, 0);</mark>
+nztaxstatements.entity('ABC NO 2 TRUST',2026);
+statementlines = nztaxstatements.count();
+printrow = 3;
+for(lineno = 1; lineno &lt; statementlines; lineno = lineno + 1)</div><h3>GROUP Tax Statements and Payment Schedule Paragraph Event</h3><p>From the DACS script &ldquo;GROUP Tax Statements and Payment Schedule Paragraph Event&rdquo;, with the example entities.</p><div class="code" data-code="wgui(guievents(&#x27;MULTIENTITYREPORTS&#x27;,&#x27;EVENTS&#x27;,&#x27;PRINTREPORTEND&#x27;,&#x27;&#x27;,&#x27;2020&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;ONCE&#x27;)) {
+paragraphs.excel.addparagraph(&#x27;TAXSCHEDULE&#x27;, 1, 1);
+navycolour = 8388608;
+purplecolour = 10498160;
+bluecolour = 12611584;
+tealcolour = 8421376;
+redcolour = 192;
+titlefill = 16247773;
+entityfill = 15523812;
+datefill = 13431551;
+totalfill = 15921906;
+amountformat = &#x27;#,##0.00;(#,##0.00);-&#x27;;
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, &#x27;New Zealand Tax Statements&#x27;, 1, 12, navycolour, 1, 1, 3, 0, 0, 0);
+paragraphs.excel.setfragmentproperties(&#x27;TAXSCHEDULE&#x27;, &#x27;EXCEL&#x27;, &#x27;Offset(0,-1).Resize(120,10).Font.Name&#x27;, &#x27;Arial&#x27;);
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, &#x27;Year 2020&#x27;, 1, 10, navycolour, 0, 2, 3, 0, 0, 0);
+paragraphs.excel.setfragmentproperties(&#x27;TAXSCHEDULE&#x27;, &#x27;EXCEL&#x27;, &#x27;Offset(0,-1).Resize(1,8).Interior.Color&#x27;, titlefill);
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, &#x27;ABC NO 3 COY LTD&#x27;, 1, 10, navycolour, 0, 2, 4, 0, 0, 0);
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, &#x27;ABC NO 2 TRUST&#x27;, 1, 10, navycolour, 0, 2, 7, 0, 0, 0);
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, &#x27;CONSOLIDATED&#x27;, 1, 10, navycolour, 0, 2, 9, 0, 0, 0);
+nztaxstatements.entity(&#x27;ABC NO 3 COY LTD&#x27;,2020);
+statementlines = nztaxstatements.count();
+printrow = 3;
+for(lineno = 1; lineno &lt; statementlines; lineno = lineno + 1)
+{
+nztaxstatements.entity(&#x27;ABC NO 3 COY LTD&#x27;,2020);
+nztaxstatements.row(lineno);
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, nztaxstatements.lineid, 0, 10, tealcolour, 0, printrow, 2, 0, 0, 0);
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, nztaxstatements.description, 0, 10, bluecolour, 0, printrow, 3, 0, 0, 0);
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, nztaxstatements.amount, 0, 10, bluecolour, 0, printrow, 4, 0, 0, 0);
+paragraphs.excel.setfragmentproperties(&#x27;TAXSCHEDULE&#x27;, &#x27;EXCEL&#x27;, &#x27;Resize(1,6).NumberFormat&#x27;, amountformat);
+nztaxstatements.entity(&#x27;ABC NO 2 TRUST&#x27;,2020);
+nztaxstatements.row(lineno);
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, nztaxstatements.amount, 0, 10, bluecolour, 0, printrow, 7, 0, 0, 0);
+nztaxstatements.consolidated();"><button class="copy" type="button">Copy</button>wgui(guievents('MULTIENTITYREPORTS','EVENTS','PRINTREPORTEND','','2020','','','','ONCE')) {
+paragraphs.excel.addparagraph('TAXSCHEDULE', 1, 1);
+navycolour = 8388608;
+purplecolour = 10498160;
+bluecolour = 12611584;
+tealcolour = 8421376;
+redcolour = 192;
+titlefill = 16247773;
+entityfill = 15523812;
+datefill = 13431551;
+totalfill = 15921906;
+amountformat = '#,##0.00;(#,##0.00);-';
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', 'New Zealand Tax Statements', 1, 12, navycolour, 1, 1, 3, 0, 0, 0);</mark>
+<mark>paragraphs.excel.setfragmentproperties('TAXSCHEDULE', 'EXCEL', 'Offset(0,-1).Resize(120,10).Font.Name', 'Arial');</mark>
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', 'Year 2020', 1, 10, navycolour, 0, 2, 3, 0, 0, 0);</mark>
+<mark>paragraphs.excel.setfragmentproperties('TAXSCHEDULE', 'EXCEL', 'Offset(0,-1).Resize(1,8).Interior.Color', titlefill);</mark>
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', 'ABC NO 3 COY LTD', 1, 10, navycolour, 0, 2, 4, 0, 0, 0);</mark>
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', 'ABC NO 2 TRUST', 1, 10, navycolour, 0, 2, 7, 0, 0, 0);</mark>
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', 'CONSOLIDATED', 1, 10, navycolour, 0, 2, 9, 0, 0, 0);</mark>
+nztaxstatements.entity('ABC NO 3 COY LTD',2020);
+statementlines = nztaxstatements.count();
+printrow = 3;
+for(lineno = 1; lineno &lt; statementlines; lineno = lineno + 1)
+{
+nztaxstatements.entity('ABC NO 3 COY LTD',2020);
+nztaxstatements.row(lineno);
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', nztaxstatements.lineid, 0, 10, tealcolour, 0, printrow, 2, 0, 0, 0);</mark>
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', nztaxstatements.description, 0, 10, bluecolour, 0, printrow, 3, 0, 0, 0);</mark>
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', nztaxstatements.amount, 0, 10, bluecolour, 0, printrow, 4, 0, 0, 0);</mark>
+<mark>paragraphs.excel.setfragmentproperties('TAXSCHEDULE', 'EXCEL', 'Resize(1,6).NumberFormat', amountformat);</mark>
+nztaxstatements.entity('ABC NO 2 TRUST',2020);
+nztaxstatements.row(lineno);
+<mark>paragraphs.excel.addfragment('TAXSCHEDULE', nztaxstatements.amount, 0, 10, bluecolour, 0, printrow, 7, 0, 0, 0);</mark>
+nztaxstatements.consolidated();</div></div>
 <details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>paragraphs.excel.addparagraph(name, row, column)</code></td><td>A paragraph.</td></tr><tr><td><code>paragraphs.excel.addfragment(...)</code></td><td>A fragment.</td></tr><tr><td><code>paragraphs.excel.setfragmentproperties(...)</code></td><td>Excel properties of the fragment.</td></tr></table></details>
 <div class="nav"><a href="fmt-colours.html"><small>&larr; Previous</small><b>Colours</b></a><a class="nx" href="fmt-dividend-tables.html"><small>Next &rarr;</small><b>Dividend and PIE table formatting</b></a></div>
 </main>

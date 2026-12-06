@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plug in - New Zealand - DACS services guide</title>
 <meta name="description" content="The tax services are an add-in loaded by the entity&#x27;s scripts; nothing in the core changes.">
-<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -20,15 +20,59 @@ nztaxledger.createtaxschedule();
 nztaxledger.createimputation();
 nztaxledger.creategroupledger();</div></div></div></div>
 <div class="card note"><h2>Good to know</h2><ul><li>See <a href="../nztaxledger.html">nztaxledger</a>.</li></ul></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="nztaxledger.createincomestatement();
+nztaxledger.createtaxschedule();"><button class="copy" type="button">Copy</button>nztaxledger.createincomestatement();
+nztaxledger.createtaxschedule();</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>GROUP Tax Addin Host Request Test</h3><p>From the DACS script &ldquo;GROUP Tax Addin Host Request Test&rdquo;, with the example entities.</p><div class="code" data-code="addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
 nztaxledger.createincomestatement();
 nztaxledger.createtaxschedule();
 nztaxledger.createimputation();
-nztaxledger.creategroupledger();"><button class="copy" type="button">Copy</button>addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');
-nztaxledger.createincomestatement();
-nztaxledger.createtaxschedule();
+nztaxledger.creategroupledger();
+nztaxstatements.entity(&#x27;ABC NZP TRADING  LTD&#x27;,2025,&#x27;ABC NZP TRADING  LTD&#x27;);
+nztaxstatements.add(&#x27;ABC NZP TRADING  LTD&#x27;,2025,&#x27;INCOME&#x27;,&#x27;TOTALINCOME&#x27;,&#x27;Total income&#x27;,21000.00);
+p1 = nztaxstatements.hostfolder(&#x27;ABCNO3COYDEMO&#x27;,2025);
+nztaxstatements.save(&#x27;&#x27;,&#x27;&#x27;);
+nztaxpaymentschedule.entity(&#x27;ABC NZP TRADING  LTD&#x27;,2025,&#x27;ABC NZP TRADING  LTD&#x27;);
+nztaxpaymentschedule.add(&#x27;ABC NZP TRADING  LTD&#x27;,2025,&#x27;RESIDUALTAX&#x27;,&#x27;2025 Residual Tax to Pay&#x27;,0.00,0.00,4380.00,0.00);
+p2 = nztaxpaymentschedule.hostfolder(&#x27;ABCNO3COYDEMO&#x27;,2025);
+nztaxpaymentschedule.save(&#x27;&#x27;,&#x27;&#x27;);
+nzimputation.entity(&#x27;ABC NZP TRADING  LTD&#x27;,&#x27;ABC NZP TRADING  LTD&#x27;);
+nzimputation.year(2025);
+nzimputation.openingbalance = 2899.00;
+nzimputation.calculate();
+p3 = nzimputation.hostfolder(&#x27;ABCNO3COYDEMO&#x27;,2025);
+nzgrouptaxledger.group(&#x27;HOSTWORD&#x27;,&#x27;Host request test&#x27;);
+p4 = nzgrouptaxledger.hostgroupfolder();
+nzgrouptaxledger.entity(&#x27;E1&#x27;,&#x27;E1&#x27;);
+nzgrouptaxledger.post(&#x27;LOSSOFYEAR&#x27;,2025,&#x27;&#x27;,&#x27;&#x27;,&#x27;E1&#x27;,1,&#x27;statements hostfolder [&#x27; .. p1 .. &#x27;]&#x27;,&#x27;AI test&#x27;);
+nzgrouptaxledger.post(&#x27;LOSSOFYEAR&#x27;,2025,&#x27;&#x27;,&#x27;&#x27;,&#x27;E1&#x27;,2,&#x27;schedule hostfolder [&#x27; .. p2 .. &#x27;]&#x27;,&#x27;AI test&#x27;);
+nzgrouptaxledger.post(&#x27;LOSSOFYEAR&#x27;,2025,&#x27;&#x27;,&#x27;&#x27;,&#x27;E1&#x27;,3,&#x27;imputation hostfolder [&#x27; .. p3 .. &#x27;]&#x27;,&#x27;AI test&#x27;);
+nzgrouptaxledger.post(&#x27;LOSSOFYEAR&#x27;,2025,&#x27;&#x27;,&#x27;&#x27;,&#x27;E1&#x27;,4,&#x27;hostgroupfolder [&#x27; .. p4 .. &#x27;]&#x27;,&#x27;AI test&#x27;);
+nzgrouptaxledger.save(&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\AI AUDIT REPORTS\\&#x27;,&#x27;HOSTWORD&#x27;);"><button class="copy" type="button">Copy</button><mark>addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');</mark>
+<mark>nztaxledger.createincomestatement();</mark>
+<mark>nztaxledger.createtaxschedule();</mark>
 nztaxledger.createimputation();
-nztaxledger.creategroupledger();</div></div>
+nztaxledger.creategroupledger();
+nztaxstatements.entity('ABC NZP TRADING  LTD',2025,'ABC NZP TRADING  LTD');
+nztaxstatements.add('ABC NZP TRADING  LTD',2025,'INCOME','TOTALINCOME','Total income',21000.00);
+p1 = nztaxstatements.hostfolder('ABCNO3COYDEMO',2025);
+nztaxstatements.save('','');
+nztaxpaymentschedule.entity('ABC NZP TRADING  LTD',2025,'ABC NZP TRADING  LTD');
+nztaxpaymentschedule.add('ABC NZP TRADING  LTD',2025,'RESIDUALTAX','2025 Residual Tax to Pay',0.00,0.00,4380.00,0.00);
+p2 = nztaxpaymentschedule.hostfolder('ABCNO3COYDEMO',2025);
+nztaxpaymentschedule.save('','');
+nzimputation.entity('ABC NZP TRADING  LTD','ABC NZP TRADING  LTD');
+nzimputation.year(2025);
+nzimputation.openingbalance = 2899.00;
+nzimputation.calculate();
+p3 = nzimputation.hostfolder('ABCNO3COYDEMO',2025);
+nzgrouptaxledger.group('HOSTWORD','Host request test');
+p4 = nzgrouptaxledger.hostgroupfolder();
+nzgrouptaxledger.entity('E1','E1');
+nzgrouptaxledger.post('LOSSOFYEAR',2025,'','','E1',1,'statements hostfolder [' .. p1 .. ']','AI test');
+nzgrouptaxledger.post('LOSSOFYEAR',2025,'','','E1',2,'schedule hostfolder [' .. p2 .. ']','AI test');
+nzgrouptaxledger.post('LOSSOFYEAR',2025,'','','E1',3,'imputation hostfolder [' .. p3 .. ']','AI test');
+nzgrouptaxledger.post('LOSSOFYEAR',2025,'','','E1',4,'hostgroupfolder [' .. p4 .. ']','AI test');
+nzgrouptaxledger.save('&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\AI AUDIT REPORTS\\','HOSTWORD');</div></div>
 <div class="nav"><a href="../index.html"><small>&larr; Back to</small><b>New Zealand</b></a><a class="nx" href="same-reports.html"><small>Next &rarr;</small><b>Same reports</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>

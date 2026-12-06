@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Print when needed - Printing rules and conditions - DACS services guide</title>
 <meta name="description" content="Print the tax reconciliation title only when there is a tax reconciliation.">
-<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -13,9 +13,27 @@
 <main>
 <div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../smartchart-report-control.html"><b>Printing rules and conditions</b></a></p><p class="intro">A parent row - such as a title - can print only when its child row is not zero.</p></div>
 <div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Pair the child total with the parent title for a report.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;REPORTCONDITIONVAR&#x27;,&#x27;TOTALTAXRECONCILIATION&#x27;,&#x27;TAXRECONTITLE&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('REPORTCONDITIONVAR','TOTALTAXRECONCILIATION','TAXRECONTITLE');</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Or for one entity and year.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;REPORTCONDITIONVAR&#x27;,&#x27;TOTALTAXRECONCILIATION&#x27;,&#x27;TAXRECONTITLE&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('REPORTCONDITIONVAR','TOTALTAXRECONCILIATION','TAXRECONTITLE','ABCNO2TRUSTDEMO','2026');</div></div></div></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;REPORTCONDITIONVAR&#x27;,&#x27;TOTALTAXRECONCILIATION&#x27;,&#x27;TAXRECONTITLE&#x27;);
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;REPORTCONDITIONVAR&#x27;,&#x27;TOTALTAXRECONCILIATION&#x27;,&#x27;TAXRECONTITLE&#x27;);
 TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;REPORTCONDITIONVAR&#x27;,&#x27;TOTALTAXRECONCILIATION&#x27;,&#x27;TAXRECONTITLE&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('REPORTCONDITIONVAR','TOTALTAXRECONCILIATION','TAXRECONTITLE');
-TRIALBALANCE.CONSOLIDATED.REPORT('REPORTCONDITIONVAR','TOTALTAXRECONCILIATION','TAXRECONTITLE','ABCNO2TRUSTDEMO','2026');</div></div>
+TRIALBALANCE.CONSOLIDATED.REPORT('REPORTCONDITIONVAR','TOTALTAXRECONCILIATION','TAXRECONTITLE','ABCNO2TRUSTDEMO','2026');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Two Entity Report Ledger</h3><p>From the DACS script &ldquo;Two Entity Report Ledger&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;REPORTCONDITIONVAR&#x27;,&#x27;TOTALTAXRECONCILIATION&#x27;,&#x27;TAXRECONTITLE&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LAYOUT&#x27;,&#x27;CASHTAX&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;AUDIT&#x27;,&#x27;OFF&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;LEDGER&#x27;,&#x27;EXCEL&#x27;,&#x27;2&#x27;,&#x27;2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;SAVE&#x27;,&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\GROUP FINANCIAL REPORTS ALL YEARS\\ABCDCODIVS 2026 Two Entity Ledger POSTBUILD.xlsx&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;CLOSE&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO2TRUSTDEMO','2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO3COYDEMO','2026');
+<mark>TRIALBALANCE.CONSOLIDATED.REPORT('REPORTCONDITIONVAR','TOTALTAXRECONCILIATION','TAXRECONTITLE');</mark>
+TRIALBALANCE.CONSOLIDATED.REPORT('LAYOUT','CASHTAX');
+TRIALBALANCE.CONSOLIDATED.REPORT('AUDIT','OFF');
+TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','LEDGER','EXCEL','2','2');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','SAVE','&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\GROUP FINANCIAL REPORTS ALL YEARS\\ABCDCODIVS 2026 Two Entity Ledger POSTBUILD.xlsx');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','CLOSE');</div></div>
 <div class="nav"><a href="keep-out.html"><small>&larr; Previous</small><b>Keep out</b></a><a class="nx" href="conditional-wording.html"><small>Next &rarr;</small><b>Conditional wording</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>

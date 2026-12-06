@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Printable page - Excel output - DACS services guide</title>
 <meta name="description" content="A4 portrait or landscape, with paragraphs fitted to the page.">
-<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -14,7 +14,33 @@
 <div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../report-excel.html"><b>Excel output</b></a></p><p class="intro">With a page set, the sheet is set to A4 in the orientation chosen; paragraph text that runs past the printable width is merged across the page, wrapped and given the row height it needs.</p></div>
 <div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">A4 landscape, before PRINT.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PAGE&#x27;,&#x27;A4L&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('PAGE','A4L');</div></div></div></div>
 <div class="card note"><h2>Good to know</h2><ul><li>A4P is portrait; OFF sets no page.</li></ul></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PAGE&#x27;,&#x27;A4L&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('PAGE','A4L');</div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PAGE&#x27;,&#x27;A4L&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('PAGE','A4L');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Report</h3><p>From the DACS script &ldquo;Report&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2020&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2020&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LAYOUT&#x27;,&#x27;CASHTAX&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;AUDIT&#x27;,&#x27;OFF&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PAGE&#x27;,&#x27;A4L&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;EXCEL&#x27;,&#x27;VISIBLE&#x27;,&#x27;HIDDEN&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;,&#x27;BANNER&#x27;,&#x27;ABC NO 3 COY LTD Financial Statements - Year Ended 31 March 2020 (Reconstruction)&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;SCRIPT&#x27;,&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\ABCNO3COYDEMO\\AI AUTOMATION SCRIPTS\\ABCNO3COYDEMO 2020 Report IR4 Paragraph Event.txt&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;EXCEL&#x27;,&#x27;2&#x27;,&#x27;2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;SAVE&#x27;,&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\ABCNO3COYDEMO\\FINANCIAL REPORTS 2020\\ABC NO 3 COY LTD 2020 Financial Statements Reconstruction.xlsx&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;CLOSE&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;VIEW&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2020');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO3COYDEMO','2020');
+TRIALBALANCE.CONSOLIDATED.REPORT('LAYOUT','CASHTAX');
+TRIALBALANCE.CONSOLIDATED.REPORT('AUDIT','OFF');
+<mark>TRIALBALANCE.CONSOLIDATED.REPORT('PAGE','A4L');</mark>
+TRIALBALANCE.CONSOLIDATED.REPORT('EXCEL','VISIBLE','HIDDEN');
+TRIALBALANCE.CONSOLIDATED.REPORT('TITLE','BANNER','ABC NO 3 COY LTD Financial Statements - Year Ended 31 March 2020 (Reconstruction)');
+TRIALBALANCE.CONSOLIDATED.REPORT('SCRIPT','&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\ABCNO3COYDEMO\\AI AUTOMATION SCRIPTS\\ABCNO3COYDEMO 2020 Report IR4 Paragraph Event.txt');
+TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','TRIALBALANCE','EXCEL','2','2');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','SAVE','&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\ABCNO3COYDEMO\\FINANCIAL REPORTS 2020\\ABC NO 3 COY LTD 2020 Financial Statements Reconstruction.xlsx');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','CLOSE');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','VIEW');</div></div>
 <div class="nav"><a href="column-widths-and-wrapping.html"><small>&larr; Previous</small><b>Column widths and wrapping</b></a><a class="nx" href="unseen-runs.html"><small>Next &rarr;</small><b>Unseen runs</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>

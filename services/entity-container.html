@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The entity container - DACS services guide</title>
+<meta name="description" content="Each open entity and year is one container: everything its model needs, in memory, ready for scripts.">
+<link rel="stylesheet" href="../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>The entity container</h1><p>Each open entity and year is one container: everything its model needs, in memory, ready for scripts.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <b>The financial entity model</b></p><p class="intro">Opening an entity for a year creates an <b>entity</b> object with its own <b>container</b>. The entity knows who it is - entity, name, group, year and tag - and where its folder is. The container holds every service the model uses for that entity and year.</p><p>Because each entity and year has its own container, two entities - or two years of the same entity - never share journals, charts or trial balances. Scripts and windows work on whichever container is in focus.</p></div>
+<div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>Entity year</code></td><td>identity</td><td>Entity, name, group, year and tag.</td></tr><tr><td><code>Entity folder</code></td><td>folders</td><td>The FINANCE MODELS folder of the year.</td></tr><tr><td><code>Journal types, journal pages, Financial Transaction Items</code></td><td>journals</td><td>The journal system.</td></tr><tr><td><code>Posting totals</code></td><td>posting</td><td>The posting engine for the trial balances.</td></tr><tr><td><code>Trial balances</code></td><td>trial balances</td><td>The default, CASH, TAX, SHARES and TAXFILED trial balances, the consolidated trial balance and tax totals, and the worksheet trial balance.</td></tr><tr><td><code>Smart chart</code></td><td>chart</td><td>Accounts, totals, report rules, tax mapping.</td></tr><tr><td><code>Automatic journals</code></td><td>automation</td><td>Script journals, and journals generated from chart expressions.</td></tr><tr><td><code>Entity report, ledger reports and views</code></td><td>reports</td><td>Statements, ledgers and paragraphs.</td></tr><tr><td><code>IR10 calculation</code></td><td>tax</td><td>The New Zealand tax form.</td></tr><tr><td><code>Property lists</code></td><td>properties</td><td>General and audit property lists of the entity, kept with its year.</td></tr><tr><td><code>Year exchange, smart coding, column maps</code></td><td>support</td><td>Balances carried forward, automatic coding and import column maps.</td></tr><tr><td><code>Linked entity</code></td><td>links</td><td>Another entity's container, for journals that cross between entities.</td></tr></table></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="entity-container/one-container-per-entity-and-year.html"><b>&#128230; One container per entity and year</b><span>Nothing shared between entities or years.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="entity-container/linked-entities.html"><b>&#128279; Linked entities</b><span>A container can reach another entity for inter-entity journals.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="entity-container/ready-for-scripts.html"><b>&#129302; Ready for scripts</b><span>Every service in the container answers script commands while it is in focus.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+name = FINANCIALFOLDER.INFOCUSNAME();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
+name = FINANCIALFOLDER.INFOCUSNAME();</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>FINANCIALFOLDER.OPEN(entity, name, group, year)</code></td><td>Opens the entity and year and builds its container.</td></tr><tr><td><code>FINANCIALFOLDER.INFOCUSNAME()</code></td><td>The entity in focus.</td></tr></table></details>
+<div class="nav"><a href="entity-folders.html"><small>&larr; Previous</small><b>Entity folders and finance models</b></a><a class="nx" href="entities-in-focus.html"><small>Next &rarr;</small><b>Many entities and years in memory</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

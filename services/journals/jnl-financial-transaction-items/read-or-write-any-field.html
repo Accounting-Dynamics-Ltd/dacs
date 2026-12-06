@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read or write any field - The Financial Transaction Item - DACS services guide</title>
+<meta name="description" content="Every field by name, from a script.">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../jnl-financial-transaction-items.html">&larr; The Financial Transaction Item</a><span class="brand">Accounting Dynamics</span><h1>Read or write any field</h1><p>Every field by name, from a script.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../jnl-financial-transaction-items.html"><b>The Financial Transaction Item</b></a></p><p class="intro">TRANSITEM with two values writes a field of the Financial Transaction Item in focus; with one value it reads it.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Write and read.</p><div class="code" data-code="AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;-640.07&#x27;);
+was = AUTOJOURNAL.TRANSITEM(&#x27;postedAmount&#x27;);"><button class="copy" type="button">Copy</button>AUTOJOURNAL.TRANSITEM('GrossAmount','-640.07');
+was = AUTOJOURNAL.TRANSITEM('postedAmount');</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;-640.07&#x27;);
+was = AUTOJOURNAL.TRANSITEM(&#x27;postedAmount&#x27;);"><button class="copy" type="button">Copy</button>AUTOJOURNAL.TRANSITEM('GrossAmount','-640.07');
+was = AUTOJOURNAL.TRANSITEM('postedAmount');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Fees Decrease</h3><p>From the DACS script &ldquo;Fees Decrease&rdquo;, with the example entities.</p><div class="code" data-code="changeamount = -25;
+trnaccount   = &#x27;305&#x27;;
+trnnotes     = &#x27;Accounting Fees - Accounting Dynamics Consulting Invoice 31 Dated 30/06/2025&#x27;;
+FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 2 TRUST&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.AUDITON();
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;GENERALEXPENSE&#x27;,&#x27;General expense&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;YES&#x27;);
+staged = AUTOJOURNAL.LOAD();
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,trnaccount);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,trnnotes);
+found = AUTOJOURNAL.FINDTRANS(&#x27;Accountcode,TransactionNotes&#x27;);
+if(found == 0)
+else
+wasamt = AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,wasamt + changeamount);
+AUTOJOURNAL.UPDATE();
+end
+rows = AUTOJOURNAL.PROCESS();
+AUTOJOURNAL.AUDITOFF();"><button class="copy" type="button">Copy</button>changeamount = -25;
+trnaccount   = '305';
+trnnotes     = 'Accounting Fees - Accounting Dynamics Consulting Invoice 31 Dated 30/06/2025';
+FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC NO 2 TRUST');
+AUTOJOURNAL.YEARNO('2026');
+AUTOJOURNAL.AUDITON();
+AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','BNKCASHANZ','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('GENERALEXPENSE','General expense','680');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('YES');
+staged = AUTOJOURNAL.LOAD();
+AUTOJOURNAL.TRANSITEM('Accountcode',trnaccount);
+AUTOJOURNAL.TRANSITEM('TransactionNotes',trnnotes);
+found = AUTOJOURNAL.FINDTRANS('Accountcode,TransactionNotes');
+if(found == 0)
+else
+<mark>wasamt = AUTOJOURNAL.TRANSITEM('GrossAmount');</mark>
+<mark>AUTOJOURNAL.TRANSITEM('GrossAmount',wasamt + changeamount);</mark>
+AUTOJOURNAL.UPDATE();
+end
+rows = AUTOJOURNAL.PROCESS();
+AUTOJOURNAL.AUDITOFF();</div></div>
+<div class="nav"><a href="../jnl-financial-transaction-items.html"><small>&larr; Back to</small><b>The Financial Transaction Item</b></a><a class="nx" href="numbered-once.html"><small>Next &rarr;</small><b>Numbered once</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

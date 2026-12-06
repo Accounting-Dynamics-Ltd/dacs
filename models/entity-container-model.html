@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The entity container - DACS model diagrams</title>
+<meta name="description" content="What one entity and year holds in memory - its whole model, ready for scripts and windows.">
+<link rel="stylesheet" href="../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="index.html">&larr; All models</a><span class="brand">Accounting Dynamics</span><h1>The entity container</h1><p>What one entity and year holds in memory - its whole model, ready for scripts and windows.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <a href="index.html"><b>Model diagrams</b></a> &middot; Guide: <a href="../services/entity-container.html"><b>The entity container</b></a></p></div>
+<div class="card"><h2>One entity and year</h2><div class="dg"><div class="flow"><div class="node t6"><b>Entity year</b><small>entity, name, group, year, tag</small><span>Who it is.</span></div><div class="rt">&#10140;</div><div class="node t6"><b>Entity folder</b><small>FINANCE MODELS &lt;year&gt;</small><span>Where its files are.</span></div></div><div class="down"><em>the container</em></div><div class="row3"><div class="node t1"><b>Journal system</b><small>types, pages, Financial Transaction Items</small><span>With the posting engine.</span></div><div class="node t1"><b>Trial balances</b><small>default, CASH, TAX, SHARES, TAXFILED</small><span>With consolidated, tax totals and worksheet trial balances.</span></div><div class="node t1"><b>Smart chart</b><small>accounts, totals, rules, tax map</small><span>The model's rules.</span></div><div class="node t2"><b>Automatic journals</b><small>script journals, chart expression journals</small><span>Journals written by the model.</span></div><div class="node t2"><b>Reports</b><small>entity report, ledger reports and views, paragraphs</small><span>Statements and narrative.</span></div><div class="node t5"><b>Tax</b><small>IR10 calculation</small><span>The country form.</span></div><div class="node t3"><b>Property lists</b><small>general and audit</small><span>Kept with the year.</span></div><div class="node t3"><b>Support</b><small>year exchange, smart coding, column maps</small><span>Carry forward, coding, imports.</span></div><div class="node t4"><b>Linked entity</b><small>another entity's container</small><span>For journals that cross entities.</span></div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');</div></div>
+<div class="nav"><a href="entity-folders-model.html"><small>&larr; Previous model</small><b>Automatic entity folders</b></a><a class="nx" href="entities-memory-model.html"><small>Next model &rarr;</small><b>Many entities in memory, one in focus</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

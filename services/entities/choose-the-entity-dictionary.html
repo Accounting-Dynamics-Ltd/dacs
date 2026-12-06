@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose the entity dictionary - Financial entities and groups - DACS services guide</title>
+<meta name="description" content="A group&#x27;s own list, a full path, or the central list.">
+<link rel="stylesheet" href="../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../entities.html">&larr; Financial entities and groups</a><span class="brand">Accounting Dynamics</span><h1>Choose the entity dictionary</h1><p>A group's own list, a full path, or the central list.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../entities.html"><b>Financial entities and groups</b></a></p><p class="intro">ENTITIESLIST sets the entity dictionary in use and loads it, returning its rows. A group name reads ENTITYDATA\&lt;group&gt;\FinancialEntities beside the group's entity folders; a value with a path is used as the full path; an empty value returns to the central list. On loading, rows with no year are removed and the list is sorted by entity and year.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">A group's dictionary, then back to the central one.</p><div class="code" data-code="rows = FINANCIALFOLDER.ENTITIESLIST(&#x27;ABCDCODIVSGROUP&#x27;);
+FINANCIALFOLDER.ENTITIESLIST(&#x27;&#x27;);"><button class="copy" type="button">Copy</button>rows = FINANCIALFOLDER.ENTITIESLIST('ABCDCODIVSGROUP');
+FINANCIALFOLDER.ENTITIESLIST('');</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="rows = FINANCIALFOLDER.ENTITIESLIST(&#x27;ABCDCODIVSGROUP&#x27;);
+FINANCIALFOLDER.ENTITIESLIST(&#x27;&#x27;);"><button class="copy" type="button">Copy</button>rows = FINANCIALFOLDER.ENTITIESLIST('ABCDCODIVSGROUP');
+FINANCIALFOLDER.ENTITIESLIST('');</div></div>
+<div class="nav"><a href="register-an-entity.html"><small>&larr; Previous</small><b>Register an entity</b></a><a class="nx" href="year-by-year.html"><small>Next &rarr;</small><b>Year by year</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

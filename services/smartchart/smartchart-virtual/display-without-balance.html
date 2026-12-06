@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Display without balance - Virtual accounts and field mapping - DACS services guide</title>
 <meta name="description" content="Show a notional figure, such as a tax free reserve, without it entering the balance sheet totals.">
-<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -15,9 +15,47 @@
 <div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Make the account virtual.</p><div class="code" data-code="SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;691&#x27;);
 SMARTCHART.SETPROPERTY(&#x27;VIRTUAL&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.SETPROPERTY('GET','691');
 SMARTCHART.SETPROPERTY('VIRTUAL');</div></div></div></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;691&#x27;);
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;691&#x27;);
 SMARTCHART.SETPROPERTY(&#x27;VIRTUAL&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.SETPROPERTY('GET','691');
-SMARTCHART.SETPROPERTY('VIRTUAL');</div></div>
+SMARTCHART.SETPROPERTY('VIRTUAL');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Entity Smartchart Setup</h3><p>From the DACS script &ldquo;Entity Smartchart Setup&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCLOADTEST&#x27;,&#x27;ABC LOAD TEST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;180&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;INDIVINCOME&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;MultPartTypeID&#x27;,&#x27;DIV&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;181&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;INDIVINCOME&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;MultPartTypeID&#x27;,&#x27;PIE&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountCodeMapTo&#x27;,&#x27;691&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountCodeFieldMap&#x27;,&#x27;YTD=PIEDIvExcluded&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;302&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;GENEXP&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;680&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;AC&#x27;,&#x27;SumTo&#x27;,&#x27;TOTALCURRENTASSETS&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountCRDRContra&#x27;,&#x27;1&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;690&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;L&#x27;,&#x27;SumTo&#x27;,&#x27;TOTALLIABILITIES&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;691&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;LC&#x27;,&#x27;SumTo&#x27;,&#x27;TOTALCURRENTLIABILITIES&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;VIRTUAL&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCLOADTEST','ABC LOAD TEST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+SMARTCHART.SETPROPERTY('GET','180');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','INDIVINCOME');
+SMARTCHART.SETPROPERTY('ASSIGN','MultPartTypeID','DIV');
+SMARTCHART.SETPROPERTY('GET','181');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','INDIVINCOME');
+SMARTCHART.SETPROPERTY('ASSIGN','MultPartTypeID','PIE');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountCodeMapTo','691');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountCodeFieldMap','YTD=PIEDIvExcluded');
+SMARTCHART.SETPROPERTY('GET','302');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','GENEXP');
+SMARTCHART.SETPROPERTY('GET','680');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','AC','SumTo','TOTALCURRENTASSETS');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountCRDRContra','1');
+SMARTCHART.SETPROPERTY('GET','690');
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','L','SumTo','TOTALLIABILITIES');
+<mark>SMARTCHART.SETPROPERTY('GET','691');</mark>
+SMARTCHART.SETPROPERTY('ASSIGN','AccountType','LC','SumTo','TOTALCURRENTLIABILITIES');
+<mark>SMARTCHART.SETPROPERTY('VIRTUAL');</mark></div></div>
 <div class="nav"><a href="../smartchart-virtual.html"><small>&larr; Back to</small><b>Virtual accounts and field mapping</b></a><a class="nx" href="carry-any-figure.html"><small>Next &rarr;</small><b>Carry any figure</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>

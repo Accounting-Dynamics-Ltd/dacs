@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The automatic journal - DACS model diagrams</title>
+<meta name="description" content="A journal written and posted by script: select the type and page, stage the items, and one PROCESS call runs the five stages.">
+<link rel="stylesheet" href="../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="index.html">&larr; All models</a><span class="brand">Accounting Dynamics</span><h1>The automatic journal</h1><p>A journal written and posted by script: select the type and page, stage the items, and one PROCESS call runs the five stages.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <a href="index.html"><b>Model diagrams</b></a> &middot; Guide: <a href="../services/journals/auto-journals.html"><b>Automatic journals</b></a></p></div>
+<div class="card"><h2>Before PROCESS</h2><div class="dg"><div class="flow"><div class="node t1"><b>Entity and year</b><small>AUTOJOURNAL.ENTITY / YEARNO</small><span>The entity and year in focus.</span></div><div class="rt">&#10140;</div><div class="node t1"><b>Journal type</b><small>AUTOJOURNAL.JOURNALTYPE</small><span>Five values add it; one value selects it.</span></div><div class="rt">&#10140;</div><div class="node t2"><b>Journal page</b><small>AUTOJOURNAL.JOURNALNAME</small><span>The page and its contra account.</span></div></div><div class="down"><em>stage the items</em></div><div class="flow"><div class="node t3"><b>LOAD</b><span>Bring the saved items back, with what they last posted.</span></div><div class="rt">&#10140;</div><div class="node t3"><b>GETROW / FINDTRANS</b><span>Put an item in focus by number or by any fields.</span></div><div class="rt">&#10140;</div><div class="node t3"><b>TRANSITEM, ADD, UPDATE, DELETE</b><span>Write the fields; add, change or remove items.</span></div></div></div></div>
+<div class="card"><h2>The five stages of PROCESS</h2><div class="dg"><div class="node t1"><span class="tag">STAGE 1</span><b>1. Load</b><span>Journal types, pages and Financial Transaction Items - re-selecting the page so the right file loads.</span></div><div class="down"></div><div class="node t2"><span class="tag">STAGE 2</span><b>2. Stage into the page</b><span>The staged items move into the page; the audit is taken and the control totals worked out.</span></div><div class="down"></div><div class="node t3"><span class="tag">STAGE 3</span><b>3. Set up the posting</b><span>The posting is prepared and the action - POST - applied.</span></div><div class="down"></div><div class="node t4"><span class="tag">STAGE 4</span><b>4. Post</b><span>The posting passes: default, named and, when due, TAX trial balances.</span></div><div class="down"></div><div class="node t6"><span class="tag">STAGE 5</span><b>5. Save</b><span>Types, pages and items; then the audit file; then the run's log.</span></div></div><p>Because only differences post, the same script can run again and again: unchanged items post nothing.</p></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="AUTOJOURNAL.ENTITY(&#x27;ABC NO 2 TRUST&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;GENERALEXPENSE&#x27;,&#x27;General expense&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.LOAD();
+rows = AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>AUTOJOURNAL.ENTITY('ABC NO 2 TRUST');
+AUTOJOURNAL.YEARNO('2026');
+AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','BNKCASHANZ','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('GENERALEXPENSE','General expense','680');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.LOAD();
+rows = AUTOJOURNAL.PROCESS();</div></div>
+<div class="nav"><a href="net-reposting-model.html"><small>&larr; Previous model</small><b>Net reposting</b></a><a class="nx" href="entity-model.html"><small>Next model &rarr;</small><b>The financial entity model - executive summary</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Read the form - IR10 financial statements summary - DACS services guide</title>
 <meta name="description" content="Read a line, its description, the number of lines, or a total.">
-<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -21,17 +21,73 @@ loop(n) {
    line = IRD10.TAXFORMITEMROW(key + 1);
    debug(line .. ' ' .. IRD10.TAXFORMITEMDESCRIPTION(line) .. ' = ' .. IRD10.TAXFORMITEM(line));
 };</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Read a total.</p><div class="code" data-code="x = IRD10.TAXFORMTOTAL(&#x27;NETBEFORETAX&#x27;);"><button class="copy" type="button">Copy</button>x = IRD10.TAXFORMTOTAL('NETBEFORETAX');</div></div></div></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="n = IRD10.TAXFORMITEMS();
-loop(n) {
-   line = IRD10.TAXFORMITEMROW(key + 1);
-   debug(line .. &#x27; &#x27; .. IRD10.TAXFORMITEMDESCRIPTION(line) .. &#x27; = &#x27; .. IRD10.TAXFORMITEM(line));
-};
-x = IRD10.TAXFORMTOTAL(&#x27;NETBEFORETAX&#x27;);"><button class="copy" type="button">Copy</button>n = IRD10.TAXFORMITEMS();
-loop(n) {
-   line = IRD10.TAXFORMITEMROW(key + 1);
-   debug(line .. ' ' .. IRD10.TAXFORMITEMDESCRIPTION(line) .. ' = ' .. IRD10.TAXFORMITEM(line));
-};
-x = IRD10.TAXFORMTOTAL('NETBEFORETAX');</div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="x = IRD10.TAXFORMTOTAL(&#x27;NETBEFORETAX&#x27;);"><button class="copy" type="button">Copy</button>x = IRD10.TAXFORMTOTAL('NETBEFORETAX');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>IR10 Calculate</h3><p>From the DACS script &ldquo;IR10 Calculate&rdquo;, with the example entities.</p><div class="code" data-code="global.passcount = 0;
+global.failcount = 0;
+global.ir10exprran = 0;
+global.ircheck = function(id, got, expected)
+v = got + 0;
+d = v - expected;
+if (d &lt; 0)
+d = 0 - d;
+end
+if (d &lt; 0.005)
+global.passcount = global.passcount + 1;
+else
+global.failcount = global.failcount + 1;
+end
+end
+FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+SMARTCHART.LOAD();
+TRIALBALANCE.LOAD();
+rows = IRD10.CALCULATE();
+global.ircheck(&#x27;item count&#x27;, IRD10.TAXFORMITEMS(), 8);
+global.ircheck(&#x27;item 8&#x27;,  IRD10.TAXFORMITEM(&#x27;8&#x27;), -320);
+global.ircheck(&#x27;item 11&#x27;, IRD10.TAXFORMITEM(&#x27;11&#x27;), -320);
+global.ircheck(&#x27;item 24&#x27;, IRD10.TAXFORMITEM(&#x27;24&#x27;), 200);
+global.ircheck(&#x27;item 25&#x27;, IRD10.TAXFORMITEM(&#x27;25&#x27;), 200);
+global.ircheck(&#x27;item 27&#x27;, IRD10.TAXFORMITEM(&#x27;27&#x27;), -120);
+global.ircheck(&#x27;item 31&#x27;, IRD10.TAXFORMITEM(&#x27;31&#x27;), 120);
+global.ircheck(&#x27;item 43&#x27;, IRD10.TAXFORMITEM(&#x27;43&#x27;), 120);
+global.ircheck(&#x27;item 46&#x27;, IRD10.TAXFORMITEM(&#x27;46&#x27;), 0);
+global.ircheck(&#x27;total INDIVINCOME&#x27;, IRD10.TAXFORMTOTAL(&#x27;INDIVINCOME&#x27;), -320);
+global.ircheck(&#x27;total GENEXP&#x27;, IRD10.TAXFORMTOTAL(&#x27;GENEXP&#x27;), 200);
+global.ircheck(&#x27;total NETBEFORETAX&#x27;, IRD10.TAXFORMTOTAL(&#x27;NETBEFORETAX&#x27;), -120);
+global.ircheck(&#x27;total TOTALCURRENTASSETS&#x27;, IRD10.TAXFORMTOTAL(&#x27;TOTALCURRENTASSETS&#x27;), 120);
+global.ircheck(&#x27;UBS expression ran&#x27;, global.ir10exprran, 1);"><button class="copy" type="button">Copy</button>global.passcount = 0;
+global.failcount = 0;
+global.ir10exprran = 0;
+global.ircheck = function(id, got, expected)
+v = got + 0;
+d = v - expected;
+if (d &lt; 0)
+d = 0 - d;
+end
+if (d &lt; 0.005)
+global.passcount = global.passcount + 1;
+else
+global.failcount = global.failcount + 1;
+end
+end
+FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+SMARTCHART.LOAD();
+TRIALBALANCE.LOAD();
+rows = IRD10.CALCULATE();
+global.ircheck('item count', IRD10.TAXFORMITEMS(), 8);
+global.ircheck('item 8',  IRD10.TAXFORMITEM('8'), -320);
+global.ircheck('item 11', IRD10.TAXFORMITEM('11'), -320);
+global.ircheck('item 24', IRD10.TAXFORMITEM('24'), 200);
+global.ircheck('item 25', IRD10.TAXFORMITEM('25'), 200);
+global.ircheck('item 27', IRD10.TAXFORMITEM('27'), -120);
+global.ircheck('item 31', IRD10.TAXFORMITEM('31'), 120);
+global.ircheck('item 43', IRD10.TAXFORMITEM('43'), 120);
+global.ircheck('item 46', IRD10.TAXFORMITEM('46'), 0);
+global.ircheck('total INDIVINCOME', IRD10.TAXFORMTOTAL('INDIVINCOME'), -320);
+global.ircheck('total GENEXP', IRD10.TAXFORMTOTAL('GENEXP'), 200);
+<mark>global.ircheck('total NETBEFORETAX', IRD10.TAXFORMTOTAL('NETBEFORETAX'), -120);</mark>
+global.ircheck('total TOTALCURRENTASSETS', IRD10.TAXFORMTOTAL('TOTALCURRENTASSETS'), 120);
+global.ircheck('UBS expression ran', global.ir10exprran, 1);</div></div>
 <div class="nav"><a href="calculate.html"><small>&larr; Previous</small><b>Calculate</b></a><a class="nx" href="save-and-load.html"><small>Next &rarr;</small><b>Save and load</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>

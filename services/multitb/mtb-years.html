@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving to the next year - DACS services guide</title>
+<meta name="description" content="The posted trial balances are carried forward; the filed one is not.">
+<link rel="stylesheet" href="../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Moving to the next year</h1><p>The posted trial balances are carried forward; the filed one is not.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Multi trial balances</b></a></p><p class="intro">Year exchange carries the default trial balance, CASH and TAX into the next year as opening balances. SHARES and TAXFILED are not carried: TAXFILED belongs to the return of its own year. A year not yet created also receives a copy of the smart chart. Each record keeps the opening balances and totals of six previous years.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="mtb-years/carried-forward.html"><b>&#128197; Carried forward</b><span>Default, CASH and TAX.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="mtb-years/six-years-of-history.html"><b>&#128209; Six years of history</b><span>Prior year figures on every Financial Transaction Item.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="FINANCIALFOLDER.EXCHANGEYEAR(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.EXCHANGEYEAR('ABCNO3COYDEMO','2026');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Carry an entity into the next year</h3><p>FINANCIALFOLDER.EXCHANGEYEAR works on the entity in focus. It loads the smart chart and the trial balances, adds the next year, carries TRIALBALANCEYTD, CASH and TAX forward as opening balances, and - for a year not yet created - copies the smart chart into it. It takes at least two values; the entity and year in focus are used.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+FINANCIALFOLDER.EXCHANGEYEAR(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+<mark>FINANCIALFOLDER.EXCHANGEYEAR('ABCNO3COYDEMO','2026');</mark></div><h3>Read the carried balance in the new year</h3><p>The closing figure of 2026 is the opening balance of 2027.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2027&#x27;);
+TRIALBALANCE.LOAD(&#x27;TRIALBALANCEYTD&#x27;,&#x27;SETFOCUS&#x27;);
+ob = TRIALBALANCE.GETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2027&#x27;,&#x27;680&#x27;,&#x27;OB&#x27;,0);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2027');
+TRIALBALANCE.LOAD('TRIALBALANCEYTD','SETFOCUS');
+ob = TRIALBALANCE.GETBAL('ABCNO3COYDEMO','2027','680','OB',0);</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>FINANCIALFOLDER.EXCHANGEYEAR(...)</code></td><td>The year exchange.</td></tr></table></details>
+<div class="nav"><a href="mtb-record.html"><small>&larr; Previous</small><b>The trial balance record</b></a><a class="nx" href="mtb-example.html"><small>Next &rarr;</small><b>Worked example</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

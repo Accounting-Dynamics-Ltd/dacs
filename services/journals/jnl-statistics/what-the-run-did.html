@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the run did - Posting statistics - DACS services guide</title>
+<meta name="description" content="Items on the page, posted, corrections reposted, and nothing to post.">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../jnl-statistics.html">&larr; Posting statistics</a><span class="brand">Accounting Dynamics</span><h1>What the run did</h1><p>Items on the page, posted, corrections reposted, and nothing to post.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../jnl-statistics.html"><b>Posting statistics</b></a></p><p class="intro">JnlCount is the number of Financial Transaction Items on the page. JnlPostedCount counts the items that reached the trial balance - an item on a virtual account is counted although it builds no balance. JnlReposted counts edited items, each posting only its difference. JnlNoChange counts items already posted at their amount, or zero.</p><p>In the New Zealand module an item still posts when a dividend or PIE part differs from its posted part, so a zero amount dividend journal can carry the tax parts alone.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Post, then run it again: the second run counts every item as no change.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 2 TRUST&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;GENERALEXPENSE&#x27;,&#x27;General expense&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.LOAD();
+AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC NO 2 TRUST');
+AUTOJOURNAL.YEARNO('2026');
+AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','BNKCASHANZ','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('GENERALEXPENSE','General expense','680');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.LOAD();
+AUTOJOURNAL.PROCESS();</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>The statistics are written to the page only when at least one item posts, so the page keeps the figures of its last real posting.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="AUTOJOURNAL.LOAD();
+AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>AUTOJOURNAL.LOAD();
+AUTOJOURNAL.PROCESS();</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>AutoJournal LoadTest</h3><p>From the DACS script &ldquo;AutoJournal LoadTest&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCLOADTEST&#x27;,&#x27;ABC LOAD TEST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC LOAD TEST&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;GENERALEXPENSE&#x27;,&#x27;General expense&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;NO&#x27;);
+AUTOJOURNAL.LOAD();
+for (r = 1; r &lt;= 100; r = r + 1)
+{
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,&#x27;302&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;1.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,&#x27;Load test row &#x27; .. r);
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,&#x27;30/06/2025&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;YearNo&#x27;,&#x27;2026&#x27;);
+AUTOJOURNAL.ADD();
+}
+AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCLOADTEST','ABC LOAD TEST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC LOAD TEST');
+AUTOJOURNAL.YEARNO('2026');
+<mark>AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','BNKCASHANZ','CASH','CONSOLIDATED');</mark>
+<mark>AUTOJOURNAL.JOURNALNAME('GENERALEXPENSE','General expense','680');</mark>
+<mark>AUTOJOURNAL.ACTION('POST');</mark>
+AUTOJOURNAL.TAXPOSTING('NO');
+<mark>AUTOJOURNAL.LOAD();</mark>
+for (r = 1; r &lt;= 100; r = r + 1)
+{
+AUTOJOURNAL.TRANSITEM('Accountcode','302');
+AUTOJOURNAL.TRANSITEM('GrossAmount','1.00');
+AUTOJOURNAL.TRANSITEM('Description','Load test row ' .. r);
+AUTOJOURNAL.TRANSITEM('Date','30/06/2025');
+AUTOJOURNAL.TRANSITEM('YearNo','2026');
+AUTOJOURNAL.ADD();
+}
+<mark>AUTOJOURNAL.PROCESS();</mark></div></div>
+<div class="nav"><a href="../jnl-statistics.html"><small>&larr; Back to</small><b>Posting statistics</b></a><a class="nx" href="items-left-out.html"><small>Next &rarr;</small><b>Items left out</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

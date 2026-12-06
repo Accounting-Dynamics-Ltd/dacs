@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The trial balances of an entity - DACS model diagrams</title>
+<meta name="description" content="Five trial balances registered for every entity and year, each with its own file - and which of them carry into the next year.">
+<link rel="stylesheet" href="../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="index.html">&larr; All models</a><span class="brand">Accounting Dynamics</span><h1>The trial balances of an entity</h1><p>Five trial balances registered for every entity and year, each with its own file - and which of them carry into the next year.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <a href="index.html"><b>Model diagrams</b></a> &middot; Guide: <a href="../services/multitb/mtb-trial-balances.html"><b>The trial balances of an entity</b></a></p></div>
+<div class="card"><h2>Registered when the entity opens</h2><div class="dg"><div class="row3"><div class="node t1"><b>TRIALBALANCEYTD</b><small>alias CONSOLIDATED</small><span>The default: every journal posts here.</span></div><div class="node t2"><b>CASH</b><small>CASH TRIALBALANCE</small><span>The cash ledger.</span></div><div class="node t5"><b>TAX</b><small>TAX TRIALBALANCE</small><span>The tax ledger.</span></div><div class="node t3"><b>SHARES</b><small>SHARES TRIALBALANCE</small><span>A share portfolio ledger.</span></div><div class="node t6"><b>TAXFILED</b><small>TAXFILED TRIALBALANCE</small><span>The return as filed - written by script, never posted by a journal.</span></div></div></div><p>Each is found by its name or its alias. A run marks the trial balances it posts; SAVE('ALL') writes only those, and a trial balance with no accounts is never written.</p></div>
+<div class="card"><h2>Into the next year</h2><div class="dg"><div class="node t6"><b>FINANCIALFOLDER.EXCHANGEYEAR</b><span>Loads the smart chart and the trial balances, and adds the next year.</span></div><div class="down"><em>closing figures become opening balances</em></div><div class="row3"><div class="node t1"><span class="tag">CARRIED</span><b>TRIALBALANCEYTD</b><span>Carried forward.</span></div><div class="node t2"><span class="tag">CARRIED</span><b>CASH</b><span>Carried forward.</span></div><div class="node t5"><span class="tag">CARRIED</span><b>TAX</b><span>Carried forward.</span></div></div><div class="down"><em>a year not yet created</em></div><div class="node t3"><b>Smart chart copied</b><span>The chart is copied into the new year. SHARES and TAXFILED are not carried.</span></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.EXCHANGEYEAR(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.EXCHANGEYEAR('ABCNO3COYDEMO','2026');</div></div>
+<div class="nav"><a href="multi-tb-model.html"><small>&larr; Previous model</small><b>Multi trial balances</b></a><a class="nx" href="formatting-model.html"><small>Next model &rarr;</small><b>Report formatting layers</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

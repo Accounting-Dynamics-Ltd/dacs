@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The trial balances of an entity - DACS services guide</title>
+<meta name="description" content="Default, CASH, TAX, SHARES and TAXFILED - registered for every entity and year.">
+<link rel="stylesheet" href="../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>The trial balances of an entity</h1><p>Default, CASH, TAX, SHARES and TAXFILED - registered for every entity and year.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Multi trial balances</b></a></p><p class="intro">When an entity opens for a year, DACS registers its trial balances. Each has a name, an alias, a file and a flag saying whether this run has posted to it.</p></div>
+<div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>TRIALBALANCEYTD</code></td><td>alias CONSOLIDATED</td><td>The default trial balance: every journal of the entity posts here. File &lt;entity&gt; &lt;year&gt; TRIALBALANCEYTD.</td></tr><tr><td><code>CASH</code></td><td>named</td><td>The cash ledger: journals whose type names CASH. File CASH TRIALBALANCE.</td></tr><tr><td><code>TAX</code></td><td>tax</td><td>The tax ledger: the TAX posting. File TAX TRIALBALANCE.</td></tr><tr><td><code>SHARES</code></td><td>named</td><td>A share portfolio ledger, registered for journal types that name SHARES.</td></tr><tr><td><code>TAXFILED</code></td><td>written by script</td><td>The tax return as filed. No journal posts to it; its figures are set by script or filled from the IR10.</td></tr></table></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="mtb-trial-balances/registered-per-entity-and-year.html"><b>&#128209; Registered per entity and year</b><span>The same set for every entity, each with its own file.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="mtb-trial-balances/names-and-aliases.html"><b>&#127991; Names and aliases</b><span>A trial balance is found by its name or its alias - CONSOLIDATED finds TRIALBALANCEYTD.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="mtb-trial-balances/a-ledger-of-any-kind.html"><b>&#10133; A ledger of any kind</b><span>A journal type can name any registered trial balance as its own.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="TRIALBALANCE.LOAD(&#x27;TAXFILED&#x27;,&#x27;SETFOCUS&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.LOAD('TAXFILED','SETFOCUS');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Tax Filed Values</h3><p>From the DACS script &ldquo;Tax Filed Values&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NZP HOLDINGS  LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+SMARTCHART.LOAD();
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;180&#x27;,&#x27;&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;DescriptionTaxAlias&#x27;,&#x27;Income from dividends (gross)&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;181&#x27;,&#x27;&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;DescriptionTaxAlias&#x27;,&#x27;PIE attributed income&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;313&#x27;,&#x27;&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;DescriptionTaxAlias&#x27;,&#x27;Accounting fees&#x27;);
+SMARTCHART.SAVE();
+TRIALBALANCE.LOAD(&#x27;TAXFILED&#x27;,&#x27;SETFOCUS&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;180&#x27;,&#x27;Dividends Received&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;180&#x27;,&#x27;YTDCRDR&#x27;,&#x27;-5000.00&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;180&#x27;,&#x27;TAXNOTES&#x27;,&#x27;IR4 2026 gross dividends 5,000.00, imputation credits 1,400.00 (AI test values). DACS 180 holds the net dividend 3,600.00 banked.&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;181&#x27;,&#x27;Pie Dividend Income&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;181&#x27;,&#x27;YTDCRDR&#x27;,&#x27;-450.00&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;181&#x27;,&#x27;TAXNOTES&#x27;,&#x27;IR4 2026 PIE attributed income 450.00, PIE tax credit 175.00 (AI test values). Excluded PIE income 1,530.00 is not taxable; DACS 181 holds the gross 1,980.00.&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;313&#x27;,&#x27;Accountancy Fees&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;313&#x27;,&#x27;YTDCRDR&#x27;,&#x27;500.00&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;313&#x27;,&#x27;TAXNOTES&#x27;,&#x27;IR4 2026 accounting fees 500.00 (AI test value), equal to DACS 313.&#x27;);
+TRIALBALANCE.SAVE(&#x27;ALL&#x27;);
+TRIALBALANCE.LOAD(&#x27;TRIALBALANCEYTD&#x27;,&#x27;SETFOCUS&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NZP HOLDINGS  LTD','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+SMARTCHART.LOAD();
+SMARTCHART.SETPROPERTY('GET','180','');
+SMARTCHART.SETPROPERTY('ASSIGN','DescriptionTaxAlias','Income from dividends (gross)');
+SMARTCHART.SETPROPERTY('GET','181','');
+SMARTCHART.SETPROPERTY('ASSIGN','DescriptionTaxAlias','PIE attributed income');
+SMARTCHART.SETPROPERTY('GET','313','');
+SMARTCHART.SETPROPERTY('ASSIGN','DescriptionTaxAlias','Accounting fees');
+SMARTCHART.SAVE();
+<mark>TRIALBALANCE.LOAD('TAXFILED','SETFOCUS');</mark>
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2026','180','Dividends Received');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2026','180','YTDCRDR','-5000.00');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2026','180','TAXNOTES','IR4 2026 gross dividends 5,000.00, imputation credits 1,400.00 (AI test values). DACS 180 holds the net dividend 3,600.00 banked.');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2026','181','Pie Dividend Income');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2026','181','YTDCRDR','-450.00');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2026','181','TAXNOTES','IR4 2026 PIE attributed income 450.00, PIE tax credit 175.00 (AI test values). Excluded PIE income 1,530.00 is not taxable; DACS 181 holds the gross 1,980.00.');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2026','313','Accountancy Fees');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2026','313','YTDCRDR','500.00');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2026','313','TAXNOTES','IR4 2026 accounting fees 500.00 (AI test value), equal to DACS 313.');
+TRIALBALANCE.SAVE('ALL');
+TRIALBALANCE.LOAD('TRIALBALANCEYTD','SETFOCUS');</div><h3>Tax Filed Values</h3><p>From the DACS script &ldquo;Tax Filed Values&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2020&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+SMARTCHART.LOAD();
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;177&#x27;,&#x27;&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;DescriptionTaxAlias&#x27;,&#x27;Income from interest&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;180&#x27;,&#x27;&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;DescriptionTaxAlias&#x27;,&#x27;Income from dividends (gross)&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;231&#x27;,&#x27;&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;DescriptionTaxAlias&#x27;,&#x27;Other income - share trading&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;302&#x27;,&#x27;&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;DescriptionTaxAlias&#x27;,&#x27;Bank fee&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;313&#x27;,&#x27;&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;DescriptionTaxAlias&#x27;,&#x27;Accounting fees&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;346&#x27;,&#x27;&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;DescriptionTaxAlias&#x27;,&#x27;Interest RWT&#x27;);
+SMARTCHART.SAVE();
+TRIALBALANCE.LOAD(&#x27;TAXFILED&#x27;,&#x27;SETFOCUS&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2020&#x27;,&#x27;177&#x27;,&#x27;ANZ Interest&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2020&#x27;,&#x27;177&#x27;,&#x27;YTDCRDR&#x27;,&#x27;-269.82&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2020&#x27;,&#x27;177&#x27;,&#x27;TAXNOTES&#x27;,&#x27;IR4 2020 income from interest 269.82. DACS 228.44, OMC cash account interest May 2019 to March 2020. Difference 41.38 not in the OMC cash or retail accounts or the ANZ bank account.&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2020&#x27;,&#x27;180&#x27;,&#x27;Dividends Received&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2020&#x27;,&#x27;180&#x27;,&#x27;YTDCRDR&#x27;,&#x27;-18378.43&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2020&#x27;,&#x27;180&#x27;,&#x27;TAXNOTES&#x27;,&#x27;IR4 2020 gross dividends 18,378.43, credits 2,112.39, RWT 1,850.27. Statements: gross 18,772.65, credits 1,998.22, RWT 1,850.27, net 14,924.16 banked. IR4 gross 394.22 low and credits 114.17 high. DACS 180 holds the net amount.&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2020&#x27;,&#x27;231&#x27;,&#x27;Sell Shares&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2020&#x27;,&#x27;231&#x27;,&#x27;YTDCRDR&#x27;,&#x27;-26109.00&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2020&#x27;,&#x27;231&#x27;,&#x27;TAXNOTES&#x27;,&#x27;IR4 2020 share trading 26,109.00. DACS trading accounts 231, 250, 290, 299 net 26,108.65 (0.35); the IR4 rounds to whole dollars. DACS 231 holds sales only.&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2020&#x27;,&#x27;302&#x27;,&#x27;ANZ Bank Charges&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2020&#x27;,&#x27;302&#x27;,&#x27;YTDCRDR&#x27;,&#x27;7.50&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2020&#x27;,&#x27;302&#x27;,&#x27;TAXNOTES&#x27;,&#x27;IR4 2020 bank fee 7.50. ANZ statement 9.50: 1.00 clearance fee 31/10/2019 and 8.50 monthly fee 31/03/2020. Difference 2.00.&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2020&#x27;,&#x27;313&#x27;,&#x27;Accountancy Fees&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2020&#x27;,&#x27;313&#x27;,&#x27;YTDCRDR&#x27;,&#x27;115.00&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2020&#x27;,&#x27;313&#x27;,&#x27;TAXNOTES&#x27;,&#x27;IR4 2020 accounting fees 115.00. Not paid from the ABC NO 3 COY LTD bank account in the 2020 year.&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2020&#x27;,&#x27;346&#x27;,&#x27;RWT Direct Broking Tax&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2020&#x27;,&#x27;346&#x27;,&#x27;YTDCRDR&#x27;,&#x27;211.71&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2020');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+SMARTCHART.LOAD();
+SMARTCHART.SETPROPERTY('GET','177','');
+SMARTCHART.SETPROPERTY('ASSIGN','DescriptionTaxAlias','Income from interest');
+SMARTCHART.SETPROPERTY('GET','180','');
+SMARTCHART.SETPROPERTY('ASSIGN','DescriptionTaxAlias','Income from dividends (gross)');
+SMARTCHART.SETPROPERTY('GET','231','');
+SMARTCHART.SETPROPERTY('ASSIGN','DescriptionTaxAlias','Other income - share trading');
+SMARTCHART.SETPROPERTY('GET','302','');
+SMARTCHART.SETPROPERTY('ASSIGN','DescriptionTaxAlias','Bank fee');
+SMARTCHART.SETPROPERTY('GET','313','');
+SMARTCHART.SETPROPERTY('ASSIGN','DescriptionTaxAlias','Accounting fees');
+SMARTCHART.SETPROPERTY('GET','346','');
+SMARTCHART.SETPROPERTY('ASSIGN','DescriptionTaxAlias','Interest RWT');
+SMARTCHART.SAVE();
+<mark>TRIALBALANCE.LOAD('TAXFILED','SETFOCUS');</mark>
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2020','177','ANZ Interest');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2020','177','YTDCRDR','-269.82');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2020','177','TAXNOTES','IR4 2020 income from interest 269.82. DACS 228.44, OMC cash account interest May 2019 to March 2020. Difference 41.38 not in the OMC cash or retail accounts or the ANZ bank account.');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2020','180','Dividends Received');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2020','180','YTDCRDR','-18378.43');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2020','180','TAXNOTES','IR4 2020 gross dividends 18,378.43, credits 2,112.39, RWT 1,850.27. Statements: gross 18,772.65, credits 1,998.22, RWT 1,850.27, net 14,924.16 banked. IR4 gross 394.22 low and credits 114.17 high. DACS 180 holds the net amount.');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2020','231','Sell Shares');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2020','231','YTDCRDR','-26109.00');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2020','231','TAXNOTES','IR4 2020 share trading 26,109.00. DACS trading accounts 231, 250, 290, 299 net 26,108.65 (0.35); the IR4 rounds to whole dollars. DACS 231 holds sales only.');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2020','302','ANZ Bank Charges');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2020','302','YTDCRDR','7.50');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2020','302','TAXNOTES','IR4 2020 bank fee 7.50. ANZ statement 9.50: 1.00 clearance fee 31/10/2019 and 8.50 monthly fee 31/03/2020. Difference 2.00.');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2020','313','Accountancy Fees');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2020','313','YTDCRDR','115.00');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2020','313','TAXNOTES','IR4 2020 accounting fees 115.00. Not paid from the ABC NO 3 COY LTD bank account in the 2020 year.');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2020','346','RWT Direct Broking Tax');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2020','346','YTDCRDR','211.71');</div><h3>Tax Filed Values</h3><p>From the DACS script &ldquo;Tax Filed Values&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2020&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+TRIALBALANCE.LOAD(&#x27;TAXFILED&#x27;,&#x27;SETFOCUS&#x27;);
+TRIALBALANCE.LOAD(&#x27;TRIALBALANCEYTD&#x27;,&#x27;SETFOCUS&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2020');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+<mark>TRIALBALANCE.LOAD('TAXFILED','SETFOCUS');</mark>
+TRIALBALANCE.LOAD('TRIALBALANCEYTD','SETFOCUS');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>TRIALBALANCE.LOAD(name, &#x27;SETFOCUS&#x27;)</code></td><td>Puts a trial balance in focus for scripts.</td></tr></table></details>
+<div class="nav"><a href="mtb-user-defined.html"><small>&larr; Previous</small><b>User defined trial balances</b></a><a class="nx" href="mtb-what-it-achieves.html"><small>Next &rarr;</small><b>What the three postings achieve</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

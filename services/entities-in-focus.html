@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Many entities and years in memory - DACS services guide</title>
+<meta name="description" content="Entities and years open side by side; one is in focus, the next is brought in, and the last is brought back.">
+<link rel="stylesheet" href="../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Many entities and years in memory</h1><p>Entities and years open side by side; one is in focus, the next is brought in, and the last is brought back.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <b>The financial entity model</b></p><p class="intro">DACS keeps every opened entity and year in memory at once, in a list keyed by entity and year. One is <b>in focus</b>: every service - journals, chart, trial balances, reports - is pointed at its container, so every script command and window acts on it.</p><p>Opening another entity moves the focus without closing the first. A whole group can be opened in one call, for a year or for a year and every later year. For work that crosses entities, the entity in focus is pushed onto a stack, the next entity is brought into focus and linked to it, and later the previous entity is brought back.</p><p>This is a very large model held in a small memory footprint. Every data set - each entity's chart, journal types, pages, Financial Transaction Items and trial balances - is a compact in-memory list loaded from its own file in the entity's FINANCE MODELS folder, and loaded only when it is used. A whole group of entities and years can be open at once on an ordinary computer.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="entities-in-focus/open-a-whole-group.html"><b>&#128218; Open a whole group</b><span>Every entity of a group for a year and the years after it.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="entities-in-focus/change-the-entity-in-focus.html"><b>&#127919; Change the entity in focus</b><span>Open another entity; the first stays in memory.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="entities-in-focus/next-and-back-again.html"><b>&#128260; Next and back again</b><span>Push the entity in focus, bring the next in and link them; then return to the previous one.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="entities-in-focus/several-years-at-once.html"><b>&#128197; Several years at once</b><span>The same entity open for more than one year.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>OPENALL and OPENALLFROMYEAR both open the group's entities for the year given and every later year.</li><li>An entity's state in the entity dictionary shows OPEN ACTIVE while it is in memory.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="FINANCIALFOLDER.OPENALL(&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.SETINFOCUS(&#x27;ABCNO3COYDEMO&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;2026&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPENALL('ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.SETINFOCUS('ABCNO3COYDEMO','','','2026');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Open a whole group</h3><p>Every entity of ABCDCODIVSGROUP for 2026 and later years, then one brought into focus.</p><div class="code" data-code="FINANCIALFOLDER.OPENALL(&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+name = FINANCIALFOLDER.INFOCUSNAME();"><button class="copy" type="button">Copy</button><mark>FINANCIALFOLDER.OPENALL('ABCDCODIVSGROUP','2026');</mark>
+FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+name = FINANCIALFOLDER.INFOCUSNAME();</div><h3>Work across two entities</h3><p>The trust is pushed, the company brought into focus and linked to it; then the trust comes back.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.SETINFOCUS(&#x27;ABCNO3COYDEMO&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;2026&#x27;);
+AUTOJOURNAL.PROCESS();
+FINANCIALFOLDER.SETINFOCUS(&#x27;ABCNO3COYDEMO&#x27;,2);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+<mark>FINANCIALFOLDER.SETINFOCUS('ABCNO3COYDEMO','','','2026');</mark>
+AUTOJOURNAL.PROCESS();
+<mark>FINANCIALFOLDER.SETINFOCUS('ABCNO3COYDEMO',2);</mark></div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>FINANCIALFOLDER.OPEN(entity, name, group, year)</code></td><td>Opens and focuses an entity and year.</td></tr><tr><td><code>FINANCIALFOLDER.OPENALL(group, year)</code></td><td>Opens the group from that year on.</td></tr><tr><td><code>FINANCIALFOLDER.OPENALLFROMYEAR(group, year)</code></td><td>The same.</td></tr><tr><td><code>FINANCIALFOLDER.SETINFOCUS(entity, &#x27;&#x27;, &#x27;&#x27;, year)</code></td><td>Pushes the entity in focus and brings the next one in, linked.</td></tr><tr><td><code>FINANCIALFOLDER.SETINFOCUS(entity, 2)</code></td><td>Brings the previous entity back into focus.</td></tr><tr><td><code>FINANCIALFOLDER.INFOCUSNAME()</code></td><td>The entity in focus.</td></tr></table></details>
+<div class="nav"><a href="entity-container.html"><small>&larr; Previous</small><b>The entity container</b></a><a class="nx" href="smartchart/index.html"><small>Next &rarr;</small><b>The smart chart</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

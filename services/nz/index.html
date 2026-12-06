@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>New Zealand - DACS services guide</title>
 <meta name="description" content="The New Zealand module: tax forms, dividends and PIE income, imputation and group tax.">
-<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="stylesheet" href="../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -14,17 +14,141 @@
 <div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <b>Country modules - New Zealand</b></p><p class="intro">DACS is built for any country. The rules of a country - its tax forms, its kinds of income and its tax calculations - come as a <b>country module</b> that plugs into the same chart, journals and reports.</p><p>The New Zealand module provides the IR10 financial statements summary, PIE and dividend income, tax statements and payment schedules, imputation credit accounts, group tax ledgers and the tax return as filed.</p></div>
 <div class="card"><h2>In this section</h2><div class="grid" style="padding:0"><a class="svc" href="nz-pie-dividends.html"><b>PIE and dividend income</b><span>One dividend advice seen as cash, gross, taxable and excluded income.</span></a><a class="svc" href="nz-ir10.html"><b>IR10 financial statements summary</b><span>Map the chart to the IR10 lines once; DACS fills in the form.</span></a><a class="svc" href="tax-addin.html"><b>The tax add-in</b><span>The New Zealand tax services and what they have in common.</span></a><a class="svc" href="nztaxledger.html"><b>nztaxledger</b><span>Load the tax add-in and create the tax services.</span></a><a class="svc" href="nztaxstatements.html"><b>nztaxstatements</b><span>The tax income statement of a return, for each entity and year, and consolidated.</span></a><a class="svc" href="nztaxpaymentschedule.html"><b>nztaxpaymentschedule</b><span>The Payment Schedule table of a return.</span></a><a class="svc" href="nzimputation.html"><b>nzimputation</b><span>A company&#x27;s imputation credit account for each imputation year.</span></a><a class="svc" href="nzgrouptaxledger.html"><b>nzgrouptaxledger</b><span>One ledger of a group&#x27;s tax movements across years.</span></a><a class="svc" href="nztaxfiled.html"><b>nztaxfiled</b><span>The tax return as filed, one line for each account.</span></a></div></div>
 <div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="nz/plug-in.html"><b>&#128268; Plug in</b><span>The tax services are an add-in loaded by the entity's scripts; nothing in the core changes.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="nz/same-reports.html"><b>&#128202; Same reports</b><span>New Zealand tables print as paragraphs in the same group reports.</span><i class="more">Read more &rarr;</i></a></div></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="nztaxledger.createincomestatement();
+nztaxledger.createtaxschedule();"><button class="copy" type="button">Copy</button>nztaxledger.createincomestatement();
+nztaxledger.createtaxschedule();</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>GROUP Two Entity Report Tax Statements and Payment Schedule</h3><p>From the DACS script &ldquo;GROUP Two Entity Report Tax Statements and Payment Schedule&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2020&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
+nztaxledger.createincomestatement();
+nztaxledger.createtaxschedule();
+nztaxledger.createimputation();
+nztaxledger.createtaxfiled();
+nztaxledger.creategroupledger();
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2020&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2020&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2020');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+<mark>addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');</mark>
+<mark>nztaxledger.createincomestatement();</mark>
+<mark>nztaxledger.createtaxschedule();</mark>
+nztaxledger.createimputation();
+nztaxledger.createtaxfiled();
+nztaxledger.creategroupledger();
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO3COYDEMO','2020');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO2TRUSTDEMO','2020');</div><h3>GROUP Tax Addin Host Request Test</h3><p>From the DACS script &ldquo;GROUP Tax Addin Host Request Test&rdquo;, with the example entities.</p><div class="code" data-code="addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
 nztaxledger.createincomestatement();
 nztaxledger.createtaxschedule();
 nztaxledger.createimputation();
 nztaxledger.creategroupledger();
-nztaxledger.createtaxfiled();"><button class="copy" type="button">Copy</button>addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');
+nztaxstatements.entity(&#x27;ABC NZP TRADING  LTD&#x27;,2025,&#x27;ABC NZP TRADING  LTD&#x27;);
+nztaxstatements.add(&#x27;ABC NZP TRADING  LTD&#x27;,2025,&#x27;INCOME&#x27;,&#x27;TOTALINCOME&#x27;,&#x27;Total income&#x27;,21000.00);
+p1 = nztaxstatements.hostfolder(&#x27;ABCNO3COYDEMO&#x27;,2025);
+nztaxstatements.save(&#x27;&#x27;,&#x27;&#x27;);
+nztaxpaymentschedule.entity(&#x27;ABC NZP TRADING  LTD&#x27;,2025,&#x27;ABC NZP TRADING  LTD&#x27;);
+nztaxpaymentschedule.add(&#x27;ABC NZP TRADING  LTD&#x27;,2025,&#x27;RESIDUALTAX&#x27;,&#x27;2025 Residual Tax to Pay&#x27;,0.00,0.00,4380.00,0.00);
+p2 = nztaxpaymentschedule.hostfolder(&#x27;ABCNO3COYDEMO&#x27;,2025);
+nztaxpaymentschedule.save(&#x27;&#x27;,&#x27;&#x27;);
+nzimputation.entity(&#x27;ABC NZP TRADING  LTD&#x27;,&#x27;ABC NZP TRADING  LTD&#x27;);
+nzimputation.year(2025);
+nzimputation.openingbalance = 2899.00;
+nzimputation.calculate();
+p3 = nzimputation.hostfolder(&#x27;ABCNO3COYDEMO&#x27;,2025);
+nzgrouptaxledger.group(&#x27;HOSTWORD&#x27;,&#x27;Host request test&#x27;);
+p4 = nzgrouptaxledger.hostgroupfolder();
+nzgrouptaxledger.entity(&#x27;E1&#x27;,&#x27;E1&#x27;);
+nzgrouptaxledger.post(&#x27;LOSSOFYEAR&#x27;,2025,&#x27;&#x27;,&#x27;&#x27;,&#x27;E1&#x27;,1,&#x27;statements hostfolder [&#x27; .. p1 .. &#x27;]&#x27;,&#x27;AI test&#x27;);
+nzgrouptaxledger.post(&#x27;LOSSOFYEAR&#x27;,2025,&#x27;&#x27;,&#x27;&#x27;,&#x27;E1&#x27;,2,&#x27;schedule hostfolder [&#x27; .. p2 .. &#x27;]&#x27;,&#x27;AI test&#x27;);
+nzgrouptaxledger.post(&#x27;LOSSOFYEAR&#x27;,2025,&#x27;&#x27;,&#x27;&#x27;,&#x27;E1&#x27;,3,&#x27;imputation hostfolder [&#x27; .. p3 .. &#x27;]&#x27;,&#x27;AI test&#x27;);
+nzgrouptaxledger.post(&#x27;LOSSOFYEAR&#x27;,2025,&#x27;&#x27;,&#x27;&#x27;,&#x27;E1&#x27;,4,&#x27;hostgroupfolder [&#x27; .. p4 .. &#x27;]&#x27;,&#x27;AI test&#x27;);
+nzgrouptaxledger.save(&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\AI AUDIT REPORTS\\&#x27;,&#x27;HOSTWORD&#x27;);"><button class="copy" type="button">Copy</button><mark>addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');</mark>
+<mark>nztaxledger.createincomestatement();</mark>
+<mark>nztaxledger.createtaxschedule();</mark>
+nztaxledger.createimputation();
+nztaxledger.creategroupledger();
+nztaxstatements.entity('ABC NZP TRADING  LTD',2025,'ABC NZP TRADING  LTD');
+nztaxstatements.add('ABC NZP TRADING  LTD',2025,'INCOME','TOTALINCOME','Total income',21000.00);
+p1 = nztaxstatements.hostfolder('ABCNO3COYDEMO',2025);
+nztaxstatements.save('','');
+nztaxpaymentschedule.entity('ABC NZP TRADING  LTD',2025,'ABC NZP TRADING  LTD');
+nztaxpaymentschedule.add('ABC NZP TRADING  LTD',2025,'RESIDUALTAX','2025 Residual Tax to Pay',0.00,0.00,4380.00,0.00);
+p2 = nztaxpaymentschedule.hostfolder('ABCNO3COYDEMO',2025);
+nztaxpaymentschedule.save('','');
+nzimputation.entity('ABC NZP TRADING  LTD','ABC NZP TRADING  LTD');
+nzimputation.year(2025);
+nzimputation.openingbalance = 2899.00;
+nzimputation.calculate();
+p3 = nzimputation.hostfolder('ABCNO3COYDEMO',2025);
+nzgrouptaxledger.group('HOSTWORD','Host request test');
+p4 = nzgrouptaxledger.hostgroupfolder();
+nzgrouptaxledger.entity('E1','E1');
+nzgrouptaxledger.post('LOSSOFYEAR',2025,'','','E1',1,'statements hostfolder [' .. p1 .. ']','AI test');
+nzgrouptaxledger.post('LOSSOFYEAR',2025,'','','E1',2,'schedule hostfolder [' .. p2 .. ']','AI test');
+nzgrouptaxledger.post('LOSSOFYEAR',2025,'','','E1',3,'imputation hostfolder [' .. p3 .. ']','AI test');
+nzgrouptaxledger.post('LOSSOFYEAR',2025,'','','E1',4,'hostgroupfolder [' .. p4 .. ']','AI test');
+nzgrouptaxledger.save('&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\AI AUDIT REPORTS\\','HOSTWORD');</div><h3>GROUP Tax Addin Folder Test</h3><p>From the DACS script &ldquo;GROUP Tax Addin Folder Test&rdquo;, with the example entities.</p><div class="code" data-code="addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
 nztaxledger.createincomestatement();
 nztaxledger.createtaxschedule();
 nztaxledger.createimputation();
 nztaxledger.creategroupledger();
-nztaxledger.createtaxfiled();</div></div>
+base = global.documentfolderentitiespath;
+nztaxstatements.entity(&#x27;ABC NZP TRADING  LTD&#x27;,2026,&#x27;ABC NZP TRADING  LTD&#x27;);
+nztaxstatements.add(&#x27;ABC NZP TRADING  LTD&#x27;,2026,&#x27;INCOME&#x27;,&#x27;TOTALINCOME&#x27;,&#x27;Total income&#x27;,18000.00);
+p1 = nztaxstatements.datafolder(base,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;ABCNO3COYDEMO&#x27;,2026);
+nztaxstatements.save(&#x27;&#x27;,&#x27;&#x27;);
+nztaxpaymentschedule.entity(&#x27;ABC NZP TRADING  LTD&#x27;,2026,&#x27;ABC NZP TRADING  LTD&#x27;);
+nztaxpaymentschedule.add(&#x27;ABC NZP TRADING  LTD&#x27;,2026,&#x27;RESIDUALTAX&#x27;,&#x27;2026 Residual Tax to Pay&#x27;,0.00,0.00,4040.00,0.00);
+p2 = nztaxpaymentschedule.datafolder(base,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;ABCNO3COYDEMO&#x27;,2026);
+nztaxpaymentschedule.save(&#x27;&#x27;,&#x27;&#x27;);
+nzimputation.entity(&#x27;ABC NZP TRADING  LTD&#x27;,&#x27;ABC NZP TRADING  LTD&#x27;);
+nzimputation.year(2026);
+nzimputation.openingbalance = 600.00;
+nzimputation.calculate();
+p3 = nzimputation.datafolder(base,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;ABCNO3COYDEMO&#x27;,2026);
+nzimputation.save(&#x27;&#x27;,&#x27;&#x27;);
+nzgrouptaxledger.group(&#x27;ABCDCODIVSGROUP&#x27;,&#x27;ABC NZP Group&#x27;);
+p4 = nzgrouptaxledger.groupfolder(base);
+p5 = nzgrouptaxledger.folder(&#x27;GROUPREPORTS&#x27;,base);
+p6 = nzgrouptaxledger.folder(&#x27;REPORTS&#x27;,base,&#x27;ABCNO3COYDEMO&#x27;,2026);
+nzgrouptaxledger.entity(&#x27;ABC NZP TRADING  LTD&#x27;,&#x27;ABC NZP TRADING  LTD&#x27;);
+nzgrouptaxledger.post(&#x27;LOSSOFYEAR&#x27;,2026,&#x27;&#x27;,&#x27;&#x27;,&#x27;ABC NZP TRADING  LTD&#x27;,1,&#x27;FOLDER TEST base [&#x27; .. base .. &#x27;]&#x27;,&#x27;AI test&#x27;);
+nzgrouptaxledger.post(&#x27;LOSSOFYEAR&#x27;,2026,&#x27;&#x27;,&#x27;&#x27;,&#x27;ABC NZP TRADING  LTD&#x27;,2,&#x27;statements [&#x27; .. p1 .. &#x27;]&#x27;,&#x27;AI test&#x27;);
+nzgrouptaxledger.post(&#x27;LOSSOFYEAR&#x27;,2026,&#x27;&#x27;,&#x27;&#x27;,&#x27;ABC NZP TRADING  LTD&#x27;,3,&#x27;schedule [&#x27; .. p2 .. &#x27;]&#x27;,&#x27;AI test&#x27;);
+nzgrouptaxledger.post(&#x27;LOSSOFYEAR&#x27;,2026,&#x27;&#x27;,&#x27;&#x27;,&#x27;ABC NZP TRADING  LTD&#x27;,4,&#x27;imputation [&#x27; .. p3 .. &#x27;]&#x27;,&#x27;AI test&#x27;);
+nzgrouptaxledger.post(&#x27;LOSSOFYEAR&#x27;,2026,&#x27;&#x27;,&#x27;&#x27;,&#x27;ABC NZP TRADING  LTD&#x27;,5,&#x27;group [&#x27; .. p4 .. &#x27;]&#x27;,&#x27;AI test&#x27;);
+nzgrouptaxledger.post(&#x27;LOSSOFYEAR&#x27;,2026,&#x27;&#x27;,&#x27;&#x27;,&#x27;ABC NZP TRADING  LTD&#x27;,6,&#x27;group reports [&#x27; .. p5 .. &#x27;]&#x27;,&#x27;AI test&#x27;);
+nzgrouptaxledger.post(&#x27;LOSSOFYEAR&#x27;,2026,&#x27;&#x27;,&#x27;&#x27;,&#x27;ABC NZP TRADING  LTD&#x27;,7,&#x27;entity reports [&#x27; .. p6 .. &#x27;]&#x27;,&#x27;AI test&#x27;);
+nzgrouptaxledger.save(&#x27;&#x27;,&#x27;&#x27;);"><button class="copy" type="button">Copy</button><mark>addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');</mark>
+<mark>nztaxledger.createincomestatement();</mark>
+<mark>nztaxledger.createtaxschedule();</mark>
+nztaxledger.createimputation();
+nztaxledger.creategroupledger();
+base = global.documentfolderentitiespath;
+nztaxstatements.entity('ABC NZP TRADING  LTD',2026,'ABC NZP TRADING  LTD');
+nztaxstatements.add('ABC NZP TRADING  LTD',2026,'INCOME','TOTALINCOME','Total income',18000.00);
+p1 = nztaxstatements.datafolder(base,'ABCDCODIVSGROUP','ABCNO3COYDEMO',2026);
+nztaxstatements.save('','');
+nztaxpaymentschedule.entity('ABC NZP TRADING  LTD',2026,'ABC NZP TRADING  LTD');
+nztaxpaymentschedule.add('ABC NZP TRADING  LTD',2026,'RESIDUALTAX','2026 Residual Tax to Pay',0.00,0.00,4040.00,0.00);
+p2 = nztaxpaymentschedule.datafolder(base,'ABCDCODIVSGROUP','ABCNO3COYDEMO',2026);
+nztaxpaymentschedule.save('','');
+nzimputation.entity('ABC NZP TRADING  LTD','ABC NZP TRADING  LTD');
+nzimputation.year(2026);
+nzimputation.openingbalance = 600.00;
+nzimputation.calculate();
+p3 = nzimputation.datafolder(base,'ABCDCODIVSGROUP','ABCNO3COYDEMO',2026);
+nzimputation.save('','');
+nzgrouptaxledger.group('ABCDCODIVSGROUP','ABC NZP Group');
+p4 = nzgrouptaxledger.groupfolder(base);
+p5 = nzgrouptaxledger.folder('GROUPREPORTS',base);
+p6 = nzgrouptaxledger.folder('REPORTS',base,'ABCNO3COYDEMO',2026);
+nzgrouptaxledger.entity('ABC NZP TRADING  LTD','ABC NZP TRADING  LTD');
+nzgrouptaxledger.post('LOSSOFYEAR',2026,'','','ABC NZP TRADING  LTD',1,'FOLDER TEST base [' .. base .. ']','AI test');
+nzgrouptaxledger.post('LOSSOFYEAR',2026,'','','ABC NZP TRADING  LTD',2,'statements [' .. p1 .. ']','AI test');
+nzgrouptaxledger.post('LOSSOFYEAR',2026,'','','ABC NZP TRADING  LTD',3,'schedule [' .. p2 .. ']','AI test');
+nzgrouptaxledger.post('LOSSOFYEAR',2026,'','','ABC NZP TRADING  LTD',4,'imputation [' .. p3 .. ']','AI test');
+nzgrouptaxledger.post('LOSSOFYEAR',2026,'','','ABC NZP TRADING  LTD',5,'group [' .. p4 .. ']','AI test');
+nzgrouptaxledger.post('LOSSOFYEAR',2026,'','','ABC NZP TRADING  LTD',6,'group reports [' .. p5 .. ']','AI test');
+nzgrouptaxledger.post('LOSSOFYEAR',2026,'','','ABC NZP TRADING  LTD',7,'entity reports [' .. p6 .. ']','AI test');
+nzgrouptaxledger.save('','');</div></div>
 <details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;, folder)</code></td><td>Loads the New Zealand tax add-in.</td></tr></table></details>
 <div class="nav"><a href="../dynadata/dd-apps.html"><small>&larr; Previous</small><b>Dyna Data Group applications</b></a><a class="nx" href="nz-pie-dividends.html"><small>Next &rarr;</small><b>PIE and dividend income</b></a></div>
 </main>

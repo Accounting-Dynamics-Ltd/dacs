@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Correcting and Reposting Journals - Imported Journals and AUTOJOURNAL - DACS services guide</title>
 <meta name="description" content="Check a posting, correct amounts, take a journal out of the trial balances or bring it into tax.">
-<link rel="stylesheet" href="../css/site.css?v=6">
+<link rel="stylesheet" href="../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -139,12 +139,12 @@ rows removed (section 7)        the IDNO cells hold 0 - the next import adds the
 FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
 AUTOJOURNAL.ENTITY(&#x27;ABC NO 2 TRUST&#x27;);
 AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
-AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
 AUTOJOURNAL.JOURNALNAME(&#x27;GENERALEXPENSE&#x27;,&#x27;General expense&#x27;,&#x27;680&#x27;);
 AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
 AUTOJOURNAL.TAXPOSTING(&#x27;NO&#x27;);
 AUTOJOURNAL.AUDITON();
-rows = AUTOJOURNAL.LOAD() + 0;
+rows = AUTOJOURNAL.LOAD();
 loop(rows) {
    AUTOJOURNAL.GETROW(key + 1);
    AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;0&#x27;);
@@ -155,12 +155,12 @@ AUTOJOURNAL.AUDITOFF();"><button class="copy" type="button">Copy</button>FINANCI
 FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
 AUTOJOURNAL.ENTITY('ABC NO 2 TRUST');
 AUTOJOURNAL.YEARNO('2026');
-AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','BNKCASHANZ','CASH','CONSOLIDATED');
 AUTOJOURNAL.JOURNALNAME('GENERALEXPENSE','General expense','680');
 AUTOJOURNAL.ACTION('POST');
 AUTOJOURNAL.TAXPOSTING('NO');
 AUTOJOURNAL.AUDITON();
-rows = AUTOJOURNAL.LOAD() + 0;
+rows = AUTOJOURNAL.LOAD();
 loop(rows) {
    AUTOJOURNAL.GETROW(key + 1);
    AUTOJOURNAL.TRANSITEM('GrossAmount','0');
@@ -168,7 +168,7 @@ loop(rows) {
 };
 AUTOJOURNAL.PROCESS();
 AUTOJOURNAL.AUDITOFF();</div></div>
-<div class="nav"><a href="auto-journals.html"><small>&larr; Previous</small><b>Automatic journals</b></a><a class="nx" href="trial-balances.html"><small>Next &rarr;</small><b>Trial balances</b></a></div>
+<div class="nav"><a href="excel-imports.html"><small>&larr; Previous</small><b>Import bank statements and journals</b></a><a class="nx" href="multitb/index.html"><small>Next &rarr;</small><b>Multi trial balances</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
 <script>

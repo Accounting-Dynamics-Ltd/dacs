@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cash and tax side by side - DACS services guide</title>
 <meta name="description" content="The cash position and the tax position of every entity, in two columns of one statement.">
-<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="stylesheet" href="../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -14,7 +14,31 @@
 <div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>The entity report</b></a></p><p class="intro">Each entity prints a CASH column and a TAX column. The CASH figures come from the entity's cash trial balance; the TAX figures from its TAX trial balance. The two are kept as separate streams through every total, so the cash position is never adjusted for a tax matter.</p><p>Tax only items - such as tax free income taken off the net profit - print in the TAX column only.</p></div>
 <div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="report-cash-tax/two-streams.html"><b>&#128260; Two streams</b><span>Net profit, adjustments and capital are worked out separately for CASH and TAX.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-cash-tax/linked-tax-figures.html"><b>&#128209; Linked tax figures</b><span>Each report variable has a linked _TAX figure printed on its line.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-cash-tax/column-rules.html"><b>&#128424; Column rules</b><span>A figure prints in CASH only, TAX only, or both.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-cash-tax/tax-column-placement.html"><b>&#8644; Tax column placement</b><span>Move the TAX column further from CASH, or limit it to chosen sections.</span><i class="more">Read more &rarr;</i></a></div></div>
 <div class="card"><h2>Where to find it</h2><h3>Worked example</h3><p>A PIE advice of 640.07: Net Profit CASH -640.07, TAX -640.07; Less tax free excluded income: TAX 478.40 only; Net Profit after adjustments CASH -640.07, TAX -161.67.</p></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TAXCOLUMN&#x27;,&#x27;OFFSET&#x27;,2);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('TAXCOLUMN','OFFSET',2);</div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LAYOUT&#x27;,&#x27;CASHTAX&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('LAYOUT','CASHTAX');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>GROUP Three Entity Report Tax Statements and Payment Schedule</h3><p>From the DACS script &ldquo;GROUP Three Entity Report Tax Statements and Payment Schedule&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2021&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2021&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCDEMOPIE&#x27;,&#x27;2021&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2021&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LAYOUT&#x27;,&#x27;CASHTAX&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;COMPACT&#x27;,&#x27;ON&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;AUDIT&#x27;,&#x27;OFF&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;SCRIPT&#x27;,&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\GROUP FINANCIAL REPORTS ALL YEARS\\ABCDCODIVSGROUP 2021 Tax Letter and Tax Ledger Paragraph Event.txt&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;EXCEL&#x27;,&#x27;2&#x27;,&#x27;2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;SAVE&#x27;,&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\GROUP FINANCIAL REPORTS ALL YEARS\\ABCDCODIVSGROUP 2021 ABC NO 3 COY LTD ABCNO3COYDEMO HLD LTD and ABC NO 2 TRUST CashTax TAXSCHEDULE.xlsx&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;CLOSE&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2021');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO3COYDEMO','2021');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCDEMOPIE','2021');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO2TRUSTDEMO','2021');
+<mark>TRIALBALANCE.CONSOLIDATED.REPORT('LAYOUT','CASHTAX');</mark>
+TRIALBALANCE.CONSOLIDATED.REPORT('COMPACT','ON');
+TRIALBALANCE.CONSOLIDATED.REPORT('AUDIT','OFF');
+TRIALBALANCE.CONSOLIDATED.REPORT('SCRIPT','&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\GROUP FINANCIAL REPORTS ALL YEARS\\ABCDCODIVSGROUP 2021 Tax Letter and Tax Ledger Paragraph Event.txt');
+TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','TRIALBALANCE','EXCEL','2','2');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','SAVE','&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\GROUP FINANCIAL REPORTS ALL YEARS\\ABCDCODIVSGROUP 2021 ABC NO 3 COY LTD ABCNO3COYDEMO HLD LTD and ABC NO 2 TRUST CashTax TAXSCHEDULE.xlsx');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','CLOSE');</div></div>
 <details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TAXCOLUMN&#x27;,&#x27;OFFSET&#x27;, n)</code></td><td>Columns between CASH and TAX; at least 1.</td></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TAXCOLUMN&#x27;, &#x27;NONE&#x27; / section / &#x27;ALL&#x27;)</code></td><td>The sections that print a TAX figure.</td></tr></table></details>
 <div class="nav"><a href="report-statement.html"><small>&larr; Previous</small><b>The statement model</b></a><a class="nx" href="report-layout.html"><small>Next &rarr;</small><b>Layouts and columns</b></a></div>
 </main>

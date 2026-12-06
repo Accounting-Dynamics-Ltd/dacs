@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contra totals - Contra accounts - DACS services guide</title>
+<meta name="description" content="Contra debits and credits kept apart from the account totals.">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../jnl-contra.html">&larr; Contra accounts</a><span class="brand">Accounting Dynamics</span><h1>Contra totals</h1><p>Contra debits and credits kept apart from the account totals.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../jnl-contra.html"><b>Contra accounts</b></a></p><p class="intro">Contra postings are kept in the contra year to date of the trial balance, apart from the account's own postings. Compare an account's YTDCRDR plus CONTRAYTD.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Read both.</p><div class="code" data-code="a = TRIALBALANCE.GETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;680&#x27;,&#x27;YTDCRDR&#x27;,0);
+c = TRIALBALANCE.GETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;680&#x27;,&#x27;CONTRAYTD&#x27;,0);"><button class="copy" type="button">Copy</button>a = TRIALBALANCE.GETBAL('ABCNO2TRUSTDEMO','2026','680','YTDCRDR',0);
+c = TRIALBALANCE.GETBAL('ABCNO2TRUSTDEMO','2026','680','CONTRAYTD',0);</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="a = TRIALBALANCE.GETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;680&#x27;,&#x27;YTDCRDR&#x27;,0);
+c = TRIALBALANCE.GETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;680&#x27;,&#x27;CONTRAYTD&#x27;,0);"><button class="copy" type="button">Copy</button>a = TRIALBALANCE.GETBAL('ABCNO2TRUSTDEMO','2026','680','YTDCRDR',0);
+c = TRIALBALANCE.GETBAL('ABCNO2TRUSTDEMO','2026','680','CONTRAYTD',0);</div></div>
+<div class="nav"><a href="general-journal.html"><small>&larr; Previous</small><b>General journal</b></a><a class="nx" href="../jnl-contra.html"><small>Back to &rarr;</small><b>Contra accounts</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

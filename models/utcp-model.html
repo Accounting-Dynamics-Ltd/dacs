@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTCP and the Tax AI Co Pilot - DACS model diagrams</title>
+<meta name="description" content="From entity figures to a calculated tax return in any country, with the Co Pilot mapping the figures to the form.">
+<link rel="stylesheet" href="../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="index.html">&larr; All models</a><span class="brand">Accounting Dynamics</span><h1>UTCP and the Tax AI Co Pilot</h1><p>From entity figures to a calculated tax return in any country, with the Co Pilot mapping the figures to the form.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <a href="index.html"><b>Model diagrams</b></a> &middot; Guide: <a href="../services/utcp/index.html"><b>UTCP - Universal Tax Calculator Processor</b></a></p></div>
+<div class="card"><h2>From figures to a return</h2><div class="dg"><div class="node t6"><b>Entity figures</b><small>DACS trial balances</small><span>The model's balances for the year.</span></div><div class="down"><em>mapped by the Tax AI Co Pilot</em></div><div class="flow"><div class="node t2"><b>Load the form items</b><small>map.loadformitems</small><span>The lines of the form.</span></div><div class="rt">&#10140;</div><div class="node t2"><b>Map</b><small>map.copyfrom</small><span>Figures copied to their lines.</span></div><div class="rt">&#10140;</div><div class="node t2"><b>Check</b><small>taxaicopilot.check / checkreport / stopunmapped</small><span>Unmapped figures reported or stopped.</span></div></div><div class="down"><em>into UTCP</em></div><div class="flow"><div class="node t1"><b>Entity data</b><small>taxform.setentitydata / importentityform</small><span>The figures enter the form.</span></div><div class="rt">&#10140;</div><div class="node t1"><b>Calculate</b><small>taxform.calculate, taxform.bandtax</small><span>Rates, bands and formulas of the jurisdiction.</span></div></div><div class="down"></div><div class="node t4"><b>The return</b><span>Calculated, checked and saved - Swedish returns among the examples.</span></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="taxform.importentityform();
+taxform.setentitydata(&#x27;AE1&#x27;,68000);
+taxform.calculate();"><button class="copy" type="button">Copy</button>taxform.importentityform();
+taxform.setentitydata('AE1',68000);
+taxform.calculate();</div></div>
+<div class="nav"><a href="nz-pie-model.html"><small>&larr; Previous model</small><b>PIE and dividend parts</b></a><a class="nx" href="index.html"><small>Back to &rarr;</small><b>Model diagrams</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

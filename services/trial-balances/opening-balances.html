@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Opening balances - Trial balances - DACS services guide</title>
 <meta name="description" content="Add an account and set its opening balance or any other figure.">
-<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="stylesheet" href="../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -20,15 +20,73 @@ TRIALBALANCE.ADD('ABCNO2TRUSTDEMO','2026','500','Trust Capital');
 TRIALBALANCE.GET('500');
 TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','500','OB','-1000');</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Repeat for TRIALBALANCEYTD and TAX, then save all.</p><div class="code" data-code="TRIALBALANCE.SAVE(&#x27;ALL&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.SAVE('ALL');</div></div></div></div>
 <div class="card note"><h2>Good to know</h2><ul><li>Opening capital in reports is the sum of the opening balances of the capital accounts, from CASH and from TAX separately.</li></ul></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.LOAD(&#x27;CASH&#x27;,&#x27;SETFOCUS&#x27;);
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="TRIALBALANCE.LOAD(&#x27;CASH&#x27;,&#x27;SETFOCUS&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.LOAD('CASH','SETFOCUS');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Opening Capital</h3><p>From the DACS script &ldquo;Opening Capital&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+TRIALBALANCE.LOAD(&#x27;CASH&#x27;,&#x27;SETFOCUS&#x27;);
 TRIALBALANCE.ADD(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;500&#x27;,&#x27;Trust Capital&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;685&#x27;,&#x27;Bank Term Deposit&#x27;);
+TRIALBALANCE.GET(&#x27;685&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;685&#x27;,&#x27;OB&#x27;,&#x27;0&#x27;);
 TRIALBALANCE.GET(&#x27;500&#x27;);
 TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;500&#x27;,&#x27;OB&#x27;,&#x27;-1000&#x27;);
-TRIALBALANCE.SAVE(&#x27;ALL&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.LOAD('CASH','SETFOCUS');
+TRIALBALANCE.GET(&#x27;680&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;680&#x27;,&#x27;OB&#x27;,&#x27;1000&#x27;);
+TRIALBALANCE.LOAD(&#x27;TRIALBALANCEYTD&#x27;,&#x27;SETFOCUS&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;500&#x27;,&#x27;Trust Capital&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;685&#x27;,&#x27;Bank Term Deposit&#x27;);
+TRIALBALANCE.GET(&#x27;685&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;685&#x27;,&#x27;OB&#x27;,&#x27;0&#x27;);
+TRIALBALANCE.GET(&#x27;500&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;500&#x27;,&#x27;OB&#x27;,&#x27;-1000&#x27;);
+TRIALBALANCE.GET(&#x27;680&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;680&#x27;,&#x27;OB&#x27;,&#x27;1000&#x27;);
+TRIALBALANCE.LOAD(&#x27;TAX&#x27;,&#x27;SETFOCUS&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;500&#x27;,&#x27;Trust Capital&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;685&#x27;,&#x27;Bank Term Deposit&#x27;);
+TRIALBALANCE.GET(&#x27;685&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;685&#x27;,&#x27;OB&#x27;,&#x27;0&#x27;);
+TRIALBALANCE.GET(&#x27;500&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;500&#x27;,&#x27;OB&#x27;,&#x27;-1000&#x27;);
+TRIALBALANCE.GET(&#x27;680&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;680&#x27;,&#x27;OB&#x27;,&#x27;1000&#x27;);
+TRIALBALANCE.SAVE(&#x27;ALL&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LAYOUT&#x27;,&#x27;CASHTAX&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;AUDIT&#x27;,&#x27;OFF&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;,&#x27;REPORT&#x27;,&#x27;Trial Balance Report - Opening Capital Test.&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+<mark>TRIALBALANCE.LOAD('CASH','SETFOCUS');</mark>
 TRIALBALANCE.ADD('ABCNO2TRUSTDEMO','2026','500','Trust Capital');
+TRIALBALANCE.ADD('ABCNO2TRUSTDEMO','2026','685','Bank Term Deposit');
+TRIALBALANCE.GET('685');
+TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','685','OB','0');
 TRIALBALANCE.GET('500');
 TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','500','OB','-1000');
-TRIALBALANCE.SAVE('ALL');</div></div>
+TRIALBALANCE.GET('680');
+TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','680','OB','1000');
+TRIALBALANCE.LOAD('TRIALBALANCEYTD','SETFOCUS');
+TRIALBALANCE.ADD('ABCNO2TRUSTDEMO','2026','500','Trust Capital');
+TRIALBALANCE.ADD('ABCNO2TRUSTDEMO','2026','685','Bank Term Deposit');
+TRIALBALANCE.GET('685');
+TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','685','OB','0');
+TRIALBALANCE.GET('500');
+TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','500','OB','-1000');
+TRIALBALANCE.GET('680');
+TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','680','OB','1000');
+TRIALBALANCE.LOAD('TAX','SETFOCUS');
+TRIALBALANCE.ADD('ABCNO2TRUSTDEMO','2026','500','Trust Capital');
+TRIALBALANCE.ADD('ABCNO2TRUSTDEMO','2026','685','Bank Term Deposit');
+TRIALBALANCE.GET('685');
+TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','685','OB','0');
+TRIALBALANCE.GET('500');
+TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','500','OB','-1000');
+TRIALBALANCE.GET('680');
+TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','680','OB','1000');
+TRIALBALANCE.SAVE('ALL');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO2TRUSTDEMO','2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('LAYOUT','CASHTAX');
+TRIALBALANCE.CONSOLIDATED.REPORT('AUDIT','OFF');
+TRIALBALANCE.CONSOLIDATED.REPORT('TITLE','REPORT','Trial Balance Report - Opening Capital Test.');</div></div>
 <div class="nav"><a href="choose-a-trial-balance.html"><small>&larr; Previous</small><b>Choose a trial balance</b></a><a class="nx" href="read-a-balance.html"><small>Next &rarr;</small><b>Read a balance</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>

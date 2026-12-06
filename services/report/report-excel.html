@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Excel output - DACS services guide</title>
 <meta name="description" content="A finished workbook: widths, wrapping and the A4 page set for you, saved and viewed without help.">
-<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="stylesheet" href="../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -14,15 +14,83 @@
 <div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>The entity report</b></a></p><p class="intro">The report prints into Excel from the row and column you give. When it finishes, each column is set to the width of its widest counted cell, long descriptions are wrapped, and with a page chosen, the sheet is set to A4 and long paragraph text is merged and wrapped to the printable width.</p><p>Excel can be kept hidden and free of keyboard and mouse input while the report prints, so a run can go unseen; the saved workbook can then be opened for viewing.</p></div>
 <div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="report-excel/column-widths-and-wrapping.html"><b>&#8596; Column widths and wrapping</b><span>Rules by account, row class and column decide what counts toward a width and what wraps.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-excel/printable-page.html"><b>&#128196; Printable page</b><span>A4 portrait or landscape, with paragraphs fitted to the page.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-excel/unseen-runs.html"><b>&#128065; Unseen runs</b><span>Excel hidden while printing, and no input taken.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="report-excel/save-close-and-view.html"><b>&#128190; Save, close and view</b><span>Save over any earlier file without a prompt, close Excel, open the result.</span><i class="more">Read more &rarr;</i></a></div></div>
 <div class="card note"><h2>Good to know</h2><ul><li>The full rules are in <a href="multi-entity-report.html">Multi entity report layout</a>.</li></ul></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PAGE&#x27;,&#x27;A4L&#x27;);
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;EXCEL&#x27;,&#x27;VISIBLE&#x27;,&#x27;HIDDEN&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('EXCEL','VISIBLE','HIDDEN');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Report</h3><p>From the DACS script &ldquo;Report&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2020&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2020&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LAYOUT&#x27;,&#x27;CASHTAX&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;AUDIT&#x27;,&#x27;OFF&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PAGE&#x27;,&#x27;A4L&#x27;);
 TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;EXCEL&#x27;,&#x27;VISIBLE&#x27;,&#x27;HIDDEN&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;,&#x27;BANNER&#x27;,&#x27;ABC NO 3 COY LTD Financial Statements - Year Ended 31 March 2020 (Reconstruction)&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;SCRIPT&#x27;,&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\ABCNO3COYDEMO\\AI AUTOMATION SCRIPTS\\ABCNO3COYDEMO 2020 Report IR4 Paragraph Event.txt&#x27;);
 TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;EXCEL&#x27;,&#x27;2&#x27;,&#x27;2&#x27;);
-TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;SAVE&#x27;,&#x27;&lt;file&gt;.xlsx&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;SAVE&#x27;,&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\ABCNO3COYDEMO\\FINANCIAL REPORTS 2020\\ABC NO 3 COY LTD 2020 Financial Statements Reconstruction.xlsx&#x27;);
 TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;CLOSE&#x27;);
-TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;VIEW&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('PAGE','A4L');
-TRIALBALANCE.CONSOLIDATED.REPORT('EXCEL','VISIBLE','HIDDEN');
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;VIEW&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2020');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO3COYDEMO','2020');
+TRIALBALANCE.CONSOLIDATED.REPORT('LAYOUT','CASHTAX');
+TRIALBALANCE.CONSOLIDATED.REPORT('AUDIT','OFF');
+TRIALBALANCE.CONSOLIDATED.REPORT('PAGE','A4L');
+<mark>TRIALBALANCE.CONSOLIDATED.REPORT('EXCEL','VISIBLE','HIDDEN');</mark>
+TRIALBALANCE.CONSOLIDATED.REPORT('TITLE','BANNER','ABC NO 3 COY LTD Financial Statements - Year Ended 31 March 2020 (Reconstruction)');
+TRIALBALANCE.CONSOLIDATED.REPORT('SCRIPT','&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\ABCNO3COYDEMO\\AI AUTOMATION SCRIPTS\\ABCNO3COYDEMO 2020 Report IR4 Paragraph Event.txt');
 TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','TRIALBALANCE','EXCEL','2','2');
-TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','SAVE','&lt;file&gt;.xlsx');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','SAVE','&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\ABCNO3COYDEMO\\FINANCIAL REPORTS 2020\\ABC NO 3 COY LTD 2020 Financial Statements Reconstruction.xlsx');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','CLOSE');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','VIEW');</div><h3>Report</h3><p>From the DACS script &ldquo;Report&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2020&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2020&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LAYOUT&#x27;,&#x27;CASHTAX&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;AUDIT&#x27;,&#x27;OFF&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PAGE&#x27;,&#x27;A4L&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;EXCEL&#x27;,&#x27;VISIBLE&#x27;,&#x27;HIDDEN&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;,&#x27;BANNER&#x27;,&#x27;ABC NO 2 TRUST Financial Statements - Year Ended 31 March 2020 (Reconstruction)&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;SCRIPT&#x27;,&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\ABCNO2TRUSTDEMO\\AI AUTOMATION SCRIPTS\\ABCNO2TRUSTDEMO 2020 Report IR3 Paragraph Event.txt&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;EXCEL&#x27;,&#x27;2&#x27;,&#x27;2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;SAVE&#x27;,&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\ABCNO2TRUSTDEMO\\FINANCIAL REPORTS 2020\\ABC NO 2 TRUST 2020 Financial Statements Reconstruction.xlsx&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;CLOSE&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;VIEW&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2020');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO2TRUSTDEMO','2020');
+TRIALBALANCE.CONSOLIDATED.REPORT('LAYOUT','CASHTAX');
+TRIALBALANCE.CONSOLIDATED.REPORT('AUDIT','OFF');
+TRIALBALANCE.CONSOLIDATED.REPORT('PAGE','A4L');
+<mark>TRIALBALANCE.CONSOLIDATED.REPORT('EXCEL','VISIBLE','HIDDEN');</mark>
+TRIALBALANCE.CONSOLIDATED.REPORT('TITLE','BANNER','ABC NO 2 TRUST Financial Statements - Year Ended 31 March 2020 (Reconstruction)');
+TRIALBALANCE.CONSOLIDATED.REPORT('SCRIPT','&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\ABCNO2TRUSTDEMO\\AI AUTOMATION SCRIPTS\\ABCNO2TRUSTDEMO 2020 Report IR3 Paragraph Event.txt');
+TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','TRIALBALANCE','EXCEL','2','2');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','SAVE','&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\ABCNO2TRUSTDEMO\\FINANCIAL REPORTS 2020\\ABC NO 2 TRUST 2020 Financial Statements Reconstruction.xlsx');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','CLOSE');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','VIEW');</div><h3>GROUP Two Entity Report Tax Statements and Payment Schedule</h3><p>From the DACS script &ldquo;GROUP Two Entity Report Tax Statements and Payment Schedule&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2020&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2020&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2020&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LAYOUT&#x27;,&#x27;CASHTAX&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;AUDIT&#x27;,&#x27;OFF&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PAGE&#x27;,&#x27;A4L&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;EXCEL&#x27;,&#x27;VISIBLE&#x27;,&#x27;HIDDEN&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;SCRIPT&#x27;,&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\GROUP FINANCIAL REPORTS ALL YEARS\\ABCDCODIVSGROUP 2020 Tax Letter and Tax Ledger Paragraph Event.txt&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;EXCEL&#x27;,&#x27;2&#x27;,&#x27;2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;SAVE&#x27;,&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\GROUP FINANCIAL REPORTS ALL YEARS\\ABCDCODIVSGROUP 2020 ABC NO 3 COY LTD and ABC NO 2 TRUST CashTax TAXSCHEDULE.xlsx&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;CLOSE&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;VIEW&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2020');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO3COYDEMO','2020');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO2TRUSTDEMO','2020');
+TRIALBALANCE.CONSOLIDATED.REPORT('LAYOUT','CASHTAX');
+TRIALBALANCE.CONSOLIDATED.REPORT('AUDIT','OFF');
+TRIALBALANCE.CONSOLIDATED.REPORT('PAGE','A4L');
+<mark>TRIALBALANCE.CONSOLIDATED.REPORT('EXCEL','VISIBLE','HIDDEN');</mark>
+TRIALBALANCE.CONSOLIDATED.REPORT('SCRIPT','&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\GROUP FINANCIAL REPORTS ALL YEARS\\ABCDCODIVSGROUP 2020 Tax Letter and Tax Ledger Paragraph Event.txt');
+TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','TRIALBALANCE','EXCEL','2','2');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','SAVE','&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\GROUP FINANCIAL REPORTS ALL YEARS\\ABCDCODIVSGROUP 2020 ABC NO 3 COY LTD and ABC NO 2 TRUST CashTax TAXSCHEDULE.xlsx');
 TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','CLOSE');
 TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','VIEW');</div></div>
 <details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;CELL&#x27;, account, column, property, value)</code></td><td>A width or wrap rule.</td></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PAGE&#x27;,&#x27;A4L&#x27; / &#x27;A4P&#x27; / &#x27;OFF&#x27;)</code></td><td>The printable page.</td></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;EXCEL&#x27;,&#x27;VISIBLE&#x27;, &#x27;ON&#x27; / &#x27;OFF&#x27; / &#x27;HIDDEN&#x27;) / (&#x27;EXCEL&#x27;,&#x27;INTERACTIVE&#x27;,&#x27;ON&#x27; or &#x27;OFF&#x27;)</code></td><td>Excel while printing.</td></tr><tr><td><code>TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;SAVE&#x27;, file) / (&#x27;MSOFFICE&#x27;,&#x27;CLOSE&#x27;) / (&#x27;MSOFFICE&#x27;,&#x27;VIEW&#x27;[, file])</code></td><td>Save, close, view.</td></tr></table></details>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Running DACS automatically - DACS services guide</title>
 <meta name="description" content="DACS is fully automated: AI or a script drives every feature from outside, with no one at the mouse.">
-<link rel="stylesheet" href="../css/site.css?v=6">
+<link rel="stylesheet" href="../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -15,29 +15,117 @@
 <div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="automation/document-register.html"><b>&#128209; Document register</b><span>Add, find and remove the documents of an entity and year: chart setups, Excel workbooks, journals and report scripts.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="automation/run-in-order.html"><b>&#9654; Run in order</b><span>Select each document and run it, one after another, then close the window when the last one has finished.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="automation/run-when-dacs-starts.html"><b>&#9200; Run when DACS starts</b><span>Start DACS with a run script that is attached to the opening of the entity window.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="automation/this-run-only.html"><b>&#128190; This run only</b><span>Start a run for this session only, so it is not repeated the next time DACS starts.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="automation/excel-cell-scripts.html"><b>&#128209; Excel cell scripts</b><span>A registered workbook can carry its own steps in its cells. DACS finds them and runs them.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="automation/macros.html"><b>&#128221; Macros</b><span>Macro scripts can be run from the Other Documents tab, or before a document, or on a window event.</span><i class="more">Read more &rarr;</i></a></div></div>
 <div class="card"><h2>Where to find it</h2><h3>In the entity window</h3><p>The register is the document list on the Document Accounting Services tab. Each entry shows Document Exists or Document Not Found, so you can see at once whether DACS has found the file.</p><h3>Logs</h3><p>Each run writes its logs in the DACS debuglogs folder: the Excel import, each script step, each cell read and written, and the Run Document button press.</p></div>
 <div class="card note"><h2>Good to know</h2><ul><li>Start an unattended run with --session, so the run is not saved and repeated at the next start.</li><li>A document is identified by its entity, year, service and name. Registering it again updates the entry - you do not get a second copy.</li><li>The detailed steps for Excel workbooks are in <a href="excel-imports.html">Import bank statements and journals</a>.</li></ul></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="entitydocumentfolders(&#x27;DACS&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,2026,&#x27;DACSDOCUMENT&#x27;,&#x27;RUN&#x27;,&#x27;ABCNO3COYDEMO Entity Smartchart 2026 Setup.txt&#x27;,global.documentfolderentitiespath,&#x27;Build the company chart&#x27;,&#x27;DACSCRIPT&#x27;,global.documentfolderpath,&#x27;FINANCE MODELS&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;PATHDOC&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;01/04/2025&#x27;,&#x27;31/03/2026&#x27;);
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="entitydocumentfolders(&#x27;DACS&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,2026,&#x27;DACSDOCUMENT&#x27;,&#x27;RUN&#x27;,&#x27;ABCNO3COYDEMO Entity Smartchart 2026 Setup.txt&#x27;,global.documentfolderentitiespath,&#x27;Build the company chart&#x27;,&#x27;DACSCRIPT&#x27;,global.documentfolderpath,&#x27;FINANCE MODELS&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;PATHDOC&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;01/04/2025&#x27;,&#x27;31/03/2026&#x27;);
+global.appclose = 1;"><button class="copy" type="button">Copy</button>entitydocumentfolders('DACS','ABCNO3COYDEMO','ABC NO 3 COY LTD',2026,'DACSDOCUMENT','RUN','ABCNO3COYDEMO Entity Smartchart 2026 Setup.txt',global.documentfolderentitiespath,'Build the company chart','DACSCRIPT',global.documentfolderpath,'FINANCE MODELS','ABCNO3COYDEMO','PATHDOC','ABCDCODIVSGROUP','ABCDCODIVSGROUP','01/04/2025','31/03/2026');
+global.appclose = 1;</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Window Run Registered Excel Templates</h3><p>From the DACS script &ldquo;Window Run Registered Excel Templates&rdquo;, with the example entities.</p><div class="code" data-code="global.appclose = 1;
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Select the bank statement and broking journals workbook row&#x27;));
+{
+row = guidacdacsdocs.GETKEYVALUE(&#x27;EntityID,EntityYearNo,DocService,DocName&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;EXCEL&#x27;,&#x27;ABCNO3COYDEMO 2025 EXCEL TEMPLATES.xlsm&#x27;);
+if (row &gt; 0)
+{
+LISTFolderDACSEntityScripts.controlevent(row,&#x27;NEWSELECTION&#x27;);
+};
+};
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Run the document&#x27;));
+{ debug(&#x27;TASK 2 - RUN DOCUMENT&#x27;); FinancialFolder.GUI(&#x27;JOURNALS&#x27;,&#x27;ALLOFF&#x27;); OkRunDacButton.controlevent(0,&#x27;ACCEPTED&#x27;); };
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Close the DACS window when the run is complete&#x27;));
+{ debug(&#x27;TASK 3 - CLOSING THE WINDOW&#x27;); guidacsentitywindow.close(); };
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK EXPRESSION&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Continue when appclose is 1&#x27;));
+{ guidacsentitywindow.task.continue = global.appclose == 1; };"><button class="copy" type="button">Copy</button><mark>global.appclose = 1;</mark>
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Select the bank statement and broking journals workbook row'));
+{
+row = guidacdacsdocs.GETKEYVALUE('EntityID,EntityYearNo,DocService,DocName','ABCNO3COYDEMO','2025','EXCEL','ABCNO3COYDEMO 2025 EXCEL TEMPLATES.xlsm');
+if (row &gt; 0)
+{
+LISTFolderDACSEntityScripts.controlevent(row,'NEWSELECTION');
+};
+};
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Run the document'));
+{ debug('TASK 2 - RUN DOCUMENT'); FinancialFolder.GUI('JOURNALS','ALLOFF'); OkRunDacButton.controlevent(0,'ACCEPTED'); };
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Close the DACS window when the run is complete'));
+{ debug('TASK 3 - CLOSING THE WINDOW'); guidacsentitywindow.close(); };
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK EXPRESSION','','','',0,0,'Continue when appclose is 1'));
+{ guidacsentitywindow.task.continue = global.appclose == 1; };</div><h3>Window Run Journal Import Entity GUI Off</h3><p>From the DACS script &ldquo;Window Run Journal Import Entity GUI Off&rdquo;, with the example entities.</p><div class="code" data-code="entitymetadata.addlist(&#x27;ABCNO3COYDEMO&#x27;);
+entitymetadata.setitem(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
 global.appclose = 1;
-autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Select the chart setup&#x27;));
-{ row = guidacdacsdocs.GETKEYVALUE(&#x27;EntityID,EntityYearNo,DocService,DocName&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;DACSDOCUMENT&#x27;,&#x27;ABCNO3COYDEMO Entity Smartchart 2026 Setup.txt&#x27;);
-  LISTFolderDACSEntityScripts.controlevent(row,&#x27;NEWSELECTION&#x27;); };
-autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Run it&#x27;));
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Select the journals workbook row&#x27;));
+{
+row = guidacdacsdocs.GETKEYVALUE(&#x27;EntityID,EntityYearNo,DocService,DocName&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;EXCEL&#x27;,&#x27;ABCNO3COYDEMO 2025 EXCEL TEMPLATES.xlsm&#x27;);
+if (row &gt; 0)
+{
+LISTFolderDACSEntityScripts.controlevent(row,&#x27;NEWSELECTION&#x27;);
+};
+};
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Run the document&#x27;));
+{ debug(&#x27;TASK 2 - RUN DOCUMENT&#x27;); OkRunDacButton.controlevent(0,&#x27;ACCEPTED&#x27;); };
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Close the DACS window when the run is complete&#x27;));
+{ debug(&#x27;TASK 3 - CLOSING THE WINDOW&#x27;); guidacsentitywindow.close(); };
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK EXPRESSION&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Continue when appclose is 1&#x27;));
+{ guidacsentitywindow.task.continue = global.appclose == 1; };"><button class="copy" type="button">Copy</button>entitymetadata.addlist('ABCNO3COYDEMO');
+entitymetadata.setitem('GUI','ALLOFF');
+<mark>global.appclose = 1;</mark>
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Select the journals workbook row'));
+{
+row = guidacdacsdocs.GETKEYVALUE('EntityID,EntityYearNo,DocService,DocName','ABCNO3COYDEMO','2025','EXCEL','ABCNO3COYDEMO 2025 EXCEL TEMPLATES.xlsm');
+if (row &gt; 0)
+{
+LISTFolderDACSEntityScripts.controlevent(row,'NEWSELECTION');
+};
+};
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Run the document'));
+{ debug('TASK 2 - RUN DOCUMENT'); OkRunDacButton.controlevent(0,'ACCEPTED'); };
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Close the DACS window when the run is complete'));
+{ debug('TASK 3 - CLOSING THE WINDOW'); guidacsentitywindow.close(); };
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK EXPRESSION','','','',0,0,'Continue when appclose is 1'));
+{ guidacsentitywindow.task.continue = global.appclose == 1; };</div><h3>Window Run Journal Import Tax Posting On</h3><p>From the DACS script &ldquo;Window Run Journal Import Tax Posting On&rdquo;, with the example entities.</p><div class="code" data-code="entitymetadata.addlist(&#x27;ABCNO3COYDEMO&#x27;);
+entitymetadata.setitem(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+global.appclose = 1;
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Open the entity and switch the TAX trial balance pass on&#x27;));
+{
+FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2025&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 3 COY LTD&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2025&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;YES&#x27;);
+};
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Select the journals workbook row&#x27;));
+{
+row = guidacdacsdocs.GETKEYVALUE(&#x27;EntityID,EntityYearNo,DocService,DocName&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;EXCEL&#x27;,&#x27;ABCNO3COYDEMO 2025 EXCEL TEMPLATES.xlsm&#x27;);
+if (row &gt; 0)
+{
+LISTFolderDACSEntityScripts.controlevent(row,&#x27;NEWSELECTION&#x27;);
+};
+};
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Run the document&#x27;));
 { OkRunDacButton.controlevent(0,&#x27;ACCEPTED&#x27;); };
-autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Close the window&#x27;));
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Close the DACS window when the run is complete&#x27;));
 { guidacsentitywindow.close(); };
 autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK EXPRESSION&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Continue when appclose is 1&#x27;));
-{ guidacsentitywindow.task.continue = global.appclose == 1; };"><button class="copy" type="button">Copy</button>entitydocumentfolders('DACS','ABCNO3COYDEMO','ABC NO 3 COY LTD',2026,'DACSDOCUMENT','RUN','ABCNO3COYDEMO Entity Smartchart 2026 Setup.txt',global.documentfolderentitiespath,'Build the company chart','DACSCRIPT',global.documentfolderpath,'FINANCE MODELS','ABCNO3COYDEMO','PATHDOC','ABCDCODIVSGROUP','ABCDCODIVSGROUP','01/04/2025','31/03/2026');
-global.appclose = 1;
-autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Select the chart setup'));
-{ row = guidacdacsdocs.GETKEYVALUE('EntityID,EntityYearNo,DocService,DocName','ABCNO3COYDEMO','2026','DACSDOCUMENT','ABCNO3COYDEMO Entity Smartchart 2026 Setup.txt');
-  LISTFolderDACSEntityScripts.controlevent(row,'NEWSELECTION'); };
-autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Run it'));
+{ guidacsentitywindow.task.continue = global.appclose == 1; };"><button class="copy" type="button">Copy</button>entitymetadata.addlist('ABCNO3COYDEMO');
+entitymetadata.setitem('GUI','ALLOFF');
+<mark>global.appclose = 1;</mark>
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Open the entity and switch the TAX trial balance pass on'));
+{
+FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABCNO3COYDEMO','ABCDCODIVSGROUP','2025');
+AUTOJOURNAL.ENTITY('ABC NO 3 COY LTD');
+AUTOJOURNAL.YEARNO('2025');
+AUTOJOURNAL.TAXPOSTING('YES');
+};
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Select the journals workbook row'));
+{
+row = guidacdacsdocs.GETKEYVALUE('EntityID,EntityYearNo,DocService,DocName','ABCNO3COYDEMO','2025','EXCEL','ABCNO3COYDEMO 2025 EXCEL TEMPLATES.xlsm');
+if (row &gt; 0)
+{
+LISTFolderDACSEntityScripts.controlevent(row,'NEWSELECTION');
+};
+};
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Run the document'));
 { OkRunDacButton.controlevent(0,'ACCEPTED'); };
-autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Close the window'));
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Close the DACS window when the run is complete'));
 { guidacsentitywindow.close(); };
 autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK EXPRESSION','','','',0,0,'Continue when appclose is 1'));
 { guidacsentitywindow.task.continue = global.appclose == 1; };</div></div>
 <details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>entitydocumentfolders(&#x27;DACS&#x27;, id, name, year, service, action, document name, ...)</code></td><td>Adds or updates a document in the register (19 values; see the Excel import guide).</td></tr><tr><td><code>guidacdacsdocs.GETKEYVALUE(&#x27;EntityID,EntityYearNo,DocService,DocName&#x27;, ...)</code></td><td>Finds a document&#x27;s row; 0 when it is not registered.</td></tr><tr><td><code>guidacdacsdocs.LISTREMOVEAT(row)</code></td><td>Removes a document from the register.</td></tr><tr><td><code>autotask(taskevents(...)) { ... };</code></td><td>A step that runs once the entity window is open.</td></tr><tr><td><code>guidacsentitywindow.close()</code></td><td>Closes the entity window at the end.</td></tr><tr><td><code>DACSFEMMODEL.exe --session --macroevent DACSFEMWINDOW ClaAppCommandEqu:WindowbeforeEvents &quot;&lt;run script&gt;&quot;</code></td><td>Starts DACS and runs the script when the entity window opens.</td></tr><tr><td><code>--ENTITIESPATH &quot;&lt;group&gt;\FinancialEntities&quot;</code></td><td>Starts DACS with the entities list of a group.</td></tr><tr><td><code>--audit</code></td><td>Runs the audit macros in this run.</td></tr></table></details>
-<div class="nav"><a href="add-ins.html"><small>&larr; Previous</small><b>Plug and play add-ins</b></a><a class="nx" href="smartchart/index.html"><small>Next &rarr;</small><b>The smart chart</b></a></div>
+<div class="nav"><a href="add-ins.html"><small>&larr; Previous</small><b>Plug and play add-ins</b></a><a class="nx" href="entities.html"><small>Next &rarr;</small><b>Financial entities and groups</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
 <script>

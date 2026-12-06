@@ -4,3 +4,6 @@ preview/
 features.py
 __pycache__/
 details.py
+models.py
+audit/
+realexamples.py

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report formatting layers - DACS model diagrams</title>
+<meta name="description" content="Where the look of each report row comes from: the account&#x27;s own style in the chart, the report&#x27;s default styles, styles set at run time, and paragraphs.">
+<link rel="stylesheet" href="../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="index.html">&larr; All models</a><span class="brand">Accounting Dynamics</span><h1>Report formatting layers</h1><p>Where the look of each report row comes from: the account's own style in the chart, the report's default styles, styles set at run time, and paragraphs.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <a href="index.html"><b>Model diagrams</b></a> &middot; Guide: <a href="../services/report/formatting/index.html"><b>Report formatting</b></a></p></div>
+<div class="card"><h2>Layers, from the chart to the page</h2><div class="dg"><div class="node t1"><span class="tag">LAYER 1</span><b>Account styles</b><small>SMARTCHART.ACCOUNT.FONT.NAME / SIZE / BOLD / UNDERLINE / DEBIT / CREDIT / PICTURE</small><span>Each account's own font, colours for debit and credit, and number picture - kept in the smart chart.</span></div><div class="down"></div><div class="node t2"><span class="tag">LAYER 2</span><b>Report row styles</b><small>REPORT('STYLE', ...)</small><span>The default look of the report's own rows: totals, headings, sections.</span></div><div class="down"></div><div class="node t3"><span class="tag">LAYER 3</span><b>Run time styles</b><small>REPORT('FIELDSTYLES' / 'FIELDFONT', ...)</small><span>Set for one run without changing the chart.</span></div><div class="down"></div><div class="node t4"><span class="tag">LAYER 4</span><b>Paragraphs and tables</b><small>paragraphs.excel.addparagraph / addfragment</small><span>Text placed at a row and column, each fragment with its own font, size and colour.</span></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;680&#x27;);
+SMARTCHART.ACCOUNT.FONT.BOLD(&#x27;1&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;,&#x27;REPORT&#x27;,&#x27;Trial Balance Report&#x27;);"><button class="copy" type="button">Copy</button>SMARTCHART.SETPROPERTY('GET','680');
+SMARTCHART.ACCOUNT.FONT.BOLD('1');
+TRIALBALANCE.CONSOLIDATED.REPORT('TITLE','REPORT','Trial Balance Report');</div></div>
+<div class="nav"><a href="trial-balance-model.html"><small>&larr; Previous model</small><b>The trial balances of an entity</b></a><a class="nx" href="entity-report-model.html"><small>Next model &rarr;</small><b>The entity report</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

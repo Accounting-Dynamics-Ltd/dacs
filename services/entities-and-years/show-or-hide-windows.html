@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Show or hide windows - Entities and years - DACS services guide</title>
 <meta name="description" content="Show the posting options, posting progress, messages and import progress windows while you watch, or hide them all for an unattended run.">
-<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="stylesheet" href="../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -16,13 +16,41 @@
 entitymetadata.setitem(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);"><button class="copy" type="button">Copy</button>entitymetadata.addlist('ABCNO2TRUSTDEMO');
 entitymetadata.setitem('GUI','ALLOFF');</div></div></div></div>
 <div class="card note"><h2>Good to know</h2><ul><li>The settings are ALLON, ALLOFF, TBOPTIONS, TRANSPROGRESS, MESSAGES and EXCHANGEIMPORT.</li><li>FINANCIALFOLDER.COMMANDS works after FINANCIALFOLDER.OPEN; entitymetadata works before it.</li></ul></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
-FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;EXCHANGEIMPORT&#x27;);
-entitymetadata.addlist(&#x27;ABCNO2TRUSTDEMO&#x27;);
-entitymetadata.setitem(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
-FINANCIALFOLDER.COMMANDS('GUI','EXCHANGEIMPORT');
-entitymetadata.addlist('ABCNO2TRUSTDEMO');
-entitymetadata.setitem('GUI','ALLOFF');</div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="entitymetadata.addlist(&#x27;ABCNO2TRUSTDEMO&#x27;);
+entitymetadata.setitem(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);"><button class="copy" type="button">Copy</button>entitymetadata.addlist('ABCNO2TRUSTDEMO');
+entitymetadata.setitem('GUI','ALLOFF');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Window Run Journal Import Entity GUI Off</h3><p>From the DACS script &ldquo;Window Run Journal Import Entity GUI Off&rdquo;, with the example entities.</p><div class="code" data-code="entitymetadata.addlist(&#x27;ABCNO3COYDEMO&#x27;);
+entitymetadata.setitem(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+global.appclose = 1;
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Select the journals workbook row&#x27;));
+{
+row = guidacdacsdocs.GETKEYVALUE(&#x27;EntityID,EntityYearNo,DocService,DocName&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;EXCEL&#x27;,&#x27;ABCNO3COYDEMO 2025 EXCEL TEMPLATES.xlsm&#x27;);
+if (row &gt; 0)
+{
+LISTFolderDACSEntityScripts.controlevent(row,&#x27;NEWSELECTION&#x27;);
+};
+};
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Run the document&#x27;));
+{ debug(&#x27;TASK 2 - RUN DOCUMENT&#x27;); OkRunDacButton.controlevent(0,&#x27;ACCEPTED&#x27;); };
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Close the DACS window when the run is complete&#x27;));
+{ debug(&#x27;TASK 3 - CLOSING THE WINDOW&#x27;); guidacsentitywindow.close(); };
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK EXPRESSION&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Continue when appclose is 1&#x27;));
+{ guidacsentitywindow.task.continue = global.appclose == 1; };"><button class="copy" type="button">Copy</button>entitymetadata.addlist('ABCNO3COYDEMO');
+<mark>entitymetadata.setitem('GUI','ALLOFF');</mark>
+global.appclose = 1;
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Select the journals workbook row'));
+{
+row = guidacdacsdocs.GETKEYVALUE('EntityID,EntityYearNo,DocService,DocName','ABCNO3COYDEMO','2025','EXCEL','ABCNO3COYDEMO 2025 EXCEL TEMPLATES.xlsm');
+if (row &gt; 0)
+{
+LISTFolderDACSEntityScripts.controlevent(row,'NEWSELECTION');
+};
+};
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Run the document'));
+{ debug('TASK 2 - RUN DOCUMENT'); OkRunDacButton.controlevent(0,'ACCEPTED'); };
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Close the DACS window when the run is complete'));
+{ debug('TASK 3 - CLOSING THE WINDOW'); guidacsentitywindow.close(); };
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK EXPRESSION','','','',0,0,'Continue when appclose is 1'));
+{ guidacsentitywindow.task.continue = global.appclose == 1; };</div></div>
 <div class="nav"><a href="choose-the-entities-list.html"><small>&larr; Previous</small><b>Choose the entities list</b></a><a class="nx" href="../entities-and-years.html"><small>Back to &rarr;</small><b>Entities and years</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>

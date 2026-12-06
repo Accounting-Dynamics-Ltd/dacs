@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dividend parts - Net reposting - DACS services guide</title>
+<meta name="description" content="Trigger a posting of their own.">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../jnl-net-reposting.html">&larr; Net reposting</a><span class="brand">Accounting Dynamics</span><h1>Dividend parts</h1><p>Trigger a posting of their own.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../jnl-net-reposting.html"><b>Net reposting</b></a></p><p class="intro">A dividend or PIE Financial Transaction Item posts when any of its parts differs from what was posted, even when its amount is unchanged or zero - a zero amount dividend journal can carry imputation credit, RWT and gross figures for the TAX trial balance only.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Correct an imputation credit.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 2 TRUST&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;GENERALEXPENSE&#x27;,&#x27;General expense&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.LOAD();
+found = AUTOJOURNAL.FINDTRANS(&#x27;Accountcode,Description&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEIMPCRDividend&#x27;,&#x27;62.87&#x27;);
+AUTOJOURNAL.UPDATE();
+AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC NO 2 TRUST');
+AUTOJOURNAL.YEARNO('2026');
+AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','BNKCASHANZ','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('GENERALEXPENSE','General expense','680');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.LOAD();
+found = AUTOJOURNAL.FINDTRANS('Accountcode,Description');
+AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend','62.87');
+AUTOJOURNAL.UPDATE();
+AUTOJOURNAL.PROCESS();</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="AUTOJOURNAL.TRANSITEM(&#x27;PIEIMPCRDividend&#x27;,&#x27;62.87&#x27;);"><button class="copy" type="button">Copy</button>AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend','62.87');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>ARG PIE Post</h3><p>From the DACS script &ldquo;ARG PIE Post&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 2 TRUST&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;PIEDIVIDEND&#x27;,&#x27;Argosy PIE dividend&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;YES&#x27;);
+staged = AUTOJOURNAL.LOAD();
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,trnaccount);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,trndesc);
+found = AUTOJOURNAL.FINDTRANS(&#x27;Accountcode,Description&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,trndate);
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,trnaccount);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,trndesc);
+AUTOJOURNAL.TRANSITEM(&#x27;YearNo&#x27;,&#x27;2026&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGrossNet&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,trnimputed);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDIvExcluded&#x27;,trnexcluded);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEIMPCRDividend&#x27;,trnimpcr);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,trnnotes);
+wasamt = AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,trndate);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGrossNet&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,trnimputed);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDIvExcluded&#x27;,trnexcluded);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEIMPCRDividend&#x27;,trnimpcr);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,trnnotes);
+AUTOJOURNAL.UPDATE();
+nowamt  = AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC NO 2 TRUST');
+AUTOJOURNAL.YEARNO('2026');
+AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','BNKCASHANZ','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('PIEDIVIDEND','Argosy PIE dividend','680');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('YES');
+staged = AUTOJOURNAL.LOAD();
+AUTOJOURNAL.TRANSITEM('Accountcode',trnaccount);
+AUTOJOURNAL.TRANSITEM('Description',trndesc);
+found = AUTOJOURNAL.FINDTRANS('Accountcode,Description');
+AUTOJOURNAL.TRANSITEM('Date',trndate);
+AUTOJOURNAL.TRANSITEM('Accountcode',trnaccount);
+AUTOJOURNAL.TRANSITEM('Description',trndesc);
+AUTOJOURNAL.TRANSITEM('YearNo','2026');
+AUTOJOURNAL.TRANSITEM('GrossAmount',trngross);
+AUTOJOURNAL.TRANSITEM('PIEDivGross',trngross);
+AUTOJOURNAL.TRANSITEM('PIEDivGrossNet',trngross);
+AUTOJOURNAL.TRANSITEM('PIEDivImputed',trnimputed);
+AUTOJOURNAL.TRANSITEM('PIEDIvExcluded',trnexcluded);
+<mark>AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend',trnimpcr);</mark>
+AUTOJOURNAL.TRANSITEM('TransactionNotes',trnnotes);
+wasamt = AUTOJOURNAL.TRANSITEM('GrossAmount');
+AUTOJOURNAL.TRANSITEM('Date',trndate);
+AUTOJOURNAL.TRANSITEM('GrossAmount',trngross);
+AUTOJOURNAL.TRANSITEM('PIEDivGross',trngross);
+AUTOJOURNAL.TRANSITEM('PIEDivGrossNet',trngross);
+AUTOJOURNAL.TRANSITEM('PIEDivImputed',trnimputed);
+AUTOJOURNAL.TRANSITEM('PIEDIvExcluded',trnexcluded);
+<mark>AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend',trnimpcr);</mark>
+AUTOJOURNAL.TRANSITEM('TransactionNotes',trnnotes);
+AUTOJOURNAL.UPDATE();
+nowamt  = AUTOJOURNAL.TRANSITEM('GrossAmount');</div></div>
+<div class="nav"><a href="unchanged-financial-transaction-items.html"><small>&larr; Previous</small><b>Unchanged Financial Transaction Items</b></a><a class="nx" href="../jnl-net-reposting.html"><small>Back to &rarr;</small><b>Net reposting</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

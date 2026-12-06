@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Made automatically - Entity folders and finance models - DACS services guide</title>
+<meta name="description" content="Folders built when the entity is registered or a year is added.">
+<link rel="stylesheet" href="../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../entity-folders.html">&larr; Entity folders and finance models</a><span class="brand">Accounting Dynamics</span><h1>Made automatically</h1><p>Folders built when the entity is registered or a year is added.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../entity-folders.html"><b>Entity folders and finance models</b></a></p><p class="intro">The folder of an entity and year is built from the data folder, ENTITYDATA, the group, the entity, and FINANCE MODELS with the year added. It is made when the entity is registered or a new year is created, and recorded in the entity dictionary as the entity's path.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Register; the folders follow.</p><div class="code" data-code="FINANCIALFOLDER.CREATEENTITY(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;,&#x27;ABCDCODIVSGROUP&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.CREATEENTITY('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026','ABCDCODIVSGROUP');</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.CREATEENTITY(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;,&#x27;ABCDCODIVSGROUP&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.CREATEENTITY('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026','ABCDCODIVSGROUP');</div></div>
+<div class="nav"><a href="../entity-folders.html"><small>&larr; Back to</small><b>Entity folders and finance models</b></a><a class="nx" href="one-file-per-part.html"><small>Next &rarr;</small><b>One file per part</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

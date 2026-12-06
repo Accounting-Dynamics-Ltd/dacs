@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control totals worked out - Automatic journals - DACS services guide</title>
+<meta name="description" content="Debit and credit totals derived from the staged Financial Transaction Items.">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../auto-journals.html">&larr; Automatic journals</a><span class="brand">Accounting Dynamics</span><h1>Control totals worked out</h1><p>Debit and credit totals derived from the staged Financial Transaction Items.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../auto-journals.html"><b>Automatic journals</b></a></p><p class="intro">An import states the totals of its source document. An automatic journal has its Financial Transaction Items in hand, so it works out the same two totals itself: positive amounts are debits, negative credits.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Post; the page holds the totals.</p><div class="code" data-code="AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>AUTOJOURNAL.PROCESS();</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>AUTOJOURNAL.PROCESS();</div></div>
+<div class="nav"><a href="five-stages.html"><small>&larr; Previous</small><b>Five stages</b></a><a class="nx" href="../auto-journals.html"><small>Back to &rarr;</small><b>Automatic journals</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errors and unattended runs - DACS model diagrams</title>
+<meta name="description" content="How each verb reports a failure, how the failure is raised to the program, and how an unattended run closes down cleanly.">
+<link rel="stylesheet" href="../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="index.html">&larr; All models</a><span class="brand">Accounting Dynamics</span><h1>Errors and unattended runs</h1><p>How each verb reports a failure, how the failure is raised to the program, and how an unattended run closes down cleanly.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <a href="index.html"><b>Model diagrams</b></a> &middot; Guide: <a href="../services/dynadata/dd-errors.html"><b>Stop on error and clean close</b></a></p></div>
+<div class="card"><h2>Each verb has a failure rule</h2><div class="dg"><div class="row3"><div class="node t5"><b>Fails on 0</b><small>addtable, addkey, adddbfield, closetable, sqldisconnect, closeview, table</small><span>They answer a row, a count or an object - 0 means not done.</span></div><div class="node t5"><b>Fails on any error code</b><small>createtable, opentable, sqlconnect, sqlexec, addview, openview</small><span>They answer an error code - anything but 0 is a failure.</span></div><div class="node t5"><b>Fails below 0</b><small>sqlquery, viewload, tableload</small><span>They answer the rows loaded - below 0 is a failure.</span></div></div><p>tables and log never fail.</p></div></div>
+<div class="card"><h2>When a verb fails</h2><div class="dg"><div class="node t5"><b>Recorded and logged</b><span>The verb, its first value and its answer.</span></div><div class="down"><em>raised to the program</em></div><div class="node t6"><b>Run error event</b><span>Sent to every part of the program that listens for it.</span></div><div class="down"><em>in an unattended run</em></div><div class="node t1"><b>Orderly close</b><small>CLOSE</small><span>Views closed first - they use the tables - then tables, then SQL connections disconnected, then the log written.</span></div><div class="down"></div><div class="node t6"><b>The run stops</b><span>With a failure status, so the scheduler knows.</span></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="r = dynadict.opentable(&#x27;CUSTOMER&#x27;);
+dynadict.log(&#x27;opened customer &#x27; .. r);"><button class="copy" type="button">Copy</button>r = dynadict.opentable('CUSTOMER');
+dynadict.log('opened customer ' .. r);</div></div>
+<div class="nav"><a href="dd-structures-model.html"><small>&larr; Previous model</small><b>Named structures</b></a><a class="nx" href="dd-drivers-model.html"><small>Next model &rarr;</small><b>Databases reached</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

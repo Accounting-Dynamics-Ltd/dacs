@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entities and years - DACS services guide</title>
 <meta name="description" content="Create an entity, open it for a year, move to the next year and choose which windows show while it works.">
-<link rel="stylesheet" href="../css/site.css?v=6">
+<link rel="stylesheet" href="../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -15,11 +15,89 @@
 <div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="entities-and-years/create-an-entity.html"><b>&#10133; Create an entity</b><span>Give the entity its code, name, group and year. DACS creates its folders.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="entities-and-years/open-an-entity-for-a-year.html"><b>&#128194; Open an entity for a year</b><span>Loads the entity's data for that year, and its own property lists the first time it opens in a session.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="entities-and-years/open-several-entities.html"><b>&#128101; Open several entities</b><span>Open all the entities from a year, or move the focus from one open entity to another.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="entities-and-years/move-to-the-next-year.html"><b>&#128197; Move to the next year</b><span>Carry the balances forward into the next financial year: the default, CASH and TAX trial balances.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="entities-and-years/choose-the-entities-list.html"><b>&#128203; Choose the entities list</b><span>Switch to the entities list of another group, or back to the default list.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="entities-and-years/show-or-hide-windows.html"><b>&#128065; Show or hide windows</b><span>Show the posting options, posting progress, messages and import progress windows while you watch, or hide them all for an unattended run.</span><i class="more">Read more &rarr;</i></a></div></div>
 <div class="card"><h2>Where to find it</h2><h3>Where the files are</h3><p>Each entity has a folder for each year, FINANCE MODELS &lt;year&gt;, holding its chart, journals and trial balances. Generated reports go to FINANCIAL REPORTS &lt;year&gt; and source documents to FINANCIAL DOCUMENTS. Group reports go to GROUP FINANCIAL REPORTS ALL YEARS.</p><h3>How data is kept</h3><p>Every table is saved as both XML and TPS, so the results can be read and checked in any XML viewer.</p></div>
 <div class="card note"><h2>Good to know</h2><ul><li>Preferences for an entity can be set before it is opened, under entitymetadata. They apply when the entity opens.</li><li>The window settings ALLON, ALLOFF, TBOPTIONS, TRANSPROGRESS, MESSAGES and EXCHANGEIMPORT can be used one at a time or together.</li><li>Year exchange carries forward the default, CASH and TAX trial balances. The tax return as filed (TAXFILED) is not carried forward.</li></ul></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.CREATEENTITY(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;,&#x27;ABCDCODIVSGROUP&#x27;);
-FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
-FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.CREATEENTITY('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026','ABCDCODIVSGROUP');
-FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
-FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');</div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="FINANCIALFOLDER.CREATEENTITY(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;,&#x27;ABCDCODIVSGROUP&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.CREATEENTITY('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026','ABCDCODIVSGROUP');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Window Run Journal Import Entity GUI Off</h3><p>From the DACS script &ldquo;Window Run Journal Import Entity GUI Off&rdquo;, with the example entities.</p><div class="code" data-code="entitymetadata.addlist(&#x27;ABCNO3COYDEMO&#x27;);
+entitymetadata.setitem(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+global.appclose = 1;
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Select the journals workbook row&#x27;));
+{
+row = guidacdacsdocs.GETKEYVALUE(&#x27;EntityID,EntityYearNo,DocService,DocName&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;EXCEL&#x27;,&#x27;ABCNO3COYDEMO 2025 EXCEL TEMPLATES.xlsm&#x27;);
+if (row &gt; 0)
+{
+LISTFolderDACSEntityScripts.controlevent(row,&#x27;NEWSELECTION&#x27;);
+};
+};
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Run the document&#x27;));
+{ debug(&#x27;TASK 2 - RUN DOCUMENT&#x27;); OkRunDacButton.controlevent(0,&#x27;ACCEPTED&#x27;); };
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Close the DACS window when the run is complete&#x27;));
+{ debug(&#x27;TASK 3 - CLOSING THE WINDOW&#x27;); guidacsentitywindow.close(); };
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK EXPRESSION&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Continue when appclose is 1&#x27;));
+{ guidacsentitywindow.task.continue = global.appclose == 1; };"><button class="copy" type="button">Copy</button>entitymetadata.addlist('ABCNO3COYDEMO');
+<mark>entitymetadata.setitem('GUI','ALLOFF');</mark>
+global.appclose = 1;
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Select the journals workbook row'));
+{
+row = guidacdacsdocs.GETKEYVALUE('EntityID,EntityYearNo,DocService,DocName','ABCNO3COYDEMO','2025','EXCEL','ABCNO3COYDEMO 2025 EXCEL TEMPLATES.xlsm');
+if (row &gt; 0)
+{
+LISTFolderDACSEntityScripts.controlevent(row,'NEWSELECTION');
+};
+};
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Run the document'));
+{ debug('TASK 2 - RUN DOCUMENT'); OkRunDacButton.controlevent(0,'ACCEPTED'); };
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Close the DACS window when the run is complete'));
+{ debug('TASK 3 - CLOSING THE WINDOW'); guidacsentitywindow.close(); };
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK EXPRESSION','','','',0,0,'Continue when appclose is 1'));
+{ guidacsentitywindow.task.continue = global.appclose == 1; };</div><h3>Window Run Journal Import Tax Posting On</h3><p>From the DACS script &ldquo;Window Run Journal Import Tax Posting On&rdquo;, with the example entities.</p><div class="code" data-code="entitymetadata.addlist(&#x27;ABCNO3COYDEMO&#x27;);
+entitymetadata.setitem(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+global.appclose = 1;
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Open the entity and switch the TAX trial balance pass on&#x27;));
+{
+FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2025&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 3 COY LTD&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2025&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;YES&#x27;);
+};
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Select the journals workbook row&#x27;));
+{
+row = guidacdacsdocs.GETKEYVALUE(&#x27;EntityID,EntityYearNo,DocService,DocName&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;EXCEL&#x27;,&#x27;ABCNO3COYDEMO 2025 EXCEL TEMPLATES.xlsm&#x27;);
+if (row &gt; 0)
+{
+LISTFolderDACSEntityScripts.controlevent(row,&#x27;NEWSELECTION&#x27;);
+};
+};
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Run the document&#x27;));
+{ OkRunDacButton.controlevent(0,&#x27;ACCEPTED&#x27;); };
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Close the DACS window when the run is complete&#x27;));
+{ guidacsentitywindow.close(); };
+autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK EXPRESSION&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Continue when appclose is 1&#x27;));
+{ guidacsentitywindow.task.continue = global.appclose == 1; };"><button class="copy" type="button">Copy</button>entitymetadata.addlist('ABCNO3COYDEMO');
+<mark>entitymetadata.setitem('GUI','ALLOFF');</mark>
+global.appclose = 1;
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Open the entity and switch the TAX trial balance pass on'));
+{
+FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABCNO3COYDEMO','ABCDCODIVSGROUP','2025');
+AUTOJOURNAL.ENTITY('ABC NO 3 COY LTD');
+AUTOJOURNAL.YEARNO('2025');
+AUTOJOURNAL.TAXPOSTING('YES');
+};
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Select the journals workbook row'));
+{
+row = guidacdacsdocs.GETKEYVALUE('EntityID,EntityYearNo,DocService,DocName','ABCNO3COYDEMO','2025','EXCEL','ABCNO3COYDEMO 2025 EXCEL TEMPLATES.xlsm');
+if (row &gt; 0)
+{
+LISTFolderDACSEntityScripts.controlevent(row,'NEWSELECTION');
+};
+};
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Run the document'));
+{ OkRunDacButton.controlevent(0,'ACCEPTED'); };
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Close the DACS window when the run is complete'));
+{ guidacsentitywindow.close(); };
+autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK EXPRESSION','','','',0,0,'Continue when appclose is 1'));
+{ guidacsentitywindow.task.continue = global.appclose == 1; };</div><h3>Journal Import Run Procedure and Run Record</h3><p>From the DACS script &ldquo;Journal Import Run Procedure and Run Record&rdquo;, with the example entities.</p><div class="code" data-code="entitymetadata.addlist(&#x27;ABCNO3COYDEMO&#x27;);
+entitymetadata.setitem(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+FINANCIALFOLDER.COMMANDS after the OPEN instead."><button class="copy" type="button">Copy</button>entitymetadata.addlist('ABCNO3COYDEMO');
+<mark>entitymetadata.setitem('GUI','ALLOFF');</mark>
+FINANCIALFOLDER.COMMANDS after the OPEN instead.</div></div>
 <details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>FINANCIALFOLDER.CREATEENTITY(id, name, group, year, group folder)</code></td><td>Creates the entity.</td></tr><tr><td><code>FINANCIALFOLDER.OPEN(id, name, group, year)</code></td><td>Opens the entity for the year and puts it in focus.</td></tr><tr><td><code>FINANCIALFOLDER.OPENALL(...) / OPENALLFROMYEAR(...)</code></td><td>Opens the entities from a year.</td></tr><tr><td><code>FINANCIALFOLDER.SETINFOCUS(...)</code></td><td>Moves the focus to the next open entity named.</td></tr><tr><td><code>FINANCIALFOLDER.EXCHANGEYEAR(...)</code></td><td>Carries the balances into the next year.</td></tr><tr><td><code>FINANCIALFOLDER.ENTITIESLIST(group or list path)</code></td><td>Sets and loads the entities list; &#x27;&#x27; returns to the default list. Returns the rows loaded.</td></tr><tr><td><code>FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;, setting, ...)</code></td><td>Shows or hides the posting windows of the entity in focus.</td></tr><tr><td><code>FINANCIALFOLDER.COMMANDS(&#x27;DEBUG&#x27;, ...)</code></td><td>Sets the debug logs of the entity in focus.</td></tr><tr><td><code>FINANCIALFOLDER.DISPLAY()</code></td><td>Raises the display event of the financial folder.</td></tr><tr><td><code>entitymetadata.addlist(id); entitymetadata.setitem(&#x27;GUI&#x27;, setting)</code></td><td>Preferences for an entity before it is opened.</td></tr></table></details>
 <div class="nav"><a href="entity-window.html"><small>&larr; Previous</small><b>The DACS entity window</b></a><a class="nx" href="add-ins.html"><small>Next &rarr;</small><b>Plug and play add-ins</b></a></div>
 </main>

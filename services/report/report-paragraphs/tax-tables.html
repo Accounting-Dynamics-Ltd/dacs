@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tax tables - Report paragraphs and events - DACS services guide</title>
 <meta name="description" content="The tax add-in services print their own tables as paragraphs: tax statements, payment schedules, imputation accounts, group tax ledgers and the tax filing table.">
-<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -14,7 +14,25 @@
 <div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../report-paragraphs.html"><b>Report paragraphs and events</b></a></p><p class="intro">Country modules print their own tables as paragraphs. The New Zealand services print tax statements, payment schedules, imputation accounts, group tax ledgers and the tax filing table.</p></div>
 <div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Print the tax filing table at the end of the report.</p><div class="code" data-code="printrow = nztaxfiled.printparagraph(&#x27;TAXSCHEDULE&#x27;, 2026, 1);"><button class="copy" type="button">Copy</button>printrow = nztaxfiled.printparagraph('TAXSCHEDULE', 2026, 1);</div></div></div></div>
 <div class="card note"><h2>Good to know</h2><ul><li>See <a href="../../nz/index.html">New Zealand</a>.</li></ul></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="printrow = nztaxfiled.printparagraph(&#x27;TAXSCHEDULE&#x27;, 2026, 1);"><button class="copy" type="button">Copy</button>printrow = nztaxfiled.printparagraph('TAXSCHEDULE', 2026, 1);</div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="printrow = nztaxfiled.printparagraph(&#x27;TAXSCHEDULE&#x27;, 2026, 1);"><button class="copy" type="button">Copy</button>printrow = nztaxfiled.printparagraph('TAXSCHEDULE', 2026, 1);</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>GROUP Tax Letter and Tax Ledger Paragraph Event</h3><p>From the DACS script &ldquo;GROUP Tax Letter and Tax Ledger Paragraph Event&rdquo;, with the example entities.</p><div class="code" data-code="wgui(guievents(&#x27;MULTIENTITYREPORTS&#x27;,&#x27;EVENTS&#x27;,&#x27;PRINTREPORTEND&#x27;,&#x27;&#x27;,&#x27;2020&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;ONCE&#x27;)) {
+paragraphs.excel.addparagraph(&#x27;TAXSCHEDULE&#x27;, 1, 1);
+printrow = 1;
+printrow = nztaxstatements.printparagraph(&#x27;TAXSCHEDULE&#x27;, 2020, printrow, 1);
+printrow = nztaxpaymentschedule.printparagraph(&#x27;TAXSCHEDULE&#x27;, 2020, printrow);
+printrow = nzimputation.printparagraph(&#x27;TAXSCHEDULE&#x27;, 2020, printrow);
+printrow = nzgrouptaxledger.printparagraph(&#x27;TAXSCHEDULE&#x27;, &#x27;TAX&#x27;, printrow, 0, 2020);
+printrow = nztaxfiled.printparagraph(&#x27;TAXSCHEDULE&#x27;, 2020, printrow);
+report.command(&#x27;GENERATEPARAGRAPHS&#x27;);
+};"><button class="copy" type="button">Copy</button>wgui(guievents('MULTIENTITYREPORTS','EVENTS','PRINTREPORTEND','','2020','','','','ONCE')) {
+paragraphs.excel.addparagraph('TAXSCHEDULE', 1, 1);
+printrow = 1;
+printrow = nztaxstatements.printparagraph('TAXSCHEDULE', 2020, printrow, 1);
+printrow = nztaxpaymentschedule.printparagraph('TAXSCHEDULE', 2020, printrow);
+printrow = nzimputation.printparagraph('TAXSCHEDULE', 2020, printrow);
+printrow = nzgrouptaxledger.printparagraph('TAXSCHEDULE', 'TAX', printrow, 0, 2020);
+<mark>printrow = nztaxfiled.printparagraph('TAXSCHEDULE', 2020, printrow);</mark>
+report.command('GENERATEPARAGRAPHS');
+};</div></div>
 <div class="nav"><a href="conditions.html"><small>&larr; Previous</small><b>Conditions</b></a><a class="nx" href="../report-paragraphs.html"><small>Back to &rarr;</small><b>Report paragraphs and events</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>

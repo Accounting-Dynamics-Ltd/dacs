@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Where it prints - Virtual accounts and field mapping - DACS services guide</title>
 <meta name="description" content="Print virtual accounts in the tax reconciliation or at their own place in the chart, in the TAX, CASH or both columns.">
-<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -15,9 +15,39 @@
 <div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Choose for one report.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;VIRTUAL&#x27;,&#x27;SECTION&#x27;,&#x27;CHART&#x27;);
 TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;VIRTUAL&#x27;,&#x27;COLUMNS&#x27;,&#x27;CASHTAX&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('VIRTUAL','SECTION','CHART');
 TRIALBALANCE.CONSOLIDATED.REPORT('VIRTUAL','COLUMNS','CASHTAX');</div></div></div></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;VIRTUAL&#x27;,&#x27;SECTION&#x27;,&#x27;CHART&#x27;);
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;VIRTUAL&#x27;,&#x27;SECTION&#x27;,&#x27;CHART&#x27;);
 TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;VIRTUAL&#x27;,&#x27;COLUMNS&#x27;,&#x27;CASHTAX&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('VIRTUAL','SECTION','CHART');
-TRIALBALANCE.CONSOLIDATED.REPORT('VIRTUAL','COLUMNS','CASHTAX');</div></div>
+TRIALBALANCE.CONSOLIDATED.REPORT('VIRTUAL','COLUMNS','CASHTAX');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Two Entity Report FormatD</h3><p>From the DACS script &ldquo;Two Entity Report FormatD&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ORDER&#x27;,&#x27;691&#x27;,&#x27;LISTTYPE&#x27;,&#x27;PIE EXCLUDED INCOME RETAINED&#x27;,&#x27;C&#x27;,&#x27;CAPITALACCOUNT&#x27;,&#x27;CAPITAL&#x27;,&#x27;BALANCESHEET&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ORDER&#x27;,&#x27;691&#x27;,2,8,4);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;VIRTUAL&#x27;,&#x27;SECTION&#x27;,&#x27;CHART&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PICTURE&#x27;,&#x27;MONEY2&#x27;,&#x27;EXCEL&#x27;,&#x27;#,##0.00;(#,##0.00);-&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PICTURE&#x27;,&#x27;MONEY2&#x27;,&#x27;DEFAULT&#x27;,&#x27;@N-15.2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;STYLE&#x27;,&#x27;691&#x27;,&#x27;PICTURE&#x27;,&#x27;MONEY2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;REPORTCONDITIONVAR&#x27;,&#x27;TOTALTAXRECONCILIATION&#x27;,&#x27;TAXRECONTITLE&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LAYOUT&#x27;,&#x27;CASHTAX&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;AUDIT&#x27;,&#x27;OFF&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;EXCEL&#x27;,&#x27;2&#x27;,&#x27;2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;SAVE&#x27;,&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\GROUP FINANCIAL REPORTS ALL YEARS\\ABCDCODIVS 2026 Two Entity CashTax FORMATD.xlsx&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;CLOSE&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO2TRUSTDEMO','2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO3COYDEMO','2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('ORDER','691','LISTTYPE','PIE EXCLUDED INCOME RETAINED','C','CAPITALACCOUNT','CAPITAL','BALANCESHEET');
+TRIALBALANCE.CONSOLIDATED.REPORT('ORDER','691',2,8,4);
+<mark>TRIALBALANCE.CONSOLIDATED.REPORT('VIRTUAL','SECTION','CHART');</mark>
+TRIALBALANCE.CONSOLIDATED.REPORT('PICTURE','MONEY2','EXCEL','#,##0.00;(#,##0.00);-');
+TRIALBALANCE.CONSOLIDATED.REPORT('PICTURE','MONEY2','DEFAULT','@N-15.2');
+TRIALBALANCE.CONSOLIDATED.REPORT('STYLE','691','PICTURE','MONEY2');
+TRIALBALANCE.CONSOLIDATED.REPORT('REPORTCONDITIONVAR','TOTALTAXRECONCILIATION','TAXRECONTITLE');
+TRIALBALANCE.CONSOLIDATED.REPORT('LAYOUT','CASHTAX');
+TRIALBALANCE.CONSOLIDATED.REPORT('AUDIT','OFF');
+TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','TRIALBALANCE','EXCEL','2','2');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','SAVE','&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\GROUP FINANCIAL REPORTS ALL YEARS\\ABCDCODIVS 2026 Two Entity CashTax FORMATD.xlsx');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','CLOSE');</div></div>
 <div class="nav"><a href="year-end.html"><small>&larr; Previous</small><b>Year end</b></a><a class="nx" href="../smartchart-virtual.html"><small>Back to &rarr;</small><b>Virtual accounts and field mapping</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>

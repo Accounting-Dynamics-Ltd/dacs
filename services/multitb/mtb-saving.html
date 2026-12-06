@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saving the trial balances - DACS services guide</title>
+<meta name="description" content="Only the trial balances a run posted are written.">
+<link rel="stylesheet" href="../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Saving the trial balances</h1><p>Only the trial balances a run posted are written.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Multi trial balances</b></a></p><p class="intro">Each posting marks its trial balance as posted. Saving all writes every marked trial balance and clears the mark; a trial balance with no accounts is never written. Loading a trial balance reads it again from its file and replaces what is in memory, so save before loading another into focus.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="mtb-saving/save-what-changed.html"><b>&#128190; Save what changed</b><span>Posted trial balances are written; others are left alone.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="mtb-saving/load-replaces.html"><b>&#9888; Load replaces</b><span>Loading reads the file again.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="TRIALBALANCE.SAVE(&#x27;ALL&#x27;);
+TRIALBALANCE.LOAD(&#x27;TRIALBALANCEYTD&#x27;,&#x27;SETFOCUS&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.SAVE('ALL');
+TRIALBALANCE.LOAD('TRIALBALANCEYTD','SETFOCUS');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Opening Capital</h3><p>From the DACS script &ldquo;Opening Capital&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+TRIALBALANCE.LOAD(&#x27;CASH&#x27;,&#x27;SETFOCUS&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;500&#x27;,&#x27;Trust Capital&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;685&#x27;,&#x27;Bank Term Deposit&#x27;);
+TRIALBALANCE.GET(&#x27;685&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;685&#x27;,&#x27;OB&#x27;,&#x27;0&#x27;);
+TRIALBALANCE.GET(&#x27;500&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;500&#x27;,&#x27;OB&#x27;,&#x27;-1000&#x27;);
+TRIALBALANCE.GET(&#x27;680&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;680&#x27;,&#x27;OB&#x27;,&#x27;1000&#x27;);
+TRIALBALANCE.LOAD(&#x27;TRIALBALANCEYTD&#x27;,&#x27;SETFOCUS&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;500&#x27;,&#x27;Trust Capital&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;685&#x27;,&#x27;Bank Term Deposit&#x27;);
+TRIALBALANCE.GET(&#x27;685&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;685&#x27;,&#x27;OB&#x27;,&#x27;0&#x27;);
+TRIALBALANCE.GET(&#x27;500&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;500&#x27;,&#x27;OB&#x27;,&#x27;-1000&#x27;);
+TRIALBALANCE.GET(&#x27;680&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;680&#x27;,&#x27;OB&#x27;,&#x27;1000&#x27;);
+TRIALBALANCE.LOAD(&#x27;TAX&#x27;,&#x27;SETFOCUS&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;500&#x27;,&#x27;Trust Capital&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;685&#x27;,&#x27;Bank Term Deposit&#x27;);
+TRIALBALANCE.GET(&#x27;685&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;685&#x27;,&#x27;OB&#x27;,&#x27;0&#x27;);
+TRIALBALANCE.GET(&#x27;500&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;500&#x27;,&#x27;OB&#x27;,&#x27;-1000&#x27;);
+TRIALBALANCE.GET(&#x27;680&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;680&#x27;,&#x27;OB&#x27;,&#x27;1000&#x27;);
+TRIALBALANCE.SAVE(&#x27;ALL&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LAYOUT&#x27;,&#x27;CASHTAX&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;AUDIT&#x27;,&#x27;OFF&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;TITLE&#x27;,&#x27;REPORT&#x27;,&#x27;Trial Balance Report - Opening Capital Test.&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+TRIALBALANCE.LOAD('CASH','SETFOCUS');
+TRIALBALANCE.ADD('ABCNO2TRUSTDEMO','2026','500','Trust Capital');
+TRIALBALANCE.ADD('ABCNO2TRUSTDEMO','2026','685','Bank Term Deposit');
+TRIALBALANCE.GET('685');
+TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','685','OB','0');
+TRIALBALANCE.GET('500');
+TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','500','OB','-1000');
+TRIALBALANCE.GET('680');
+TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','680','OB','1000');
+<mark>TRIALBALANCE.LOAD('TRIALBALANCEYTD','SETFOCUS');</mark>
+TRIALBALANCE.ADD('ABCNO2TRUSTDEMO','2026','500','Trust Capital');
+TRIALBALANCE.ADD('ABCNO2TRUSTDEMO','2026','685','Bank Term Deposit');
+TRIALBALANCE.GET('685');
+TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','685','OB','0');
+TRIALBALANCE.GET('500');
+TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','500','OB','-1000');
+TRIALBALANCE.GET('680');
+TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','680','OB','1000');
+TRIALBALANCE.LOAD('TAX','SETFOCUS');
+TRIALBALANCE.ADD('ABCNO2TRUSTDEMO','2026','500','Trust Capital');
+TRIALBALANCE.ADD('ABCNO2TRUSTDEMO','2026','685','Bank Term Deposit');
+TRIALBALANCE.GET('685');
+TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','685','OB','0');
+TRIALBALANCE.GET('500');
+TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','500','OB','-1000');
+TRIALBALANCE.GET('680');
+TRIALBALANCE.SETBAL('ABCNO2TRUSTDEMO','2026','680','OB','1000');
+<mark>TRIALBALANCE.SAVE('ALL');</mark>
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO2TRUSTDEMO','2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('LAYOUT','CASHTAX');
+TRIALBALANCE.CONSOLIDATED.REPORT('AUDIT','OFF');
+TRIALBALANCE.CONSOLIDATED.REPORT('TITLE','REPORT','Trial Balance Report - Opening Capital Test.');</div><h3>Tax Filed Values</h3><p>From the DACS script &ldquo;Tax Filed Values&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NZP HOLDINGS  LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+SMARTCHART.LOAD();
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;180&#x27;,&#x27;&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;DescriptionTaxAlias&#x27;,&#x27;Income from dividends (gross)&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;181&#x27;,&#x27;&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;DescriptionTaxAlias&#x27;,&#x27;PIE attributed income&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;313&#x27;,&#x27;&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;DescriptionTaxAlias&#x27;,&#x27;Accounting fees&#x27;);
+SMARTCHART.SAVE();
+TRIALBALANCE.LOAD(&#x27;TAXFILED&#x27;,&#x27;SETFOCUS&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;180&#x27;,&#x27;Dividends Received&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;180&#x27;,&#x27;YTDCRDR&#x27;,&#x27;-5000.00&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;180&#x27;,&#x27;TAXNOTES&#x27;,&#x27;IR4 2026 gross dividends 5,000.00, imputation credits 1,400.00 (AI test values). DACS 180 holds the net dividend 3,600.00 banked.&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;181&#x27;,&#x27;Pie Dividend Income&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;181&#x27;,&#x27;YTDCRDR&#x27;,&#x27;-450.00&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;181&#x27;,&#x27;TAXNOTES&#x27;,&#x27;IR4 2026 PIE attributed income 450.00, PIE tax credit 175.00 (AI test values). Excluded PIE income 1,530.00 is not taxable; DACS 181 holds the gross 1,980.00.&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;313&#x27;,&#x27;Accountancy Fees&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;313&#x27;,&#x27;YTDCRDR&#x27;,&#x27;500.00&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;313&#x27;,&#x27;TAXNOTES&#x27;,&#x27;IR4 2026 accounting fees 500.00 (AI test value), equal to DACS 313.&#x27;);
+TRIALBALANCE.SAVE(&#x27;ALL&#x27;);
+TRIALBALANCE.LOAD(&#x27;TRIALBALANCEYTD&#x27;,&#x27;SETFOCUS&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NZP HOLDINGS  LTD','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+SMARTCHART.LOAD();
+SMARTCHART.SETPROPERTY('GET','180','');
+SMARTCHART.SETPROPERTY('ASSIGN','DescriptionTaxAlias','Income from dividends (gross)');
+SMARTCHART.SETPROPERTY('GET','181','');
+SMARTCHART.SETPROPERTY('ASSIGN','DescriptionTaxAlias','PIE attributed income');
+SMARTCHART.SETPROPERTY('GET','313','');
+SMARTCHART.SETPROPERTY('ASSIGN','DescriptionTaxAlias','Accounting fees');
+SMARTCHART.SAVE();
+TRIALBALANCE.LOAD('TAXFILED','SETFOCUS');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2026','180','Dividends Received');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2026','180','YTDCRDR','-5000.00');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2026','180','TAXNOTES','IR4 2026 gross dividends 5,000.00, imputation credits 1,400.00 (AI test values). DACS 180 holds the net dividend 3,600.00 banked.');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2026','181','Pie Dividend Income');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2026','181','YTDCRDR','-450.00');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2026','181','TAXNOTES','IR4 2026 PIE attributed income 450.00, PIE tax credit 175.00 (AI test values). Excluded PIE income 1,530.00 is not taxable; DACS 181 holds the gross 1,980.00.');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2026','313','Accountancy Fees');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2026','313','YTDCRDR','500.00');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2026','313','TAXNOTES','IR4 2026 accounting fees 500.00 (AI test value), equal to DACS 313.');
+<mark>TRIALBALANCE.SAVE('ALL');</mark>
+<mark>TRIALBALANCE.LOAD('TRIALBALANCEYTD','SETFOCUS');</mark></div><h3>Setup Trial Balance Opening Balances</h3><p>From the DACS script &ldquo;Setup Trial Balance Opening Balances&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.CREATEENTITY(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2025&#x27;,&#x27;ABCDCODIVSGROUP&#x27;);
+FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2025&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+TRIALBALANCE.LOAD(&#x27;CASH&#x27;,&#x27;SETFOCUS&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;500&#x27;,&#x27;Retained Earnings&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;680&#x27;,&#x27;Bank Account&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;683&#x27;,&#x27;Broking Cash Account&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;690&#x27;,&#x27;Family Loans&#x27;);
+TRIALBALANCE.GET(&#x27;500&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;500&#x27;,&#x27;OB&#x27;,&#x27;-7000.00&#x27;);
+TRIALBALANCE.GET(&#x27;680&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;680&#x27;,&#x27;OB&#x27;,&#x27;5000.00&#x27;);
+TRIALBALANCE.GET(&#x27;683&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;683&#x27;,&#x27;OB&#x27;,&#x27;2000.00&#x27;);
+TRIALBALANCE.LOAD(&#x27;TRIALBALANCEYTD&#x27;,&#x27;SETFOCUS&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;500&#x27;,&#x27;Retained Earnings&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;680&#x27;,&#x27;Bank Account&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;683&#x27;,&#x27;Broking Cash Account&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;690&#x27;,&#x27;Family Loans&#x27;);
+TRIALBALANCE.GET(&#x27;500&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;500&#x27;,&#x27;OB&#x27;,&#x27;-7000.00&#x27;);
+TRIALBALANCE.GET(&#x27;680&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;680&#x27;,&#x27;OB&#x27;,&#x27;5000.00&#x27;);
+TRIALBALANCE.GET(&#x27;683&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;683&#x27;,&#x27;OB&#x27;,&#x27;2000.00&#x27;);
+TRIALBALANCE.LOAD(&#x27;TAX&#x27;,&#x27;SETFOCUS&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;500&#x27;,&#x27;Retained Earnings&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;680&#x27;,&#x27;Bank Account&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;683&#x27;,&#x27;Broking Cash Account&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;690&#x27;,&#x27;Family Loans&#x27;);
+TRIALBALANCE.GET(&#x27;500&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;500&#x27;,&#x27;OB&#x27;,&#x27;-7000.00&#x27;);
+TRIALBALANCE.GET(&#x27;680&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2025&#x27;,&#x27;680&#x27;,&#x27;OB&#x27;,&#x27;5000.00&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.CREATEENTITY('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2025','ABCDCODIVSGROUP');
+FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2025');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+TRIALBALANCE.LOAD('CASH','SETFOCUS');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2025','500','Retained Earnings');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2025','680','Bank Account');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2025','683','Broking Cash Account');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2025','690','Family Loans');
+TRIALBALANCE.GET('500');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2025','500','OB','-7000.00');
+TRIALBALANCE.GET('680');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2025','680','OB','5000.00');
+TRIALBALANCE.GET('683');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2025','683','OB','2000.00');
+<mark>TRIALBALANCE.LOAD('TRIALBALANCEYTD','SETFOCUS');</mark>
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2025','500','Retained Earnings');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2025','680','Bank Account');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2025','683','Broking Cash Account');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2025','690','Family Loans');
+TRIALBALANCE.GET('500');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2025','500','OB','-7000.00');
+TRIALBALANCE.GET('680');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2025','680','OB','5000.00');
+TRIALBALANCE.GET('683');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2025','683','OB','2000.00');
+TRIALBALANCE.LOAD('TAX','SETFOCUS');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2025','500','Retained Earnings');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2025','680','Bank Account');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2025','683','Broking Cash Account');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2025','690','Family Loans');
+TRIALBALANCE.GET('500');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2025','500','OB','-7000.00');
+TRIALBALANCE.GET('680');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2025','680','OB','5000.00');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>TRIALBALANCE.SAVE(&#x27;ALL&#x27;)</code></td><td>Saves every posted trial balance.</td></tr></table></details>
+<div class="nav"><a href="mtb-opening-balances.html"><small>&larr; Previous</small><b>Opening balances per trial balance</b></a><a class="nx" href="mtb-record.html"><small>Next &rarr;</small><b>The trial balance record</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

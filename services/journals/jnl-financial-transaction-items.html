@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Financial Transaction Item - DACS services guide</title>
+<meta name="description" content="One financial transaction, with everything its source document can say about it - and what it last posted.">
+<link rel="stylesheet" href="../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>The Financial Transaction Item</h1><p>One financial transaction, with everything its source document can say about it - and what it last posted.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>The journal system</b></a></p><p class="intro">Each journal page holds its <b>Financial Transaction Items</b>. A Financial Transaction Item is multi faceted on purpose: one record carries the transaction itself, its sales tax, its bank statement details, its coding, its dividend and PIE parts, private use and finance details, what it last posted and what it posted the time before, its place in the journal, and the links that tie it to other transactions, pages, documents and entities. Nothing a bank statement, broker statement, dividend advice or journal supplies is lost on import, and every part can be posted where it belongs.</p><p>Three amount sets sit side by side: what the Financial Transaction Item holds now, what it last posted, and what it posted before that. A posting run sends only the difference between the first two, then moves them along - so a Financial Transaction Item can be corrected and reposted any number of times, and every trial balance it reaches moves by the correction alone.</p></div>
+<div class="card"><h2>Compared with a journal line in most business systems</h2><p>In most business systems a journal line is small: the account, a debit or credit amount, a description, a tax code and tax amount, perhaps a tracking or department code, and a link to its journal header - around ten fields. Once posted it is fixed; a mistake is corrected with a reversing entry, and anything more about the transaction lives in other modules or in extra lines.</p><p>The DACS Financial Transaction Item is a different kind of record:</p><ul><li><b>It remembers what it posted.</b> Three amount sets - now, last posted, and posted before that, each with its account code - so it can be edited and reposted any number of times and only the difference moves the trial balances. A changed account reverses the old posting and posts the new. Most systems lock posted lines and need a reversal journal.</li><li><b>It carries the whole source document.</b> Bank payment type, details, particulars, code and reference as the bank gave them; the transfer account; the contra account and contra amount, made by DACS rather than entered as a second line.</li><li><b>Tax components are parts of the one transaction.</b> A dividend's gross, net banked, imputation credit and RWT; PIE gross, gross net, imputed, excluded and PIE imputation credit - each part with its own last posted value, so a corrected part reposts on its own. Most systems need several lines, or a separate investment or tax module, for the same dividend.</li><li><b>Adjustments that are normally separate journals sit on the item.</b> Private portion or percentage, and a finance payment split into principal, interest and rate.</li><li><b>It records how it was coded.</b> The automatic coding rule and the expression that matched, the code status, a code lock, a re-check mark and an exclude mark.</li><li><b>It knows where it belongs.</b> Its journal type, page and journal group, its report section, running totals and balance, its page number - never reused - and its posting count.</li><li><b>It is linked across the group.</b> Unique identities for the item, its page, document and entity; linked fields naming the other side of a related transaction in another page or entity, with a mark when the link is missing. TransactionNotes acts as a key, so an automatic journal finds the item again and can run again without posting twice.</li></ul><p>A journal line in most systems records a posting. The Financial Transaction Item models the financial transaction itself - its source, its tax components, its adjustments, its posting history and its links - and posts its differences to as many trial balances as its journal type reaches.</p></div>
+<div class="card"><h2>Properties still to come</h2><p>The Financial Transaction Item is built to grow. More financial properties are likely to be added for <b>currencies</b> - foreign currency amounts and exchange rates carried with the transaction - and for <b>finance funding</b>, such as loans and mortgages, extending the principal, interest and rate already held on each item.</p></div>
+<div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>Date, TransDateNumber, YearNo</code></td><td>when</td><td>The transaction date, as text and as a date number, and its year.</td></tr><tr><td><code>Accountcode, CodeAccountDescription</code></td><td>account</td><td>The account it posts to, and that account's description from the smart chart.</td></tr><tr><td><code>GrossAmount, NetAmount, TaxAmount, Qty</code></td><td>amounts</td><td>The amount, its net and sales tax parts, and a quantity - shares, units or hours.</td></tr><tr><td><code>Debit, Credit</code></td><td>amounts</td><td>For sources that give debits and credits in separate columns.</td></tr><tr><td><code>TaxCode, TaxRate, TaxTypeId</code></td><td>sales tax</td><td>The sales tax code, rate and type of the transaction.</td></tr><tr><td><code>Description, DescriptionType, BankDescriptions</code></td><td>descriptions</td><td>The narrative, its kind, and the bank description parts combined.</td></tr><tr><td><code>BankPaymentType, BankDetails, BankParticulars, BankCode, BankReference</code></td><td>bank statement</td><td>The bank statement details, as the bank gives them.</td></tr><tr><td><code>ToFromAccountID</code></td><td>transfers</td><td>The other account of a transfer between accounts.</td></tr><tr><td><code>ContraAccountcode, ContaGrossAmount</code></td><td>contra</td><td>The source account - bank, credit card or share market account - and the contra amount made for it, kept for audit.</td></tr><tr><td><code>AutoCode, AutoCodeId, AutoCodeExpression, AutoCodeExpressionType</code></td><td>automatic coding</td><td>Whether the account was found automatically, by which rule, and the expression that matched.</td></tr><tr><td><code>CodeStatus, CodeStatusDescription, GeneralStatusId, CodeLock, CodeCheckRequired</code></td><td>coding status</td><td>Whether the account was found, a lock on the code, and a mark to check the source again.</td></tr><tr><td><code>ExcludeTransaction</code></td><td>exclude</td><td>Leaves the Financial Transaction Item out of posting and totals while keeping it in the journal.</td></tr><tr><td><code>GROSSDividend, NetDividend, IMPCRDividend, RWTDividend</code></td><td>dividend parts</td><td>Gross dividend, the net amount banked, imputation credit and resident withholding tax.</td></tr><tr><td><code>PIEDivGross, PIEDivGrossNet, PIEDivImputed, PIEDIvExcluded, PIEIMPCRDividend</code></td><td>PIE parts</td><td>PIE gross income, gross less imputation credit (the amount banked), the imputed taxable part, the excluded tax free part and the PIE imputation credit.</td></tr><tr><td><code>PostGROSSDividend ... PostPIEIMPCRDividend</code></td><td>parts last posted</td><td>Each dividend and PIE part as last posted, so a corrected part posts its difference alone.</td></tr><tr><td><code>TransDividendType</code></td><td>dividend type</td><td>The kind of dividend - now set by the account's multi part mask.</td></tr><tr><td><code>PrivatePortion, PrivatePercentage</code></td><td>private use</td><td>The private portion of the amount, or the percentage to apply.</td></tr><tr><td><code>FinancePrincipal, FinanceInterest, FinanceRate</code></td><td>finance</td><td>A loan or hire purchase payment split into principal and interest, with its rate.</td></tr><tr><td><code>postedAmount, PostedNetAmount, PostedTaxAmount, PostQty, PostCode</code></td><td>last posted</td><td>What the Financial Transaction Item last posted, and to which account - a changed account reverses the old and posts the new.</td></tr><tr><td><code>PrePostAmount, PrePostedNetAmount, PrePostedTaxAmount, PrePostQty, PrePostedCode</code></td><td>posted before</td><td>What it posted the time before that.</td></tr><tr><td><code>GrossAmountTotal, GrossQTYTotal, NetAmountTotal, NetTaxAmountTotal, TotalBalance, TransBalance</code></td><td>running totals</td><td>Running totals and the running balance down the journal, as a statement shows it.</td></tr><tr><td><code>JNLType, JNLTypeDescription, JNLGroupName</code></td><td>its journal</td><td>The journal type, the journal page and the journal group it belongs to - so the Financial Transaction Item names its own journal.</td></tr><tr><td><code>AccountReportingSectionType</code></td><td>report section</td><td>The report section of its account.</td></tr><tr><td><code>TransIDNo, IDNO, LinkedTransIdPrimaryIDNo</code></td><td>numbers</td><td>Its number on the page, given once and never reused; its record number; and the record number of a linked Financial Transaction Item.</td></tr><tr><td><code>TransactionProcessItemNo, TransactionProceedIteMo</code></td><td>posting count</td><td>How many times it has been posted, and the count before the last posting.</td></tr><tr><td><code>TransactionNotes</code></td><td>notes</td><td>Free notes - used by automatic journals to find the Financial Transaction Item again.</td></tr><tr><td><code>DocummentName, EntityName, TransactionType</code></td><td>source</td><td>The source document, the entity, and whether it came from a bank statement or a journal.</td></tr><tr><td><code>TransEntityGuid, TransPageGUID, TransitemGUID, TransDocummentGuid</code></td><td>identity</td><td>Unique identities of its entity, page, the Financial Transaction Item itself and its document.</td></tr><tr><td><code>LinkedtransCode, LinkedEntityGuid, LinkedPageGUID, LinkedtransitemGUID, TransEntryNotLinked</code></td><td>links</td><td>The other side of an inter-entity or related transaction - in another page or another entity - and a mark when the link is missing.</td></tr></table></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="jnl-financial-transaction-items/read-or-write-any-field.html"><b>&#128221; Read or write any field</b><span>Every field by name, from a script.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="jnl-financial-transaction-items/numbered-once.html"><b>&#128290; Numbered once</b><span>Each Financial Transaction Item gets its page number at its first posting.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="jnl-financial-transaction-items/three-amount-sets.html"><b>&#128260; Three amount sets</b><span>Now, last posted, and posted before - so a correction posts only its difference.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="jnl-financial-transaction-items/linked-across-entities.html"><b>&#128279; Linked across entities</b><span>A Financial Transaction Item can name its other side in another page or entity.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,&#x27;Payment Ref 95853/3171&#x27;);
+posted = AUTOJOURNAL.TRANSITEM(&#x27;postedAmount&#x27;);"><button class="copy" type="button">Copy</button>AUTOJOURNAL.TRANSITEM('TransactionNotes','Payment Ref 95853/3171');
+posted = AUTOJOURNAL.TRANSITEM('postedAmount');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>ARG PIE Post</h3><p>From the DACS script &ldquo;ARG PIE Post&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 2 TRUST&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;PIEDIVIDEND&#x27;,&#x27;Argosy PIE dividend&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;YES&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,trnaccount);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,trndesc);
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,trndate);
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,trnaccount);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,trndesc);
+AUTOJOURNAL.TRANSITEM(&#x27;YearNo&#x27;,&#x27;2026&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGrossNet&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,trnimputed);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDIvExcluded&#x27;,trnexcluded);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEIMPCRDividend&#x27;,trnimpcr);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,trnnotes);
+wasamt = AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,trndate);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGrossNet&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,trnimputed);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDIvExcluded&#x27;,trnexcluded);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEIMPCRDividend&#x27;,trnimpcr);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,trnnotes);
+nowamt  = AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;);
+posted  = AUTOJOURNAL.TRANSITEM(&#x27;postedAmount&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC NO 2 TRUST');
+AUTOJOURNAL.YEARNO('2026');
+AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','BNKCASHANZ','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('PIEDIVIDEND','Argosy PIE dividend','680');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('YES');
+AUTOJOURNAL.TRANSITEM('Accountcode',trnaccount);
+AUTOJOURNAL.TRANSITEM('Description',trndesc);
+AUTOJOURNAL.TRANSITEM('Date',trndate);
+AUTOJOURNAL.TRANSITEM('Accountcode',trnaccount);
+AUTOJOURNAL.TRANSITEM('Description',trndesc);
+AUTOJOURNAL.TRANSITEM('YearNo','2026');
+AUTOJOURNAL.TRANSITEM('GrossAmount',trngross);
+AUTOJOURNAL.TRANSITEM('PIEDivGross',trngross);
+AUTOJOURNAL.TRANSITEM('PIEDivGrossNet',trngross);
+AUTOJOURNAL.TRANSITEM('PIEDivImputed',trnimputed);
+AUTOJOURNAL.TRANSITEM('PIEDIvExcluded',trnexcluded);
+AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend',trnimpcr);
+<mark>AUTOJOURNAL.TRANSITEM('TransactionNotes',trnnotes);</mark>
+wasamt = AUTOJOURNAL.TRANSITEM('GrossAmount');
+AUTOJOURNAL.TRANSITEM('Date',trndate);
+AUTOJOURNAL.TRANSITEM('GrossAmount',trngross);
+AUTOJOURNAL.TRANSITEM('PIEDivGross',trngross);
+AUTOJOURNAL.TRANSITEM('PIEDivGrossNet',trngross);
+AUTOJOURNAL.TRANSITEM('PIEDivImputed',trnimputed);
+AUTOJOURNAL.TRANSITEM('PIEDIvExcluded',trnexcluded);
+AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend',trnimpcr);
+<mark>AUTOJOURNAL.TRANSITEM('TransactionNotes',trnnotes);</mark>
+nowamt  = AUTOJOURNAL.TRANSITEM('GrossAmount');
+<mark>posted  = AUTOJOURNAL.TRANSITEM('postedAmount');</mark></div><h3>AutoJournal Tax Shareholder Salary</h3><p>From the DACS script &ldquo;AutoJournal Tax Shareholder Salary&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2025&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 2 TRUST&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2025&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;TAXADJ&#x27;,&#x27;Tax return adjustments&#x27;,&#x27;TAXADJ&#x27;,&#x27;TAX&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;TAXSALARY&#x27;,&#x27;Shareholder salary per IR3 2025&#x27;,&#x27;690&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;NO&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,&#x27;31/03/2025&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,&#x27;496&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;-6997.55&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,&#x27;Shareholder salary from ABCNO3COYDEMO HLD LTD per IR3 2025&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;YearNo&#x27;,&#x27;2025&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,&#x27;IR3 2025 shareholder salary 6,997.55 from Financial Market Investments Holdings Limited (no PAYE). ABCNO3COYDEMO HLD LTD posts the expense to TAX only. Contra 690 (owed by ABCNO3COYDEMO HLD LTD).&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;DocummentName&#x27;,&#x27;2025 IR3 - Stephen Example.pdf&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;BankPaymentType&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;BankDetails&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;BankParticulars&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;BankCode&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;BankReference&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;ToFromAccountID&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GROSSDIVIDEND&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;NETDIVIDEND&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;IMPCRDIVIDEND&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;RWTDIVIDEND&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGrossNet&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDIvExcluded&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEIMPCRDividend&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.ADD();
+rows = AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2025');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC NO 2 TRUST');
+AUTOJOURNAL.YEARNO('2025');
+AUTOJOURNAL.JOURNALTYPE('TAXADJ','Tax return adjustments','TAXADJ','TAX','');
+AUTOJOURNAL.JOURNALNAME('TAXSALARY','Shareholder salary per IR3 2025','690');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('NO');
+AUTOJOURNAL.TRANSITEM('Date','31/03/2025');
+AUTOJOURNAL.TRANSITEM('Accountcode','496');
+AUTOJOURNAL.TRANSITEM('GrossAmount','-6997.55');
+AUTOJOURNAL.TRANSITEM('Description','Shareholder salary from ABCNO3COYDEMO HLD LTD per IR3 2025');
+AUTOJOURNAL.TRANSITEM('YearNo','2025');
+<mark>AUTOJOURNAL.TRANSITEM('TransactionNotes','IR3 2025 shareholder salary 6,997.55 from Financial Market Investments Holdings Limited (no PAYE). ABCNO3COYDEMO HLD LTD posts the expense to TAX only. Contra 690 (owed by ABCNO3COYDEMO HLD LTD).');</mark>
+AUTOJOURNAL.TRANSITEM('DocummentName','2025 IR3 - Stephen Example.pdf');
+AUTOJOURNAL.TRANSITEM('BankPaymentType','');
+AUTOJOURNAL.TRANSITEM('BankDetails','');
+AUTOJOURNAL.TRANSITEM('BankParticulars','');
+AUTOJOURNAL.TRANSITEM('BankCode','');
+AUTOJOURNAL.TRANSITEM('BankReference','');
+AUTOJOURNAL.TRANSITEM('ToFromAccountID','');
+AUTOJOURNAL.TRANSITEM('GROSSDIVIDEND','0.00');
+AUTOJOURNAL.TRANSITEM('NETDIVIDEND','0.00');
+AUTOJOURNAL.TRANSITEM('IMPCRDIVIDEND','0.00');
+AUTOJOURNAL.TRANSITEM('RWTDIVIDEND','0.00');
+AUTOJOURNAL.TRANSITEM('PIEDivGross','0.00');
+AUTOJOURNAL.TRANSITEM('PIEDivGrossNet','0.00');
+AUTOJOURNAL.TRANSITEM('PIEDivImputed','0.00');
+AUTOJOURNAL.TRANSITEM('PIEDIvExcluded','0.00');
+AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend','0.00');
+AUTOJOURNAL.ADD();
+rows = AUTOJOURNAL.PROCESS();</div><h3>AutoJournal Tax Expenses</h3><p>From the DACS script &ldquo;AutoJournal Tax Expenses&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2024&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 2 TRUST&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2024&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;TAXADJ&#x27;,&#x27;Tax return adjustments&#x27;,&#x27;TAXADJ&#x27;,&#x27;TAX&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;TAXEXPENSES&#x27;,&#x27;Expenses per IR3 2024&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;NO&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,&#x27;31/03/2024&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,&#x27;313&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;4100.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,&#x27;Accounting and general expenses per IR3 2024&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;YearNo&#x27;,&#x27;2024&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,&#x27;IR3 2024 IR10 professional and consulting fees 4,100.00 per the 2024 group worksheet, ABC NO 2 TRUST column. Posted to TAX only. Contra 680 Bank Virtual Account.&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;DocummentName&#x27;,&#x27;Example Group Consolidated Profit and Loss 31 March 2024.xlsx&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;BankPaymentType&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;BankDetails&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;BankParticulars&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;BankCode&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;BankReference&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;ToFromAccountID&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GROSSDIVIDEND&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;NETDIVIDEND&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;IMPCRDIVIDEND&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;RWTDIVIDEND&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGrossNet&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDIvExcluded&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEIMPCRDividend&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.ADD();
+rows = AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2024');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC NO 2 TRUST');
+AUTOJOURNAL.YEARNO('2024');
+AUTOJOURNAL.JOURNALTYPE('TAXADJ','Tax return adjustments','TAXADJ','TAX','');
+AUTOJOURNAL.JOURNALNAME('TAXEXPENSES','Expenses per IR3 2024','680');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('NO');
+AUTOJOURNAL.TRANSITEM('Date','31/03/2024');
+AUTOJOURNAL.TRANSITEM('Accountcode','313');
+AUTOJOURNAL.TRANSITEM('GrossAmount','4100.00');
+AUTOJOURNAL.TRANSITEM('Description','Accounting and general expenses per IR3 2024');
+AUTOJOURNAL.TRANSITEM('YearNo','2024');
+<mark>AUTOJOURNAL.TRANSITEM('TransactionNotes','IR3 2024 IR10 professional and consulting fees 4,100.00 per the 2024 group worksheet, ABC NO 2 TRUST column. Posted to TAX only. Contra 680 Bank Virtual Account.');</mark>
+AUTOJOURNAL.TRANSITEM('DocummentName','Example Group Consolidated Profit and Loss 31 March 2024.xlsx');
+AUTOJOURNAL.TRANSITEM('BankPaymentType','');
+AUTOJOURNAL.TRANSITEM('BankDetails','');
+AUTOJOURNAL.TRANSITEM('BankParticulars','');
+AUTOJOURNAL.TRANSITEM('BankCode','');
+AUTOJOURNAL.TRANSITEM('BankReference','');
+AUTOJOURNAL.TRANSITEM('ToFromAccountID','');
+AUTOJOURNAL.TRANSITEM('GROSSDIVIDEND','0.00');
+AUTOJOURNAL.TRANSITEM('NETDIVIDEND','0.00');
+AUTOJOURNAL.TRANSITEM('IMPCRDIVIDEND','0.00');
+AUTOJOURNAL.TRANSITEM('RWTDIVIDEND','0.00');
+AUTOJOURNAL.TRANSITEM('PIEDivGross','0.00');
+AUTOJOURNAL.TRANSITEM('PIEDivGrossNet','0.00');
+AUTOJOURNAL.TRANSITEM('PIEDivImputed','0.00');
+AUTOJOURNAL.TRANSITEM('PIEDIvExcluded','0.00');
+AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend','0.00');
+AUTOJOURNAL.ADD();
+rows = AUTOJOURNAL.PROCESS();</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>AUTOJOURNAL.TRANSITEM(field, value) / TRANSITEM(field)</code></td><td>Write or read a field of the Financial Transaction Item in focus.</td></tr><tr><td><code>AUTOJOURNAL.GETROW(n)</code></td><td>Put Financial Transaction Item n in focus.</td></tr></table></details>
+<div class="nav"><a href="jnl-pages.html"><small>&larr; Previous</small><b>Journal pages</b></a><a class="nx" href="jnl-posting-cycle.html"><small>Next &rarr;</small><b>The posting cycle</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

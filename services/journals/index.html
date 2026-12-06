@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The journal system - DACS services guide</title>
+<meta name="description" content="Journal types, journal pages and Financial Transaction Items - posted to every trial balance the entity needs, and reposted by difference.">
+<link rel="stylesheet" href="../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>The journal system</h1><p>Journal types, journal pages and Financial Transaction Items - posted to every trial balance the entity needs, and reposted by difference.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <b>The journal system</b></p><p class="intro">The journal system is the posting engine of DACS. It is built in three levels: a <b>journal type</b> is the kind of journal - general journals, bank journals, asset journals, portfolio journals, sundry creditors, tax adjustment journals - and carries the names of the trial balances its journals post to; a <b>journal page</b> - a bank statement, a broker statement or a general journal - holds its totals, control figures and posting statistics; and the page's <b>Financial Transaction Items</b> carry everything a source document can say about one transaction.</p><p>Posting runs in passes: the default trial balance, the named trial balance and, when needed, the TAX trial balance, each from the same Financial Transaction Items. Every Financial Transaction Item remembers what it last posted, so a page posted again posts only what has changed - the engine is built to be re-run.</p><p>It is seen best in action in <b>automatic journals</b>, where a script finds, adds and corrects Financial Transaction Items and posts them with no one at the mouse.</p></div>
+<div class="card"><h2>In this section</h2><div class="grid" style="padding:0"><a class="svc" href="jnl-structure.html"><b>Types, pages and Financial Transaction Items</b><span>Types, pages and Financial Transaction Items: files and script lists.</span></a><a class="svc" href="jnl-types.html"><b>Journal types</b><span>The kind of journal - general, bank, asset, portfolio, creditors, tax adjustment - and the trial balances its journals post to.</span></a><a class="svc" href="jnl-pages.html"><b>Journal pages</b><span>Contra account, balances, control totals and source.</span></a><a class="svc" href="jnl-financial-transaction-items.html"><b>The Financial Transaction Item</b><span>Everything one financial transaction carries.</span></a><a class="svc" href="jnl-posting-cycle.html"><b>The posting cycle</b><span>Check, number, copy and post pass by pass.</span></a><a class="svc" href="../multitb/index.html"><b>Multi trial balances</b><span>One entry, up to three postings: full books, a ledger of its own kind, and a tax ledger.</span></a><a class="svc" href="jnl-net-reposting.html"><b>Net reposting</b><span>New, edited and unchanged Financial Transaction Items: only the difference posts.</span></a><a class="svc" href="jnl-contra.html"><b>Contra accounts</b><span>Contra pages and general journals.</span></a><a class="svc" href="jnl-statistics.html"><b>Posting statistics</b><span>What each posting did, counted on the page.</span></a><a class="svc" href="auto-journals.html"><b>Automatic journals</b><span>Find, add, correct and post Financial Transaction Items by script, with an audit file.</span></a><a class="svc" href="jnl-unattended.html"><b>Unattended posting</b><span>Posting with no windows and no questions.</span></a><a class="svc" href="../data-sources.html"><b>Reading data from Excel</b><span>Point DACS at a workbook and range, map the columns, and import the rows.</span></a><a class="svc" href="../excel-imports.html"><b>Import bank statements and journals</b><span>Read a bank statement or journal from an Excel workbook and post it, by hand or automatically.</span></a><a class="svc" href="../correcting-journals.html"><b>Correct and repost journals</b><span>Check a posting, correct amounts, take a journal out of the trial balances or bring it into tax.</span></a></div></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="jnl-structure.html"><b>&#128209; Three levels</b><span>Journal types (the kinds of journal), journal pages and Financial Transaction Items, each kept in its own file and each a script object.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="jnl-posting-cycle.html"><b>&#128202; Many trial balances from one page</b><span>Default, named and TAX passes from the same Financial Transaction Items.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="jnl-net-reposting.html"><b>&#128260; Repost by difference</b><span>Only what changed since the last posting reaches the trial balances.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="auto-journals.html"><b>&#129302; Automatic journals</b><span>Scripts find, add, correct and post Financial Transaction Items, with an audit file of every change.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="JOURNALTYPE.AddType(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+JOURNAL.ADDSTATEMENT(&#x27;BNKCASHANZ&#x27;,&#x27;ANZ Cheque Account&#x27;,&#x27;ANZ BANK&#x27;,&#x27;680&#x27;);"><button class="copy" type="button">Copy</button>JOURNALTYPE.AddType('BNKCASHANZ','Bank Cash Anz','CASH','CONSOLIDATED');
+JOURNAL.ADDSTATEMENT('BNKCASHANZ','ANZ Cheque Account','ANZ BANK','680');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Set up a bank journal type and statement, and import the statement from Excel</h3><p>JOURNALTYPE.AddType names the type, its named trial balance and its default trial balance. JOURNAL.ADDSTATEMENT adds the statement page with its contra bank account; the reported totals are the statement's own, to check the import against.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+JOURNAL.TRANSACTION(&#x27;BEGIN&#x27;);
+JOURNALTYPE.AddType(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+JOURNAL.ENTITY(&#x27;ABCNO3COYDEMO&#x27;);
+JOURNAL.YEARNO(&#x27;2026&#x27;);
+JOURNAL.ADDSTATEMENT(&#x27;BNKCASHANZ&#x27;,&#x27;ANZ Cheque Account&#x27;,&#x27;ANZ BANK&#x27;,&#x27;680&#x27;);
+JOURNAL.REPORTEDCREDITS(&#x27;-413889.51&#x27;);
+JOURNAL.REPORTEDDEBITS(&#x27;413424.86&#x27;);
+JOURNAL.DELETEONLOAD();
+JOURNAL.ACTION(&#x27;POST&#x27;);
+TRIALBALANCE.DELETEONLOAD();
+MAPCOLUMNRANGE.TOOBJECT(&#x27;JOURNALTRANSACTIONLIST&#x27;);
+COLUMNRANGE.KEYCOL(&#x27;48&#x27;);
+COLUMNRANGE.COLUMNFIELDS(&quot;1&quot;,&quot;IDNO&quot;,&quot;2&quot;,&quot;DATE&quot;,&quot;3&quot;,&quot;ACCOUNTCODE&quot;,&quot;4&quot;,&quot;DESCRIPTION&quot;,&quot;6&quot;,&quot;GROSSAMOUNT&quot;,&quot;7&quot;,&quot;TAXAMOUNT&quot;,&quot;8&quot;,&quot;NETAMOUNT&quot;);
+COLUMNRANGE.ROW(&#x27;2&#x27;);
+COLUMNRANGE.COLUMN(&#x27;48&#x27;);
+COLUMNRANGE.COLUMNS(&#x27;8&#x27;);
+COLUMNRANGE.ROWS(&#x27;10&#x27;);
+DATASOURCE.CMD(&#x27;MSEXCEL&#x27;,&#x27;TABLE&#x27;,&#x27;READ&#x27;);
+DATASOURCE.SOURCETYPE(&#x27;MSEXCEL&#x27;);
+DATASOURCE.SOURCENAME(&#x27;Transactions&#x27;);
+DATASOURCE.NAME(&#x27;ABCNO3COYDEMO 2026 ANZ Cheque Account_Transactions.xlsm&#x27;);
+DATASOURCE.READ();
+JOURNAL.TRANSACTION(&#x27;END&#x27;);
+DATASOURCE.DATAEVENTOBJECT(&#x27;JOURNALTRANSACTIONLIST&#x27;);
+DATASOURCE.DESCRIPTION(&#x27;CASH JOURNAL IMPORT&#x27;);
+DATASOURCE.IMPORTMANUAL(&#x27;JOURNAL&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
+JOURNAL.TRANSACTION('BEGIN');
+<mark>JOURNALTYPE.AddType('BNKCASHANZ','Bank Cash Anz','CASH','CONSOLIDATED');</mark>
+JOURNAL.ENTITY('ABCNO3COYDEMO');
+JOURNAL.YEARNO('2026');
+<mark>JOURNAL.ADDSTATEMENT('BNKCASHANZ','ANZ Cheque Account','ANZ BANK','680');</mark>
+JOURNAL.REPORTEDCREDITS('-413889.51');
+JOURNAL.REPORTEDDEBITS('413424.86');
+JOURNAL.DELETEONLOAD();
+JOURNAL.ACTION('POST');
+TRIALBALANCE.DELETEONLOAD();
+MAPCOLUMNRANGE.TOOBJECT('JOURNALTRANSACTIONLIST');
+COLUMNRANGE.KEYCOL('48');
+COLUMNRANGE.COLUMNFIELDS("1","IDNO","2","DATE","3","ACCOUNTCODE","4","DESCRIPTION","6","GROSSAMOUNT","7","TAXAMOUNT","8","NETAMOUNT");
+COLUMNRANGE.ROW('2');
+COLUMNRANGE.COLUMN('48');
+COLUMNRANGE.COLUMNS('8');
+COLUMNRANGE.ROWS('10');
+DATASOURCE.CMD('MSEXCEL','TABLE','READ');
+DATASOURCE.SOURCETYPE('MSEXCEL');
+DATASOURCE.SOURCENAME('Transactions');
+DATASOURCE.NAME('ABCNO3COYDEMO 2026 ANZ Cheque Account_Transactions.xlsm');
+DATASOURCE.READ();
+JOURNAL.TRANSACTION('END');
+DATASOURCE.DATAEVENTOBJECT('JOURNALTRANSACTIONLIST');
+DATASOURCE.DESCRIPTION('CASH JOURNAL IMPORT');
+DATASOURCE.IMPORTMANUAL('JOURNAL');</div><h3>A tax adjustment journal that posts to TAX only</h3><p>Five values: type, description, type name, named trial balance and default trial balance. TAXADJ names TAX and no default, so it posts once - to the TAX trial balance - and the accounts are untouched.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 3 COY LTD&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;TAXADJ&#x27;,&#x27;Tax return adjustments&#x27;,&#x27;TAXADJ&#x27;,&#x27;TAX&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;TAXFEES&#x27;,&#x27;Accountancy fees per IR4 2026&#x27;,&#x27;690&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;NO&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,&#x27;31/03/2026&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,&#x27;313&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;115.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,&#x27;Accounting fees per IR4 2026&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;YearNo&#x27;,&#x27;2026&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,&#x27;IR4 2026 accounting fees 115.00. Contra 690 Shareholder Loans.&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;DocummentName&#x27;,&#x27;2026 Tax Return - ABC NO 3 COY LTD.pdf&#x27;);
+AUTOJOURNAL.ADD();
+rows = AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC NO 3 COY LTD');
+AUTOJOURNAL.YEARNO('2026');
+AUTOJOURNAL.JOURNALTYPE('TAXADJ','Tax return adjustments','TAXADJ','TAX','');
+AUTOJOURNAL.JOURNALNAME('TAXFEES','Accountancy fees per IR4 2026','690');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('NO');
+AUTOJOURNAL.TRANSITEM('Date','31/03/2026');
+AUTOJOURNAL.TRANSITEM('Accountcode','313');
+AUTOJOURNAL.TRANSITEM('GrossAmount','115.00');
+AUTOJOURNAL.TRANSITEM('Description','Accounting fees per IR4 2026');
+AUTOJOURNAL.TRANSITEM('YearNo','2026');
+AUTOJOURNAL.TRANSITEM('TransactionNotes','IR4 2026 accounting fees 115.00. Contra 690 Shareholder Loans.');
+AUTOJOURNAL.TRANSITEM('DocummentName','2026 Tax Return - ABC NO 3 COY LTD.pdf');
+AUTOJOURNAL.ADD();
+rows = AUTOJOURNAL.PROCESS();</div><h3>Correct a broker statement and repost it, with the TAX posting</h3><p>LOAD brings each Financial Transaction Item back with what it last posted, so each change posts only its difference - to the default, CASH and TAX trial balances.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 3 COY LTD&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;CASHANZSECURTIES&#x27;,&#x27;ANZ Securities NZ multi currency&#x27;,&#x27;CASHANZSECURTIES&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;ANZ SECURITIES&#x27;,&#x27;ANZ Securities Account&#x27;,&#x27;683&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;YES&#x27;);
+AUTOJOURNAL.LOAD();
+AUTOJOURNAL.GETROW(1);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;-150&#x27;);
+AUTOJOURNAL.UPDATE();
+AUTOJOURNAL.GETROW(2);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;-42000&#x27;);
+AUTOJOURNAL.UPDATE();
+AUTOJOURNAL.GETROW(3);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;58000&#x27;);
+AUTOJOURNAL.UPDATE();
+AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC NO 3 COY LTD');
+AUTOJOURNAL.YEARNO('2026');
+AUTOJOURNAL.JOURNALTYPE('CASHANZSECURTIES','ANZ Securities NZ multi currency','CASHANZSECURTIES','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('ANZ SECURITIES','ANZ Securities Account','683');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('YES');
+AUTOJOURNAL.LOAD();
+AUTOJOURNAL.GETROW(1);
+AUTOJOURNAL.TRANSITEM('GrossAmount','-150');
+AUTOJOURNAL.UPDATE();
+AUTOJOURNAL.GETROW(2);
+AUTOJOURNAL.TRANSITEM('GrossAmount','-42000');
+AUTOJOURNAL.UPDATE();
+AUTOJOURNAL.GETROW(3);
+AUTOJOURNAL.TRANSITEM('GrossAmount','58000');
+AUTOJOURNAL.UPDATE();
+AUTOJOURNAL.PROCESS();</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>AUTOJOURNAL.JOURNALTYPE / JOURNALNAME / LOAD / FINDTRANS / TRANSITEM / ADD / UPDATE / PROCESS</code></td><td>The automatic journal.</td></tr><tr><td><code>JOURNALTYPE.AddType / JOURNAL.ADDSTATEMENT / REPORTEDDEBITS / REPORTEDCREDITS / ACTION</code></td><td>Journals from imports.</td></tr></table></details>
+<div class="nav"><a href="../smartchart/smartchart-reference.html"><small>&larr; Previous</small><b>All smart chart properties</b></a><a class="nx" href="jnl-structure.html"><small>Next &rarr;</small><b>Types, pages and Financial Transaction Items</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

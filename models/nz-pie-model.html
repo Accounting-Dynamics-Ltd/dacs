@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIE and dividend parts - DACS model diagrams</title>
+<meta name="description" content="How one PIE dividend splits into its tax parts, where each part goes, and what the cash and tax columns show.">
+<link rel="stylesheet" href="../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="index.html">&larr; All models</a><span class="brand">Accounting Dynamics</span><h1>PIE and dividend parts</h1><p>How one PIE dividend splits into its tax parts, where each part goes, and what the cash and tax columns show.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <a href="index.html"><b>Model diagrams</b></a> &middot; Guide: <a href="../services/nz/nz-pie-dividends.html"><b>PIE and dividend income</b></a></p></div>
+<div class="card"><h2>One PIE dividend - ABC NO 2 TRUST</h2><div class="dg"><div class="node t6"><b>PIE dividend 640.07</b><small>Financial Transaction Item on 181</small><span>Entered once, with its parts.</span></div><div class="down"><em>split into parts</em></div><div class="row3"><div class="node t1"><b>Imputed 161.67</b><small>PIEDivImputed</small><span>The taxable part.</span></div><div class="node t3"><b>Excluded 478.40</b><small>PIEDIvExcluded</small><span>Tax free; carried to the virtual reserve 691.</span></div><div class="node t4"><b>Imputation credit 62.87</b><small>PIEIMPCRDividend</small><span>Reduces tax; never enters income.</span></div></div><div class="down"><em>posted</em></div><div class="flow"><div class="node t2"><b>CASH column</b><span>Net profit -440.07 - what was banked.</span></div><div class="rt">&#10140;</div><div class="node t5"><b>TAX column</b><span>Net profit after excluding 478.40 tax free income: 38.33.</span></div></div></div><p>640.07 = 161.67 imputed + 478.40 excluded. The reserve 691 shows -478.40 but, being virtual, joins no total, and net assets stay equal and opposite to closing capital.</p></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,&#x27;181&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;-640.07&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,&#x27;-161.67&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDIvExcluded&#x27;,&#x27;-478.40&#x27;);
+AUTOJOURNAL.ADD();
+AUTOJOURNAL.TAXPOSTING(&#x27;YES&#x27;);
+AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>AUTOJOURNAL.TRANSITEM('Accountcode','181');
+AUTOJOURNAL.TRANSITEM('GrossAmount','-640.07');
+AUTOJOURNAL.TRANSITEM('PIEDivImputed','-161.67');
+AUTOJOURNAL.TRANSITEM('PIEDIvExcluded','-478.40');
+AUTOJOURNAL.ADD();
+AUTOJOURNAL.TAXPOSTING('YES');
+AUTOJOURNAL.PROCESS();</div></div>
+<div class="nav"><a href="dd-drivers-model.html"><small>&larr; Previous model</small><b>Databases reached</b></a><a class="nx" href="utcp-model.html"><small>Next model &rarr;</small><b>UTCP and the Tax AI Co Pilot</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

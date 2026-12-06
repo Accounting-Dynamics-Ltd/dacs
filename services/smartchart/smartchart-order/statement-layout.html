@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Statement layout - Report order and account identity - DACS services guide</title>
 <meta name="description" content="Lay out profit and loss, balance sheet, capital and tax reconciliation in the order you want.">
-<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -17,11 +17,27 @@ SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER(&#x27;302&#x27;,2,5,1);
 SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER(&#x27;305&#x27;,2,5,2);"><button class="copy" type="button">Copy</button>SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER('PLEXPTITLE',2,5,0);
 SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER('302',2,5,1);
 SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER('305',2,5,2);</div></div></div></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER(&#x27;PLEXPTITLE&#x27;,2,5,0);
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER(&#x27;PLEXPTITLE&#x27;,2,5,0);
 SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER(&#x27;302&#x27;,2,5,1);
 SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER(&#x27;305&#x27;,2,5,2);"><button class="copy" type="button">Copy</button>SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER('PLEXPTITLE',2,5,0);
 SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER('302',2,5,1);
-SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER('305',2,5,2);</div></div>
+SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER('305',2,5,2);</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Entity Smartchart Setup</h3><p>From the DACS script &ldquo;Entity Smartchart Setup&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER(&#x27;180&#x27;,2,2,1);
+SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER(&#x27;181&#x27;,2,2,2);
+SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER(&#x27;302&#x27;,2,5,1);
+SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER(&#x27;680&#x27;,2,9,1);
+SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER(&#x27;690&#x27;,2,10,1);
+SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER(&#x27;691&#x27;,2,10,2);
+SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER(&#x27;PLEXPTITLE&#x27;,2,5,0);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER('180',2,2,1);
+SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER('181',2,2,2);
+<mark>SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER('302',2,5,1);</mark>
+SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER('680',2,9,1);
+SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER('690',2,10,1);
+SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER('691',2,10,2);
+<mark>SMARTCHART.ACCOUNTORDER.ACCOUNTLIST1ORDER('PLEXPTITLE',2,5,0);</mark></div></div>
 <div class="nav"><a href="../smartchart-order.html"><small>&larr; Back to</small><b>Report order and account identity</b></a><a class="nx" href="debit-or-credit-alternative.html"><small>Next &rarr;</small><b>Debit or credit alternative</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>

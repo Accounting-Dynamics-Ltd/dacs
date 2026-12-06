@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Posting statistics - DACS services guide</title>
+<meta name="description" content="What every posting run did, written to the journal page.">
+<link rel="stylesheet" href="../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Posting statistics</h1><p>What every posting run did, written to the journal page.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>The journal system</b></a></p><p class="intro">Every journal page carries a full statistics record about itself - 53 properties - kept in the journal list beside its Financial Transaction Items. It is not a job or a separate process: the posting run, the import and the journal itself write to it, and it is saved with the page.</p><p>It records who and what the page is, what kind of journal it is, its statement balances, its totals and control totals, what the last posting did, the period and year it covers, when it was created and changed, where its data came from, and how its items are numbered and linked.</p></div>
+<div class="card"><h2>How each Financial Transaction Item is classed when it posts</h2><p>Before an item posts it is checked and classed. The checks record whether its date falls in the year, falls outside the year or is missing, and whether its account code was found in the smart chart, not found, or is blank. The class decides what posts:</p><ul><li><b>Posted</b> - already posted at its amount; nothing to send.</li><li><b>New</b> - never posted: with no tax, with tax, with a private portion, with tax and a private portion, or a PIE item.</li><li><b>Edited</b> - posted before at a different amount, in the same five forms; only the difference is sent.</li></ul><p>The counts on the page are the totals of these classes for the run.</p></div>
+<div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>Journaldescription, DescriptionOfJournals, JnlNo, IDNO</code></td><td>identity</td><td>The page name - its key - a longer description, the journal number given when the page is added, and the record number.</td></tr><tr><td><code>JnlTypename, JournalGroup, JnlTbSection</code></td><td>kind</td><td>The journal type, the group taken from it - cash book, general ledger, debtors, creditors, stock, asset depreciation - and the trial balance section.</td></tr><tr><td><code>JnlSourceType, JnlConsolidated, AutoDoubleEntry</code></td><td>kind</td><td>Statement or journal; consolidated when its transactions cover several dates; automatic double entry for bank statements and cash books.</td></tr><tr><td><code>JnlContraAccount, JnlContraStatus</code></td><td>contra</td><td>The bank, credit card or broker account on the other side of every item; status 1 no contra, 2 a contra page.</td></tr><tr><td><code>JnlTaxType, JnlPostYtdType</code></td><td>tax and posting</td><td>The sales tax type; and the year to date figure posted to - YTD, YTDMOD, YTDPERIODIC or YTDTAX.</td></tr><tr><td><code>JnlOpeningbalance, JnlPreviousClosingbalance, JnlBalance, JnlClosingbalance</code></td><td>statement balances</td><td>Opening balance, the previous statement's closing balance, and the balance and closing balance worked out at each posting.</td></tr><tr><td><code>JnldebitCredit, JnlTotaldebits, JnlTotalCredits</code></td><td>totals</td><td>The net of the differences posted, and the page's debit and credit totals.</td></tr><tr><td><code>JnlContraTotaldebits, JnlContraTotalCredits</code></td><td>contra totals</td><td>Contra debits and credits of the posting.</td></tr><tr><td><code>JnlReportedTotaldebits, JnlReportedTotalCredits</code></td><td>control totals</td><td>The totals the source document reports, to check the page against.</td></tr><tr><td><code>JnlCount, JnlPostedCount, JnlReposted, JnlNoChange</code></td><td>posting counts</td><td>Items on the page, items posted, corrections reposted, items with nothing to post.</td></tr><tr><td><code>JnlNoCodes, JnlCodesUnmatched, JnlUnmatched, JnlNoDate, JnlNoYearNo</code></td><td>exception counts</td><td>Items with no account code; with an account not in the smart chart, and their positions; with no date; with no year.</td></tr><tr><td><code>JnlFromDate, JnlToDate, YearNo, YearBalanceDate</code></td><td>period</td><td>The dates the page covers, its year and the year's balance date.</td></tr><tr><td><code>DateofJournalCreated, DateofJournalModified, DateofJournalInfoModified, TimeofJournalInfoModified</code></td><td>history</td><td>When the page was created, when its items were last changed, and when its details were last changed.</td></tr><tr><td><code>JnldataSourceType, JnldataSourceName, JnldataSourceDataName, JnldataSourceDataFullName, JnldataTransactionsFileName</code></td><td>data source</td><td>The kind of source - Excel, XML, a database or a client data request - the sheet or source name, the workbook or database, its full path, and the file of items imported.</td></tr><tr><td><code>JnlTransactionName, JnlTransIDNo, JnlTransIDNoLast</code></td><td>items</td><td>The file of the page's Financial Transaction Items; their numbering from 1, and the last number given so none is reused.</td></tr><tr><td><code>Financialentity, FinancialentityGUID, JnlNoLink</code></td><td>entity and links</td><td>The entity of the page, its unique identity, and a linked journal number - a bank statement links to another entity through it.</td></tr></table></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="jnl-statistics/what-the-run-did.html"><b>&#128290; What the run did</b><span>Items on the page, posted, corrections reposted, and nothing to post.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="jnl-statistics/items-left-out.html"><b>&#128269; Items left out</b><span>No account code, or an account not in the chart - with the positions listed.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="jnl-statistics/totals-and-balances.html"><b>&#128200; Totals and balances</b><span>Net posted, the statement balance, contra totals, and the reported totals to check against.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="jnl-statistics/financial-transaction-item-posting-count.html"><b>&#128260; Financial Transaction Item posting count</b><span>Raised by one at every posting of the Financial Transaction Item.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>The statistics are written only when a run posts at least one item, so the page keeps the figures of its last real posting.</li><li>Each Financial Transaction Item keeps its own posting count as well - TransactionProcessItemNo, with the count before the last posting in TransactionProceedIteMo.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="AUTOJOURNAL.LOAD();
+AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>AUTOJOURNAL.LOAD();
+AUTOJOURNAL.PROCESS();</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>AutoJournal LoadTest</h3><p>From the DACS script &ldquo;AutoJournal LoadTest&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCLOADTEST&#x27;,&#x27;ABC LOAD TEST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC LOAD TEST&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;GENERALEXPENSE&#x27;,&#x27;General expense&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;NO&#x27;);
+AUTOJOURNAL.LOAD();
+for (r = 1; r &lt;= 100; r = r + 1)
+{
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,&#x27;302&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;1.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,&#x27;Load test row &#x27; .. r);
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,&#x27;30/06/2025&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;YearNo&#x27;,&#x27;2026&#x27;);
+AUTOJOURNAL.ADD();
+}
+AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCLOADTEST','ABC LOAD TEST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC LOAD TEST');
+AUTOJOURNAL.YEARNO('2026');
+<mark>AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','BNKCASHANZ','CASH','CONSOLIDATED');</mark>
+<mark>AUTOJOURNAL.JOURNALNAME('GENERALEXPENSE','General expense','680');</mark>
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('NO');
+<mark>AUTOJOURNAL.LOAD();</mark>
+for (r = 1; r &lt;= 100; r = r + 1)
+{
+AUTOJOURNAL.TRANSITEM('Accountcode','302');
+AUTOJOURNAL.TRANSITEM('GrossAmount','1.00');
+AUTOJOURNAL.TRANSITEM('Description','Load test row ' .. r);
+AUTOJOURNAL.TRANSITEM('Date','30/06/2025');
+AUTOJOURNAL.TRANSITEM('YearNo','2026');
+AUTOJOURNAL.ADD();
+}
+<mark>AUTOJOURNAL.PROCESS();</mark></div><h3>AutoJournal General Expense</h3><p>From the DACS script &ldquo;AutoJournal General Expense&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 3 COY LTD&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;GENERALEXPENSE&#x27;,&#x27;General expense&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;YES&#x27;);
+AUTOJOURNAL.LOAD();
+AUTOJOURNAL.GETROW(&#x27;1&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,&#x27;302&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;200.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,&#x27;General expense&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,&#x27;30/06/2025&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;YearNo&#x27;,&#x27;2026&#x27;);
+AUTOJOURNAL.UPDATE();
+AUTOJOURNAL.PROCESS();
+TRIALBALANCE.GETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;302&#x27;,&#x27;YTDCRDR&#x27;,0);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC NO 3 COY LTD');
+AUTOJOURNAL.YEARNO('2026');
+<mark>AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','BNKCASHANZ','CASH','CONSOLIDATED');</mark>
+<mark>AUTOJOURNAL.JOURNALNAME('GENERALEXPENSE','General expense','680');</mark>
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('YES');
+<mark>AUTOJOURNAL.LOAD();</mark>
+AUTOJOURNAL.GETROW('1');
+AUTOJOURNAL.TRANSITEM('Accountcode','302');
+AUTOJOURNAL.TRANSITEM('GrossAmount','200.00');
+AUTOJOURNAL.TRANSITEM('Description','General expense');
+AUTOJOURNAL.TRANSITEM('Date','30/06/2025');
+AUTOJOURNAL.TRANSITEM('YearNo','2026');
+AUTOJOURNAL.UPDATE();
+<mark>AUTOJOURNAL.PROCESS();</mark>
+TRIALBALANCE.GETBAL('ABCNO3COYDEMO','2026','302','YTDCRDR',0);</div><h3>Fees Decrease</h3><p>From the DACS script &ldquo;Fees Decrease&rdquo;, with the example entities.</p><div class="code" data-code="changeamount = -25;
+trnaccount   = &#x27;305&#x27;;
+trnnotes     = &#x27;Accounting Fees - Accounting Dynamics Consulting Invoice 31 Dated 30/06/2025&#x27;;
+FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 2 TRUST&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.AUDITON();
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;GENERALEXPENSE&#x27;,&#x27;General expense&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;YES&#x27;);
+staged = AUTOJOURNAL.LOAD();
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,trnaccount);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,trnnotes);
+found = AUTOJOURNAL.FINDTRANS(&#x27;Accountcode,TransactionNotes&#x27;);
+if(found == 0)
+else
+wasamt = AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,wasamt + changeamount);
+AUTOJOURNAL.UPDATE();
+end
+rows = AUTOJOURNAL.PROCESS();
+AUTOJOURNAL.AUDITOFF();"><button class="copy" type="button">Copy</button>changeamount = -25;
+trnaccount   = '305';
+trnnotes     = 'Accounting Fees - Accounting Dynamics Consulting Invoice 31 Dated 30/06/2025';
+FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC NO 2 TRUST');
+AUTOJOURNAL.YEARNO('2026');
+AUTOJOURNAL.AUDITON();
+<mark>AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','BNKCASHANZ','CASH','CONSOLIDATED');</mark>
+<mark>AUTOJOURNAL.JOURNALNAME('GENERALEXPENSE','General expense','680');</mark>
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('YES');
+<mark>staged = AUTOJOURNAL.LOAD();</mark>
+AUTOJOURNAL.TRANSITEM('Accountcode',trnaccount);
+AUTOJOURNAL.TRANSITEM('TransactionNotes',trnnotes);
+found = AUTOJOURNAL.FINDTRANS('Accountcode,TransactionNotes');
+if(found == 0)
+else
+wasamt = AUTOJOURNAL.TRANSITEM('GrossAmount');
+AUTOJOURNAL.TRANSITEM('GrossAmount',wasamt + changeamount);
+AUTOJOURNAL.UPDATE();
+end
+<mark>rows = AUTOJOURNAL.PROCESS();</mark>
+AUTOJOURNAL.AUDITOFF();</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>AUTOJOURNAL.PROCESS()</code></td><td>Posts; the statistics are written to the page.</td></tr></table></details>
+<div class="nav"><a href="jnl-contra.html"><small>&larr; Previous</small><b>Contra accounts</b></a><a class="nx" href="auto-journals.html"><small>Next &rarr;</small><b>Automatic journals</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

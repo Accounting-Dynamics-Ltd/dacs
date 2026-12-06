@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Enter the parts - PIE and dividend income - DACS services guide</title>
 <meta name="description" content="Enter PIEDivGross, PIEDivImputed, PIEDIvExcluded and PIEIMPCRDividend with the dividend.">
-<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -16,7 +16,7 @@
 FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
 AUTOJOURNAL.ENTITY(&#x27;ABC NO 2 TRUST&#x27;);
 AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
-AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
 AUTOJOURNAL.JOURNALNAME(&#x27;PIEDIVIDEND&#x27;,&#x27;PIE dividend&#x27;,&#x27;680&#x27;);
 AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
 AUTOJOURNAL.TAXPOSTING(&#x27;YES&#x27;);
@@ -24,7 +24,7 @@ AUTOJOURNAL.LOAD();"><button class="copy" type="button">Copy</button>FINANCIALFO
 FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
 AUTOJOURNAL.ENTITY('ABC NO 2 TRUST');
 AUTOJOURNAL.YEARNO('2026');
-AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','BNKCASHANZ','CASH','CONSOLIDATED');
 AUTOJOURNAL.JOURNALNAME('PIEDIVIDEND','PIE dividend','680');
 AUTOJOURNAL.ACTION('POST');
 AUTOJOURNAL.TAXPOSTING('YES');
@@ -43,39 +43,75 @@ AUTOJOURNAL.TRANSITEM('PIEDIvExcluded','-478.40');
 AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend','62.87');
 AUTOJOURNAL.ADD();
 AUTOJOURNAL.PROCESS();</div></div></div></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27;,&#x27;-640.07&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,&#x27;-161.67&#x27;);"><button class="copy" type="button">Copy</button>AUTOJOURNAL.TRANSITEM('PIEDivGross','-640.07');
+AUTOJOURNAL.TRANSITEM('PIEDivImputed','-161.67');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>ARG PIE Post</h3><p>From the DACS script &ldquo;ARG PIE Post&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
 FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
 AUTOJOURNAL.ENTITY(&#x27;ABC NO 2 TRUST&#x27;);
 AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
-AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
-AUTOJOURNAL.JOURNALNAME(&#x27;PIEDIVIDEND&#x27;,&#x27;PIE dividend&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;PIEDIVIDEND&#x27;,&#x27;Argosy PIE dividend&#x27;,&#x27;680&#x27;);
 AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
 AUTOJOURNAL.TAXPOSTING(&#x27;YES&#x27;);
-AUTOJOURNAL.LOAD();
-AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,&#x27;181&#x27;);
-AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;-640.07&#x27;);
-AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27;,&#x27;-640.07&#x27;);
-AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,&#x27;-161.67&#x27;);
-AUTOJOURNAL.TRANSITEM(&#x27;PIEDIvExcluded&#x27;,&#x27;-478.40&#x27;);
-AUTOJOURNAL.TRANSITEM(&#x27;PIEIMPCRDividend&#x27;,&#x27;62.87&#x27;);
-AUTOJOURNAL.ADD();
-AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+staged = AUTOJOURNAL.LOAD();
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,trnaccount);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,trndesc);
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,trndate);
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,trnaccount);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,trndesc);
+AUTOJOURNAL.TRANSITEM(&#x27;YearNo&#x27;,&#x27;2026&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGrossNet&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,trnimputed);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDIvExcluded&#x27;,trnexcluded);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEIMPCRDividend&#x27;,trnimpcr);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,trnnotes);
+idno = AUTOJOURNAL.ADD();
+wasamt = AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,trndate);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGrossNet&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,trnimputed);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDIvExcluded&#x27;,trnexcluded);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEIMPCRDividend&#x27;,trnimpcr);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,trnnotes);
+nowamt  = AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;);
+posted  = AUTOJOURNAL.TRANSITEM(&#x27;postedAmount&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
 FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
 AUTOJOURNAL.ENTITY('ABC NO 2 TRUST');
 AUTOJOURNAL.YEARNO('2026');
-AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','CASH','CONSOLIDATED');
-AUTOJOURNAL.JOURNALNAME('PIEDIVIDEND','PIE dividend','680');
+AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','BNKCASHANZ','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('PIEDIVIDEND','Argosy PIE dividend','680');
 AUTOJOURNAL.ACTION('POST');
 AUTOJOURNAL.TAXPOSTING('YES');
-AUTOJOURNAL.LOAD();
-AUTOJOURNAL.TRANSITEM('Accountcode','181');
-AUTOJOURNAL.TRANSITEM('GrossAmount','-640.07');
-AUTOJOURNAL.TRANSITEM('PIEDivGross','-640.07');
-AUTOJOURNAL.TRANSITEM('PIEDivImputed','-161.67');
-AUTOJOURNAL.TRANSITEM('PIEDIvExcluded','-478.40');
-AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend','62.87');
-AUTOJOURNAL.ADD();
-AUTOJOURNAL.PROCESS();</div></div>
+staged = AUTOJOURNAL.LOAD();
+AUTOJOURNAL.TRANSITEM('Accountcode',trnaccount);
+AUTOJOURNAL.TRANSITEM('Description',trndesc);
+AUTOJOURNAL.TRANSITEM('Date',trndate);
+AUTOJOURNAL.TRANSITEM('Accountcode',trnaccount);
+AUTOJOURNAL.TRANSITEM('Description',trndesc);
+AUTOJOURNAL.TRANSITEM('YearNo','2026');
+AUTOJOURNAL.TRANSITEM('GrossAmount',trngross);
+<mark>AUTOJOURNAL.TRANSITEM('PIEDivGross',trngross);</mark>
+AUTOJOURNAL.TRANSITEM('PIEDivGrossNet',trngross);
+<mark>AUTOJOURNAL.TRANSITEM('PIEDivImputed',trnimputed);</mark>
+AUTOJOURNAL.TRANSITEM('PIEDIvExcluded',trnexcluded);
+AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend',trnimpcr);
+AUTOJOURNAL.TRANSITEM('TransactionNotes',trnnotes);
+idno = AUTOJOURNAL.ADD();
+wasamt = AUTOJOURNAL.TRANSITEM('GrossAmount');
+AUTOJOURNAL.TRANSITEM('Date',trndate);
+AUTOJOURNAL.TRANSITEM('GrossAmount',trngross);
+<mark>AUTOJOURNAL.TRANSITEM('PIEDivGross',trngross);</mark>
+AUTOJOURNAL.TRANSITEM('PIEDivGrossNet',trngross);
+<mark>AUTOJOURNAL.TRANSITEM('PIEDivImputed',trnimputed);</mark>
+AUTOJOURNAL.TRANSITEM('PIEDIvExcluded',trnexcluded);
+AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend',trnimpcr);
+AUTOJOURNAL.TRANSITEM('TransactionNotes',trnnotes);
+nowamt  = AUTOJOURNAL.TRANSITEM('GrossAmount');
+posted  = AUTOJOURNAL.TRANSITEM('postedAmount');</div></div>
 <div class="nav"><a href="../nz-pie-dividends.html"><small>&larr; Back to</small><b>PIE and dividend income</b></a><a class="nx" href="separate-cash-and-tax.html"><small>Next &rarr;</small><b>Separate CASH and TAX</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>

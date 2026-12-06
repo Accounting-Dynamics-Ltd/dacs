@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Databases reached - DACS model diagrams</title>
+<meta name="description" content="Ships with drivers for all the major databases - MS SQL Server, Oracle, SQL Anywhere, SQLite, Btrieve, TopSpeed - and ODBC for every other.">
+<link rel="stylesheet" href="../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="index.html">&larr; All models</a><span class="brand">Accounting Dynamics</span><h1>Databases reached</h1><p>Ships with drivers for all the major databases - MS SQL Server, Oracle, SQL Anywhere, SQLite, Btrieve, TopSpeed - and ODBC for every other.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <a href="index.html"><b>Model diagrams</b></a> &middot; Guide: <a href="../services/dynadata/dd-drivers.html"><b>Enterprise databases</b></a></p></div>
+<div class="card"><h2>Drivers</h2><div class="dg"><div class="row3"><div class="node t1"><b>TOPSPEED</b><small>file</small><span>Fast single-file tables.</span></div><div class="node t1"><b>BTRIEVE</b><small>file</small><span>Btrieve and Pervasive files.</span></div><div class="node t1"><b>ASCII, BASIC, DOS</b><small>file</small><span>Text, comma separated and fixed binary files.</span></div><div class="node t4"><b>MSSQL</b><small>SQL server</small><span>Microsoft SQL Server.</span></div><div class="node t4"><b>ORACLE</b><small>SQL server</small><span>Oracle databases.</span></div><div class="node t4"><b>ODBC</b><small>SQL</small><span>Any ODBC source - Access, MySQL, PostgreSQL and more.</span></div><div class="node t4"><b>SQLITE</b><small>SQL file</small><span>Embedded SQL databases.</span></div><div class="node t4"><b>SQLANYWHERE</b><small>SQL server</small><span>SQL Anywhere.</span></div><div class="node t4"><b>SCALABLE</b><small>SQL server</small><span>Pervasive Scalable SQL.</span></div></div></div><p>Every major database has its own native driver, shipped with the Dyna Data Group; any other database is reached through ODBC. The driver is named per table in addtable, or per connection in sqlconnect, so one dictionary can hold TopSpeed files and SQL Server tables side by side - and join them in one view.</p></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.addtable(&#x27;LEDGER&#x27;,&#x27;LED&#x27;,&#x27;MSSQL&#x27;,&#x27;dbo.Ledger&#x27;);
+dynadict.addtable(&#x27;CUSTOMER&#x27;,&#x27;CUS&#x27;,&#x27;TOPSPEED&#x27;,&#x27;customer.tps&#x27;);"><button class="copy" type="button">Copy</button>dynadict.addtable('LEDGER','LED','MSSQL','dbo.Ledger');
+dynadict.addtable('CUSTOMER','CUS','TOPSPEED','customer.tps');</div></div>
+<div class="nav"><a href="dd-errors-model.html"><small>&larr; Previous model</small><b>Errors and unattended runs</b></a><a class="nx" href="nz-pie-model.html"><small>Next model &rarr;</small><b>PIE and dividend parts</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Re-run safely - What makes DACS different - DACS services guide</title>
 <meta name="description" content="Every journal row remembers what it last posted, so a corrected statement can be posted again and only the differences move.">
-<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="stylesheet" href="../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -15,11 +15,11 @@
 <div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Run the import again with the workbook as saved.</p></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Rows already known are found by their number; only changes post.</p></div></div></div>
 <div class="card note"><h2>Good to know</h2><ul><li>See <a href="../correcting-journals.html">Correct and repost journals</a>.</li></ul></div>
 <div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="AUTOJOURNAL.LOAD();
-found = AUTOJOURNAL.FINDTRANS(&#x27;Accountcode,TransactionNotes&#x27;) + 0;
+found = AUTOJOURNAL.FINDTRANS(&#x27;Accountcode,TransactionNotes&#x27;);
 AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;120.00&#x27;);
 AUTOJOURNAL.UPDATE();
 AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>AUTOJOURNAL.LOAD();
-found = AUTOJOURNAL.FINDTRANS('Accountcode,TransactionNotes') + 0;
+found = AUTOJOURNAL.FINDTRANS('Accountcode,TransactionNotes');
 AUTOJOURNAL.TRANSITEM('GrossAmount','120.00');
 AUTOJOURNAL.UPDATE();
 AUTOJOURNAL.PROCESS();</div></div>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run time architecture - DACS model diagrams</title>
+<meta name="description" content="From one script line to the database: the script object, the verb, the factory, the objects and the drivers.">
+<link rel="stylesheet" href="../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="index.html">&larr; All models</a><span class="brand">Accounting Dynamics</span><h1>Run time architecture</h1><p>From one script line to the database: the script object, the verb, the factory, the objects and the drivers.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <a href="index.html"><b>Model diagrams</b></a> &middot; Guide: <a href="../services/dynadata/dd-script-objects.html"><b>Tables as script objects</b></a></p></div>
+<div class="card"><h2>A verb, end to end</h2><div class="dg"><div class="node t6"><b>Script line</b><small>dynadict.opentable('CUSTOMER')</small><span>Sent by a person, AI or a scheduled run.</span></div><div class="down"><em>the script engine selects the member</em></div><div class="node t1"><b>dynadict - the dictionary as a script object</b><small>selectMember, invoke</small><span>A dictionary verb is run with its values; a table, view or SQL name answers with that object's own script object.</span></div><div class="down"><em>the verb</em></div><div class="node t1"><b>Verb dispatch</b><small>19 verbs: tables, keys, fields, create, open, close, load, SQL, views, log</small><span>One place for scripts and for the program's own calls.</span></div><div class="down"><em>objects made on demand</em></div><div class="node t3"><b>The factory</b><small>file, queue, SQL and view objects</small><span>Each object is made once, joins the program registry with its interfaces, and is kept until the dictionary closes.</span></div><div class="down"><em>each object talks to its driver</em></div><div class="flow"><div class="node t2"><b>File objects</b><span>Tables and linked program files.</span></div><div class="rt">&#10140;</div><div class="node t2"><b>View objects</b><span>Joins over the tables.</span></div><div class="rt">&#10140;</div><div class="node t2"><b>SQL objects</b><span>Connections and statements.</span></div></div><div class="down"></div><div class="node t4"><b>Drivers and databases</b><span>TopSpeed files to MS SQL Server and Oracle.</span></div></div></div>
+<div class="card"><h2>Two ways in</h2><div class="dg"><div class="flow"><div class="node t6"><b>Scripts</b><small>dynadict.verb(...)</small><span>AI, scheduled runs, GUI scripts.</span></div><div class="rt">&#10140;</div><div class="node t6"><b>The program</b><small>application events by verb number</small><span>The same verbs called from the program's own code.</span></div></div><div class="down"><em>both reach</em></div><div class="node t1"><b>The same verb</b><span>So a script and the program always behave the same.</span></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="t = dynadict.table(&#x27;CUSTOMER&#x27;);
+t.clear();
+t.set(&#x27;NAME&#x27;,&#x27;Example Ltd&#x27;);
+t.add();"><button class="copy" type="button">Copy</button>t = dynadict.table('CUSTOMER');
+t.clear();
+t.set('NAME','Example Ltd');
+t.add();</div></div>
+<div class="nav"><a href="dd-er-model.html"><small>&larr; Previous model</small><b>The dictionary data model</b></a><a class="nx" href="dd-lifecycle-model.html"><small>Next model &rarr;</small><b>The life of a table</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

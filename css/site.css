@@ -73,3 +73,46 @@ a.feat-tile.link:hover{box-shadow:0 10px 22px rgba(15,23,42,.12);transform:trans
 .sb{flex:1;min-width:0}
 .card.auto{border-left:6px solid var(--teal);background:#f3faf9}
 .card.auto h2{color:var(--navy)}
+/* model diagrams */
+.dg{display:flex;flex-direction:column;align-items:center;gap:0;margin:10px 0}
+.dg .row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;width:100%}
+.node{position:relative;border-radius:14px;padding:14px 18px;background:#fff;border:2px solid var(--teal);box-shadow:0 6px 16px rgba(15,23,42,.07);width:100%;max-width:760px}
+.node>b{display:block;color:var(--navy);font-size:17px}
+.node>small{display:block;font-family:Consolas,"Courier New",monospace;color:#64748b;font-size:12.5px;margin:2px 0 6px}
+.node>span{display:block;font-size:14.5px;color:#334155}
+.node ul{margin:6px 0 0 18px;padding:0;font-size:14px;color:#334155}
+.node.t1{border-color:#0f766e;background:#f0fdfa}.node.t2{border-color:#2563eb;background:#eff6ff}.node.t3{border-color:#b8862b;background:#fffbeb}
+.node.t4{border-color:#7c3aed;background:#f5f3ff}.node.t5{border-color:#dc2626;background:#fef2f2}.node.t6{border-color:#475569;background:#f8fafc}
+.node .tag{position:absolute;top:-11px;right:14px;background:var(--navy);color:#fff;font-size:11.5px;font-weight:700;letter-spacing:.05em;border-radius:999px;padding:2px 10px}
+.down{width:0;height:34px;border-left:3px solid #94a3b8;position:relative;margin:2px 0 8px}
+.down:after{content:"";position:absolute;left:-9px;bottom:-8px;border:7.5px solid transparent;border-top:10px solid #94a3b8}
+.down>em{position:absolute;left:14px;top:6px;white-space:nowrap;font-size:13px;color:#64748b;font-style:normal}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;width:100%}
+.flow .node{flex:1;min-width:150px;max-width:none}
+.flow .rt{flex:0 0 34px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:26px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13.5px;color:#475569;margin-top:10px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px;border:2px solid}
+table.amt{border-collapse:collapse;margin:8px 0;font-size:14.5px;width:100%}
+table.amt th{background:#f1f5f9;text-align:left;padding:6px 10px}table.amt td{border-top:1px solid #e2e8f0;padding:6px 10px}
+table.amt td.n{text-align:right;font-family:Consolas,"Courier New",monospace}
+.svc.soon{opacity:.6;border-left-style:dashed}
+.code mark{background:rgba(94,234,212,.13);color:inherit;border-left:3px solid #5eead4;margin-left:-8px;padding-left:5px;display:inline-block;width:calc(100% + 3px)}
+a.cat-link{display:flex;align-items:center;gap:18px;padding:20px 26px;margin:28px 0 18px;border-radius:20px;color:#fff;text-decoration:none;background:linear-gradient(120deg,var(--c1),var(--c2));box-shadow:0 10px 28px rgba(15,23,42,.12)}
+a.cat-link:hover{box-shadow:0 14px 34px rgba(15,23,42,.2)}
+.erwrap{overflow-x:auto;background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:10px}
+svg.erd{display:block;width:100%;min-width:900px;height:auto;font-family:"Segoe UI",Arial,sans-serif}
+pre.tree{background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:16px 20px;font-family:Consolas,"Courier New",monospace;font-size:14px;line-height:1.55;overflow-x:auto;color:#0f172a}
+/* photographs behind the hero */
+.hero.photo{background-color:#0b2236;background-size:cover;background-position:center 40%;background-repeat:no-repeat;padding-top:70px;padding-bottom:90px}
+.hero.photo h1,.hero.photo p{text-shadow:0 2px 12px rgba(0,0,0,.6)}
+/* full view photographs */
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.photos figure{margin:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(15,23,42,.12)}
+.photos img{display:block;width:100%;height:auto}
+.photos figcaption{padding:12px 16px;font-size:15px;color:#334155}
+.photos.one{grid-template-columns:1fr}
+a.cat-link .ci{font-size:34px}
+a.cat-link .ct{flex:1}
+a.cat-link .ct b{display:block;font-size:22px}
+a.cat-link .ct small{font-size:15px;opacity:.95}
+a.cat-link .chev{font-size:24px}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Choose a trial balance - Trial balances - DACS services guide</title>
 <meta name="description" content="Work on the default, CASH, TAX or TAXFILED trial balance.">
-<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="stylesheet" href="../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -18,13 +18,49 @@ TRIALBALANCE.LOAD(&#x27;TAXFILED&#x27;,&#x27;SETFOCUS&#x27;);"><button class="co
 TRIALBALANCE.LOAD('TAX','SETFOCUS');
 TRIALBALANCE.LOAD('TAXFILED','SETFOCUS');</div></div></div></div>
 <div class="card note"><h2>Good to know</h2><ul><li>Loading reads the trial balance from its file, replacing what is in memory: save first.</li></ul></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.LOAD(&#x27;CASH&#x27;,&#x27;SETFOCUS&#x27;);
-TRIALBALANCE.LOAD(&#x27;TRIALBALANCEYTD&#x27;,&#x27;SETFOCUS&#x27;);
-TRIALBALANCE.LOAD(&#x27;TAX&#x27;,&#x27;SETFOCUS&#x27;);
-TRIALBALANCE.LOAD(&#x27;TAXFILED&#x27;,&#x27;SETFOCUS&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.LOAD('CASH','SETFOCUS');
-TRIALBALANCE.LOAD('TRIALBALANCEYTD','SETFOCUS');
-TRIALBALANCE.LOAD('TAX','SETFOCUS');
-TRIALBALANCE.LOAD('TAXFILED','SETFOCUS');</div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="TRIALBALANCE.LOAD(&#x27;TAXFILED&#x27;,&#x27;SETFOCUS&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.LOAD('TAXFILED','SETFOCUS');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Tax Filed Values</h3><p>From the DACS script &ldquo;Tax Filed Values&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NZP HOLDINGS  LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+SMARTCHART.LOAD();
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;180&#x27;,&#x27;&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;DescriptionTaxAlias&#x27;,&#x27;Income from dividends (gross)&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;181&#x27;,&#x27;&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;DescriptionTaxAlias&#x27;,&#x27;PIE attributed income&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;GET&#x27;,&#x27;313&#x27;,&#x27;&#x27;);
+SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;DescriptionTaxAlias&#x27;,&#x27;Accounting fees&#x27;);
+SMARTCHART.SAVE();
+TRIALBALANCE.LOAD(&#x27;TAXFILED&#x27;,&#x27;SETFOCUS&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;180&#x27;,&#x27;Dividends Received&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;180&#x27;,&#x27;YTDCRDR&#x27;,&#x27;-5000.00&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;180&#x27;,&#x27;TAXNOTES&#x27;,&#x27;IR4 2026 gross dividends 5,000.00, imputation credits 1,400.00 (AI test values). DACS 180 holds the net dividend 3,600.00 banked.&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;181&#x27;,&#x27;Pie Dividend Income&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;181&#x27;,&#x27;YTDCRDR&#x27;,&#x27;-450.00&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;181&#x27;,&#x27;TAXNOTES&#x27;,&#x27;IR4 2026 PIE attributed income 450.00, PIE tax credit 175.00 (AI test values). Excluded PIE income 1,530.00 is not taxable; DACS 181 holds the gross 1,980.00.&#x27;);
+TRIALBALANCE.ADD(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;313&#x27;,&#x27;Accountancy Fees&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;313&#x27;,&#x27;YTDCRDR&#x27;,&#x27;500.00&#x27;);
+TRIALBALANCE.SETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;313&#x27;,&#x27;TAXNOTES&#x27;,&#x27;IR4 2026 accounting fees 500.00 (AI test value), equal to DACS 313.&#x27;);
+TRIALBALANCE.SAVE(&#x27;ALL&#x27;);
+TRIALBALANCE.LOAD(&#x27;TRIALBALANCEYTD&#x27;,&#x27;SETFOCUS&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NZP HOLDINGS  LTD','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+SMARTCHART.LOAD();
+SMARTCHART.SETPROPERTY('GET','180','');
+SMARTCHART.SETPROPERTY('ASSIGN','DescriptionTaxAlias','Income from dividends (gross)');
+SMARTCHART.SETPROPERTY('GET','181','');
+SMARTCHART.SETPROPERTY('ASSIGN','DescriptionTaxAlias','PIE attributed income');
+SMARTCHART.SETPROPERTY('GET','313','');
+SMARTCHART.SETPROPERTY('ASSIGN','DescriptionTaxAlias','Accounting fees');
+SMARTCHART.SAVE();
+<mark>TRIALBALANCE.LOAD('TAXFILED','SETFOCUS');</mark>
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2026','180','Dividends Received');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2026','180','YTDCRDR','-5000.00');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2026','180','TAXNOTES','IR4 2026 gross dividends 5,000.00, imputation credits 1,400.00 (AI test values). DACS 180 holds the net dividend 3,600.00 banked.');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2026','181','Pie Dividend Income');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2026','181','YTDCRDR','-450.00');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2026','181','TAXNOTES','IR4 2026 PIE attributed income 450.00, PIE tax credit 175.00 (AI test values). Excluded PIE income 1,530.00 is not taxable; DACS 181 holds the gross 1,980.00.');
+TRIALBALANCE.ADD('ABCNO3COYDEMO','2026','313','Accountancy Fees');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2026','313','YTDCRDR','500.00');
+TRIALBALANCE.SETBAL('ABCNO3COYDEMO','2026','313','TAXNOTES','IR4 2026 accounting fees 500.00 (AI test value), equal to DACS 313.');
+TRIALBALANCE.SAVE('ALL');
+TRIALBALANCE.LOAD('TRIALBALANCEYTD','SETFOCUS');</div></div>
 <div class="nav"><a href="../trial-balances.html"><small>&larr; Back to</small><b>Trial balances</b></a><a class="nx" href="opening-balances.html"><small>Next &rarr;</small><b>Opening balances</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>

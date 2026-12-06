@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tax view - What the three postings achieve - DACS services guide</title>
+<meta name="description" content="The TAX trial balance receives the journals that carry tax parts, with those parts, and keeps tax opening balances of its own.">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../mtb-what-it-achieves.html">&larr; What the three postings achieve</a><span class="brand">Accounting Dynamics</span><h1>The tax view</h1><p>The TAX trial balance receives the journals that carry tax parts, with those parts, and keeps tax opening balances of its own.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../mtb-what-it-achieves.html"><b>What the three postings achieve</b></a></p><p class="intro">The TAX trial balance receives the journals that carry tax parts, with those parts, and keeps its own opening balances.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Read the tax view.</p><div class="code" data-code="TRIALBALANCE.LOAD(&#x27;TAX&#x27;,&#x27;SETFOCUS&#x27;);
+t = TRIALBALANCE.GETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;181&#x27;,&#x27;YTDCRDR&#x27;,0);"><button class="copy" type="button">Copy</button>TRIALBALANCE.LOAD('TAX','SETFOCUS');
+t = TRIALBALANCE.GETBAL('ABCNO2TRUSTDEMO','2026','181','YTDCRDR',0);</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="TRIALBALANCE.LOAD(&#x27;TAX&#x27;,&#x27;SETFOCUS&#x27;);
+t = TRIALBALANCE.GETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;181&#x27;,&#x27;YTDCRDR&#x27;,0);"><button class="copy" type="button">Copy</button>TRIALBALANCE.LOAD('TAX','SETFOCUS');
+t = TRIALBALANCE.GETBAL('ABCNO2TRUSTDEMO','2026','181','YTDCRDR',0);</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>AutoJournal Dividend Tax Components</h3><p>From the DACS script &ldquo;AutoJournal Dividend Tax Components&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2021&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 3 COY LTD&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2021&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz &#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;DIVTAXADJ&#x27;,&#x27;Dividend tax components per IR4 2021&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;YES&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,&#x27;31/03/2021&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,&#x27;180&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,&#x27;ANZ dividend credits 105.00 per the tax agent 2021 summary&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;YearNo&#x27;,&#x27;2021&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,&#x27;Tax agent 2021 summary: ANZ gross 966.12, credits 105.00, for the ANZ dividends of 30/09/2020 and 16/12/2020 posted in ANZCHEQUE. Split between the two advices not in the summary.&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;DocummentName&#x27;,&#x27;Tax Agent Company Summaries - ABC NO 3 COY LTD and ABCNO3COYDEMO HLD LTD 2021 to 2025.txt&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;BankPaymentType&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;BankDetails&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;BankParticulars&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;BankCode&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;BankReference&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;ToFromAccountID&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GROSSDIVIDEND&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;NETDIVIDEND&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;IMPCRDIVIDEND&#x27;,&#x27;105.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;RWTDIVIDEND&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGrossNet&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDIvExcluded&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEIMPCRDividend&#x27;,&#x27;0.00&#x27;);
+AUTOJOURNAL.ADD();
+rows = AUTOJOURNAL.PROCESS();
+TRIALBALANCE.LOAD(&#x27;TAX&#x27;,&#x27;SETFOCUS&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2021');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC NO 3 COY LTD');
+AUTOJOURNAL.YEARNO('2021');
+AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz ','BNKCASHANZ','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('DIVTAXADJ','Dividend tax components per IR4 2021','680');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('YES');
+AUTOJOURNAL.TRANSITEM('Date','31/03/2021');
+AUTOJOURNAL.TRANSITEM('Accountcode','180');
+AUTOJOURNAL.TRANSITEM('GrossAmount','0.00');
+AUTOJOURNAL.TRANSITEM('Description','ANZ dividend credits 105.00 per the tax agent 2021 summary');
+AUTOJOURNAL.TRANSITEM('YearNo','2021');
+AUTOJOURNAL.TRANSITEM('TransactionNotes','Tax agent 2021 summary: ANZ gross 966.12, credits 105.00, for the ANZ dividends of 30/09/2020 and 16/12/2020 posted in ANZCHEQUE. Split between the two advices not in the summary.');
+AUTOJOURNAL.TRANSITEM('DocummentName','Tax Agent Company Summaries - ABC NO 3 COY LTD and ABCNO3COYDEMO HLD LTD 2021 to 2025.txt');
+AUTOJOURNAL.TRANSITEM('BankPaymentType','');
+AUTOJOURNAL.TRANSITEM('BankDetails','');
+AUTOJOURNAL.TRANSITEM('BankParticulars','');
+AUTOJOURNAL.TRANSITEM('BankCode','');
+AUTOJOURNAL.TRANSITEM('BankReference','');
+AUTOJOURNAL.TRANSITEM('ToFromAccountID','');
+AUTOJOURNAL.TRANSITEM('GROSSDIVIDEND','0.00');
+AUTOJOURNAL.TRANSITEM('NETDIVIDEND','0.00');
+AUTOJOURNAL.TRANSITEM('IMPCRDIVIDEND','105.00');
+AUTOJOURNAL.TRANSITEM('RWTDIVIDEND','0.00');
+AUTOJOURNAL.TRANSITEM('PIEDivGross','0.00');
+AUTOJOURNAL.TRANSITEM('PIEDivGrossNet','0.00');
+AUTOJOURNAL.TRANSITEM('PIEDivImputed','0.00');
+AUTOJOURNAL.TRANSITEM('PIEDIvExcluded','0.00');
+AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend','0.00');
+AUTOJOURNAL.ADD();
+rows = AUTOJOURNAL.PROCESS();
+<mark>TRIALBALANCE.LOAD('TAX','SETFOCUS');</mark></div></div>
+<div class="nav"><a href="a-ledger-of-one-kind.html"><small>&larr; Previous</small><b>A ledger of one kind</b></a><a class="nx" href="always-in-step.html"><small>Next &rarr;</small><b>Always in step</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

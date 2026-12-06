@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Types, pages and Financial Transaction Items - DACS services guide</title>
+<meta name="description" content="The three levels of a journal, the files they are kept in and the script objects they become.">
+<link rel="stylesheet" href="../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Types, pages and Financial Transaction Items</h1><p>The three levels of a journal, the files they are kept in and the script objects they become.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>The journal system</b></a></p><p class="intro">A journal is always loaded in the same order: its <b>type</b>, then its <b>page</b>, then its <b>Financial Transaction Items</b>. Each level takes part of its file name from the level above, so the order never changes.</p><p>Each level is a list that scripts can read directly: journaltypes, transactions, autojournaltransactions (the Financial Transaction Items staged by an automatic journal) and autojournalaudittransactions (its audit list).</p></div>
+<div class="card"><h2>The properties</h2><table class="cmds props"><tr><th>Property</th><th>Values</th><th>What it gives the model</th></tr><tr><td><code>&lt;entity&gt; &lt;year&gt; JNLTYPES</code></td><td>journal types</td><td>Every journal type of the entity and year.</td></tr><tr><td><code>&lt;entity&gt; &lt;year&gt; JNLDESCRIPTIONS &lt;type&gt;</code></td><td>journal pages</td><td>The pages of one journal type.</td></tr><tr><td><code>&lt;entity&gt; &lt;year&gt; &lt;journal&gt; JNLTRANSACTIONS</code></td><td>Financial Transaction Items</td><td>The Financial Transaction Items of one page.</td></tr></table></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="jnl-structure/files-per-level.html"><b>&#128194; Files per level</b><span>Each level saved as XML and TPS in the entity's FINANCE MODELS folder.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="jnl-structure/script-lists.html"><b>&#129513; Script lists</b><span>Each level readable by scripts as a list.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="jnl-structure/fixed-load-order.html"><b>&#128279; Fixed load order</b><span>Type, then page, then Financial Transaction Items.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="n = journaltypes.LISTCOUNT();
+r = transactions.LISTCOUNT();"><button class="copy" type="button">Copy</button>n = journaltypes.LISTCOUNT();
+r = transactions.LISTCOUNT();</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Set up a bank journal type and statement, and import the statement from Excel</h3><p>JOURNALTYPE.AddType names the type, its named trial balance and its default trial balance. JOURNAL.ADDSTATEMENT adds the statement page with its contra bank account; the reported totals are the statement's own, to check the import against.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+JOURNAL.TRANSACTION(&#x27;BEGIN&#x27;);
+JOURNALTYPE.AddType(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+JOURNAL.ENTITY(&#x27;ABCNO3COYDEMO&#x27;);
+JOURNAL.YEARNO(&#x27;2026&#x27;);
+JOURNAL.ADDSTATEMENT(&#x27;BNKCASHANZ&#x27;,&#x27;ANZ Cheque Account&#x27;,&#x27;ANZ BANK&#x27;,&#x27;680&#x27;);
+JOURNAL.REPORTEDCREDITS(&#x27;-413889.51&#x27;);
+JOURNAL.REPORTEDDEBITS(&#x27;413424.86&#x27;);
+JOURNAL.DELETEONLOAD();
+JOURNAL.ACTION(&#x27;POST&#x27;);
+TRIALBALANCE.DELETEONLOAD();
+MAPCOLUMNRANGE.TOOBJECT(&#x27;JOURNALTRANSACTIONLIST&#x27;);
+COLUMNRANGE.KEYCOL(&#x27;48&#x27;);
+COLUMNRANGE.COLUMNFIELDS(&quot;1&quot;,&quot;IDNO&quot;,&quot;2&quot;,&quot;DATE&quot;,&quot;3&quot;,&quot;ACCOUNTCODE&quot;,&quot;4&quot;,&quot;DESCRIPTION&quot;,&quot;6&quot;,&quot;GROSSAMOUNT&quot;,&quot;7&quot;,&quot;TAXAMOUNT&quot;,&quot;8&quot;,&quot;NETAMOUNT&quot;);
+COLUMNRANGE.ROW(&#x27;2&#x27;);
+COLUMNRANGE.COLUMN(&#x27;48&#x27;);
+COLUMNRANGE.COLUMNS(&#x27;8&#x27;);
+COLUMNRANGE.ROWS(&#x27;10&#x27;);
+DATASOURCE.CMD(&#x27;MSEXCEL&#x27;,&#x27;TABLE&#x27;,&#x27;READ&#x27;);
+DATASOURCE.SOURCETYPE(&#x27;MSEXCEL&#x27;);
+DATASOURCE.SOURCENAME(&#x27;Transactions&#x27;);
+DATASOURCE.NAME(&#x27;ABCNO3COYDEMO 2026 ANZ Cheque Account_Transactions.xlsm&#x27;);
+DATASOURCE.READ();
+JOURNAL.TRANSACTION(&#x27;END&#x27;);
+DATASOURCE.DATAEVENTOBJECT(&#x27;JOURNALTRANSACTIONLIST&#x27;);
+DATASOURCE.DESCRIPTION(&#x27;CASH JOURNAL IMPORT&#x27;);
+DATASOURCE.IMPORTMANUAL(&#x27;JOURNAL&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
+JOURNAL.TRANSACTION('BEGIN');
+JOURNALTYPE.AddType('BNKCASHANZ','Bank Cash Anz','CASH','CONSOLIDATED');
+JOURNAL.ENTITY('ABCNO3COYDEMO');
+JOURNAL.YEARNO('2026');
+JOURNAL.ADDSTATEMENT('BNKCASHANZ','ANZ Cheque Account','ANZ BANK','680');
+JOURNAL.REPORTEDCREDITS('-413889.51');
+JOURNAL.REPORTEDDEBITS('413424.86');
+JOURNAL.DELETEONLOAD();
+JOURNAL.ACTION('POST');
+TRIALBALANCE.DELETEONLOAD();
+MAPCOLUMNRANGE.TOOBJECT('JOURNALTRANSACTIONLIST');
+COLUMNRANGE.KEYCOL('48');
+COLUMNRANGE.COLUMNFIELDS("1","IDNO","2","DATE","3","ACCOUNTCODE","4","DESCRIPTION","6","GROSSAMOUNT","7","TAXAMOUNT","8","NETAMOUNT");
+COLUMNRANGE.ROW('2');
+COLUMNRANGE.COLUMN('48');
+COLUMNRANGE.COLUMNS('8');
+COLUMNRANGE.ROWS('10');
+DATASOURCE.CMD('MSEXCEL','TABLE','READ');
+DATASOURCE.SOURCETYPE('MSEXCEL');
+DATASOURCE.SOURCENAME('Transactions');
+DATASOURCE.NAME('ABCNO3COYDEMO 2026 ANZ Cheque Account_Transactions.xlsm');
+DATASOURCE.READ();
+JOURNAL.TRANSACTION('END');
+DATASOURCE.DATAEVENTOBJECT('JOURNALTRANSACTIONLIST');
+DATASOURCE.DESCRIPTION('CASH JOURNAL IMPORT');
+DATASOURCE.IMPORTMANUAL('JOURNAL');</div><h3>Read the three levels from script</h3><p>Each level is a list a script can count and search.</p><div class="code" data-code="n = journaltypes.LISTCOUNT();
+r = transactions.LISTCOUNT();
+s = autojournaltransactions.LISTCOUNT();
+row = autojournaltransactions.FINDKEY(&#x27;&lt;notes&gt;&#x27;,&#x27;TransactionNotes&#x27;);"><button class="copy" type="button">Copy</button><mark>n = journaltypes.LISTCOUNT();</mark>
+<mark>r = transactions.LISTCOUNT();</mark>
+s = autojournaltransactions.LISTCOUNT();
+row = autojournaltransactions.FINDKEY('&lt;notes&gt;','TransactionNotes');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>journaltypes / transactions / autojournaltransactions / autojournalaudittransactions</code></td><td>The lists as script objects.</td></tr></table></details>
+<div class="nav"><a href="index.html"><small>&larr; Previous</small><b>The journal system</b></a><a class="nx" href="jnl-types.html"><small>Next &rarr;</small><b>Journal types</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

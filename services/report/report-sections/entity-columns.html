@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Entity columns - Sections and virtual accounts - DACS services guide</title>
 <meta name="description" content="Leave the CASH or TAX column of one entity unprinted.">
-<link rel="stylesheet" href="../../../css/site.css?v=6">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -15,9 +15,47 @@
 <div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Leave the CASH column out, keep TAX.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ENTITY&#x27;,&#x27;SET&#x27;,&#x27;NOCOLUMNPRINT&#x27;,&#x27;CASH&#x27;);
 TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ENTITY&#x27;,&#x27;SET&#x27;,&#x27;COLUMNPRINT&#x27;,&#x27;TAX&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('ENTITY','SET','NOCOLUMNPRINT','CASH');
 TRIALBALANCE.CONSOLIDATED.REPORT('ENTITY','SET','COLUMNPRINT','TAX');</div></div></div></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ENTITY&#x27;,&#x27;SET&#x27;,&#x27;NOCOLUMNPRINT&#x27;,&#x27;CASH&#x27;);
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ENTITY&#x27;,&#x27;SET&#x27;,&#x27;NOCOLUMNPRINT&#x27;,&#x27;CASH&#x27;);
 TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ENTITY&#x27;,&#x27;SET&#x27;,&#x27;COLUMNPRINT&#x27;,&#x27;TAX&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('ENTITY','SET','NOCOLUMNPRINT','CASH');
-TRIALBALANCE.CONSOLIDATED.REPORT('ENTITY','SET','COLUMNPRINT','TAX');</div></div>
+TRIALBALANCE.CONSOLIDATED.REPORT('ENTITY','SET','COLUMNPRINT','TAX');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>COSOLIDATED PRINT</h3><p>From the DACS script &ldquo;COSOLIDATED PRINT&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.CREATEENTITY(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2024&#x27;,&#x27;JExampleJNL&#x27;);
+FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2024&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;NAME&#x27;,&#x27;TOTALS&#x27;,&#x27;YTDTRIALBALANCE&#x27;)
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;NAME&#x27;,&#x27;CHART&#x27;,&#x27;SMARTCHART&#x27;)
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2024&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ENTITY&#x27;,&#x27;SET&#x27;,&#x27;TB&#x27;,&#x27;CAPOB&#x27;,&#x27;YTD&#x27;,&#x27;4130.59&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ENTITY&#x27;,&#x27;SET&#x27;,&#x27;TB&#x27;,&#x27;CAPRETAINEDNP&#x27;,&#x27;YTD&#x27;,&#x27;-0&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ENTITY&#x27;,&#x27;SET&#x27;,&#x27;TB&#x27;,&#x27;CAPCB&#x27;,&#x27;YTD&#x27;,&#x27;-0&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2024&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ENTITY&#x27;,&#x27;SET&#x27;,&#x27;TB&#x27;,&#x27;CAPOB&#x27;,&#x27;YTD&#x27;,&#x27;-58570.7&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ENTITY&#x27;,&#x27;SET&#x27;,&#x27;TB&#x27;,&#x27;CAPRETAINEDNP&#x27;,&#x27;YTD&#x27;,&#x27;-0&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ENTITY&#x27;,&#x27;SET&#x27;,&#x27;TB&#x27;,&#x27;CAPCB&#x27;,&#x27;YTD&#x27;,&#x27;-0&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCDEMOPIE&#x27;,&#x27;2024&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ENTITY&#x27;,&#x27;SET&#x27;,&#x27;TB&#x27;,&#x27;CAPOB&#x27;,&#x27;YTD&#x27;,&#x27;-5171.22&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ENTITY&#x27;,&#x27;SET&#x27;,&#x27;TB&#x27;,&#x27;CAPRETAINEDNP&#x27;,&#x27;YTD&#x27;,&#x27;-0&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;ENTITY&#x27;,&#x27;SET&#x27;,&#x27;TB&#x27;,&#x27;CAPCB&#x27;,&#x27;YTD&#x27;,&#x27;-0&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;FIELDS&#x27;,&#x27;1&#x27;,&#x27;YTD&#x27;,&#x27;YTDTAXFLD&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;EXCEL&#x27;,&#x27;2&#x27;,&#x27;2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;CLOSE&#x27;);
+404.73"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.CREATEENTITY('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2024','JExampleJNL');
+FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2024');
+TRIALBALANCE.CONSOLIDATED.REPORT('NAME','TOTALS','YTDTRIALBALANCE')
+TRIALBALANCE.CONSOLIDATED.REPORT('NAME','CHART','SMARTCHART')
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO2TRUSTDEMO','2024');
+<mark>TRIALBALANCE.CONSOLIDATED.REPORT('ENTITY','SET','TB','CAPOB','YTD','4130.59');</mark>
+<mark>TRIALBALANCE.CONSOLIDATED.REPORT('ENTITY','SET','TB','CAPRETAINEDNP','YTD','-0');</mark>
+<mark>TRIALBALANCE.CONSOLIDATED.REPORT('ENTITY','SET','TB','CAPCB','YTD','-0');</mark>
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO3COYDEMO','2024');
+<mark>TRIALBALANCE.CONSOLIDATED.REPORT('ENTITY','SET','TB','CAPOB','YTD','-58570.7');</mark>
+<mark>TRIALBALANCE.CONSOLIDATED.REPORT('ENTITY','SET','TB','CAPRETAINEDNP','YTD','-0');</mark>
+<mark>TRIALBALANCE.CONSOLIDATED.REPORT('ENTITY','SET','TB','CAPCB','YTD','-0');</mark>
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCDEMOPIE','2024');
+<mark>TRIALBALANCE.CONSOLIDATED.REPORT('ENTITY','SET','TB','CAPOB','YTD','-5171.22');</mark>
+<mark>TRIALBALANCE.CONSOLIDATED.REPORT('ENTITY','SET','TB','CAPRETAINEDNP','YTD','-0');</mark>
+<mark>TRIALBALANCE.CONSOLIDATED.REPORT('ENTITY','SET','TB','CAPCB','YTD','-0');</mark>
+TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','TRIALBALANCE','FIELDS','1','YTD','YTDTAXFLD');
+TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','TRIALBALANCE','EXCEL','2','2');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','CLOSE');
+404.73</div></div>
 <div class="nav"><a href="virtual-accounts.html"><small>&larr; Previous</small><b>Virtual accounts</b></a><a class="nx" href="../report-sections.html"><small>Back to &rarr;</small><b>Sections and virtual accounts</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>

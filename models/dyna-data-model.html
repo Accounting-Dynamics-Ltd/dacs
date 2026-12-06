@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dyna Data Group - executive summary - DACS model diagrams</title>
+<meta name="description" content="A data dictionary declared at run time: tables, keys, fields, views, SQL connections and queues - on any database from TopSpeed files to MS SQL Server and Oracle - all reached by script.">
+<link rel="stylesheet" href="../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="index.html">&larr; All models</a><span class="brand">Accounting Dynamics</span><h1>Dyna Data Group - executive summary</h1><p>A data dictionary declared at run time: tables, keys, fields, views, SQL connections and queues - on any database from TopSpeed files to MS SQL Server and Oracle - all reached by script.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <a href="index.html"><b>Model diagrams</b></a> &middot; Guide: <a href="../services/dynadata/index.html"><b>Dyna Data Group</b></a></p></div>
+<div class="card"><h2>In one paragraph</h2><p class="intro">Most business systems fix their database in code: tables are designed, compiled and shipped. The Dyna Data Group declares them <b>while the program runs</b>. A script names a table, its driver and file, its keys and fields; the dictionary builds the table, opens it, and hands it back as an object the script uses by name. Views join tables declared the same way, SQL connections run queries straight into queues, and every object can be reached from AI or a scheduled run with no one at the mouse.</p></div>
+<div class="card"><h2>The whole picture</h2><div class="dg"><div class="node t6"><b>Script, AI or a scheduled run</b><small>dynadict.verb(...)</small><span>19 verbs, one script object.</span></div><div class="down"></div><div class="node t1"><b>The data dictionary</b><small>dynadict</small><span>Keeps the tables, views, SQL connections, named structures and every object it made.</span></div><div class="down"><em>its factory makes the objects</em></div><div class="row3"><div class="node t2"><b>Tables</b><small>file objects</small><span>Declared, created, opened; records read and written by field name.</span></div><div class="node t2"><b>Views</b><small>view objects</small><span>Tables joined, filtered and ordered.</span></div><div class="node t2"><b>SQL connections</b><small>SQL objects</small><span>Queries and statements on a live database.</span></div><div class="node t3"><b>Queues</b><small>queue objects</small><span>Rows loaded from a table, a view or a query.</span></div><div class="node t3"><b>Named structures</b><small>by name</small><span>Any queue, record, file or view reused by name.</span></div><div class="node t5"><b>Run errors</b><small>verb rules</small><span>Each failed verb recorded and raised; an unattended run closes cleanly.</span></div></div><div class="down"><em>through the drivers</em></div><div class="node t4"><b>Databases</b><small>MS SQL Server, Oracle, SQL Anywhere, SQLite, Btrieve, TopSpeed - and ODBC for every other</small><span>Native drivers for all the major databases ship with it.</span></div></div></div>
+<div class="card"><h2>Why it matters</h2><div class="feat-grid"><div class="feat-tile"><b>No database is fixed in code</b><span>A new table, view or connection is a few script lines - no rebuild, no redeploy.</span></div><div class="feat-tile"><b>Every object is scriptable</b><span>A table name is a script object: clear, set, add, next, close - by field name.</span></div><div class="feat-tile"><b>Files and SQL side by side</b><span>One view can join a program's own file to a table declared at run time.</span></div><div class="feat-tile"><b>Safe unattended</b><span>Each verb has a failure rule; a failed run closes views, tables and connections before it stops.</span></div></div></div>
+<div class="card"><h2>The diagrams</h2><div class="grid" style="padding:0"><a class="svc" href="dd-er-model.html"><b>The dictionary data model</b><span>Entity relationship diagram: dictionary, tables, keys, fields, views, connections, structures and objects.</span></a><a class="svc" href="dd-runtime-model.html"><b>Run time architecture</b><span>From a script line to the database: the dictionary, its factory, its objects and the drivers.</span></a><a class="svc" href="dd-lifecycle-model.html"><b>The life of a table</b><span>Declare, create, open, read and write, load, close - and the state at each step.</span></a><a class="svc" href="dd-sql-model.html"><b>SQL connections</b><span>Connect, query into a queue, execute, disconnect.</span></a><a class="svc" href="dd-views-model.html"><b>Views over tables</b><span>Joined tables declared at run time, filtered, ordered and loaded.</span></a><a class="svc" href="dd-structures-model.html"><b>Named structures</b><span>How a queue, record, file or view is found by name and reused.</span></a><a class="svc" href="dd-errors-model.html"><b>Errors and unattended runs</b><span>How each verb fails, how the failure is raised, and the orderly close.</span></a><a class="svc" href="dd-drivers-model.html"><b>Databases reached</b><span>The file and SQL drivers, from TopSpeed files to MS SQL Server and Oracle.</span></a></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.addtable(&#x27;CUSTOMER&#x27;,&#x27;CUS&#x27;,&#x27;TOPSPEED&#x27;,&#x27;customer.tps&#x27;);
+dynadict.addkey(&#x27;CUSTOMER&#x27;,&#x27;IDKEY&#x27;,&#x27;+CUS:ID&#x27;,&#x27;PRIMARY&#x27;);
+dynadict.adddbfield(&#x27;CUSTOMER&#x27;,&#x27;ID&#x27;,&#x27;LONG&#x27;);
+dynadict.adddbfield(&#x27;CUSTOMER&#x27;,&#x27;NAME&#x27;,&#x27;STRING(40)&#x27;);
+dynadict.createtable(&#x27;CUSTOMER&#x27;);
+dynadict.opentable(&#x27;CUSTOMER&#x27;);
+rows = dynadict.tableload(&#x27;CUSTOMER&#x27;,&#x27;CUS:ID &gt; 1&#x27;);"><button class="copy" type="button">Copy</button>dynadict.addtable('CUSTOMER','CUS','TOPSPEED','customer.tps');
+dynadict.addkey('CUSTOMER','IDKEY','+CUS:ID','PRIMARY');
+dynadict.adddbfield('CUSTOMER','ID','LONG');
+dynadict.adddbfield('CUSTOMER','NAME','STRING(40)');
+dynadict.createtable('CUSTOMER');
+dynadict.opentable('CUSTOMER');
+rows = dynadict.tableload('CUSTOMER','CUS:ID &gt; 1');</div></div>
+<div class="nav"><a href="entity-report-model.html"><small>&larr; Previous model</small><b>The entity report</b></a><a class="nx" href="dd-er-model.html"><small>Next model &rarr;</small><b>The dictionary data model</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

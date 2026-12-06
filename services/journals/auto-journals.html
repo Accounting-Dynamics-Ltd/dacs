@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic journals - DACS services guide</title>
+<meta name="description" content="Add, find, correct and remove single journal Financial Transaction Items, and post only what changed.">
+<link rel="stylesheet" href="../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Automatic journals</h1><p>Add, find, correct and remove single journal Financial Transaction Items, and post only what changed.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>The journal system</b></a></p><p class="intro">An <b>automatic journal</b> is the journal system driven entirely by script. It selects a journal type and page, loads the page's Financial Transaction Items with what they last posted, finds Financial Transaction Items by any fields, adds and corrects them, and posts - then writes an audit file of exactly what changed.</p><p>Its PROCESS runs five stages: load the type, pages and Financial Transaction Items; move the staged Financial Transaction Items into the page, taking the audit and working out the control totals; set up the posting; run the posting passes; save the type, page, Financial Transaction Items and the audit file, and write the run's log.</p><p>Because it loads before it changes, an automatic journal can be run again and again: unchanged Financial Transaction Items post nothing and changed Financial Transaction Items post only their difference.</p></div>
+<div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="auto-journals/add-a-financial-transaction-item.html"><b>&#10133; Add a Financial Transaction Item</b><span>Enter a date, account, description and amount - and for PIE dividends the gross, imputed, excluded and credit amounts.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="auto-journals/find-a-financial-transaction-item.html"><b>&#128269; Find a Financial Transaction Item</b><span>Find a Financial Transaction Item by any fields, such as the account and the notes, so the same invoice is never entered twice.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="auto-journals/correct-a-financial-transaction-item.html"><b>&#9998; Correct a Financial Transaction Item</b><span>Change an amount; only the change is posted.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="auto-journals/remove-financial-transaction-items.html"><b>&#10006; Remove Financial Transaction Items</b><span>Remove Financial Transaction Items once their amounts have been taken out of the trial balances.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="auto-journals/tax-posting.html"><b>&#128202; Tax posting</b><span>Post to the TAX trial balance as well, or leave it alone.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="auto-journals/audit-record.html"><b>&#128221; Audit record</b><span>Write a dated record of each changed Financial Transaction Item to the entity's AUTOJOURNAL AUDIT folder.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="auto-journals/five-stages.html"><b>&#9881; Five stages</b><span>Load, stage, set up, post, save - each in a fixed order.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="auto-journals/control-totals-worked-out.html"><b>&#128209; Control totals worked out</b><span>Debit and credit totals derived from the staged Financial Transaction Items.</span><i class="more">Read more &rarr;</i></a></div></div>
+<div class="card"><h2>Where to find it</h2><h3>Results</h3><p>The Financial Transaction Items are saved in the journal's JNLTRANSACTIONS file and the trial balances are updated at once.</p></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Load the journal before changing it. Clearing it and adding every Financial Transaction Item again posts everything a second time.</li><li>Step by step corrections, with checks, are in <a href="../correcting-journals.html">Correct and repost journals</a>.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,&#x27;Accounting fees invoice 31&#x27;);"><button class="copy" type="button">Copy</button>AUTOJOURNAL.TRANSITEM('TransactionNotes','Accounting fees invoice 31');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Fees Add</h3><p>From the DACS script &ldquo;Fees Add&rdquo;, with the example entities.</p><div class="code" data-code="trnaccount = &#x27;305&#x27;;
+trndesc    = &#x27;Accounting fees&#x27;;
+trndate    = &#x27;30/06/2025&#x27;;
+trngross   = &#x27;100.00&#x27;;
+trnnotes   = &#x27;Accounting Fees - Accounting Dynamics Consulting Invoice 31 Dated 30/06/2025&#x27;;
+FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 2 TRUST&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.AUDITON();
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;GENERALEXPENSE&#x27;,&#x27;General expense&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;YES&#x27;);
+staged = AUTOJOURNAL.LOAD();
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,trnaccount);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,trnnotes);
+found = AUTOJOURNAL.FINDTRANS(&#x27;Accountcode,TransactionNotes&#x27;);
+if(found == 0)
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,trndate);
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,trnaccount);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,trndesc);
+AUTOJOURNAL.TRANSITEM(&#x27;YearNo&#x27;,&#x27;2026&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,trnnotes);
+AUTOJOURNAL.ADD();
+else
+end
+rows = AUTOJOURNAL.PROCESS();
+AUTOJOURNAL.AUDITOFF();"><button class="copy" type="button">Copy</button>trnaccount = '305';
+trndesc    = 'Accounting fees';
+trndate    = '30/06/2025';
+trngross   = '100.00';
+trnnotes   = 'Accounting Fees - Accounting Dynamics Consulting Invoice 31 Dated 30/06/2025';
+FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC NO 2 TRUST');
+AUTOJOURNAL.YEARNO('2026');
+AUTOJOURNAL.AUDITON();
+AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','BNKCASHANZ','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('GENERALEXPENSE','General expense','680');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('YES');
+staged = AUTOJOURNAL.LOAD();
+AUTOJOURNAL.TRANSITEM('Accountcode',trnaccount);
+<mark>AUTOJOURNAL.TRANSITEM('TransactionNotes',trnnotes);</mark>
+found = AUTOJOURNAL.FINDTRANS('Accountcode,TransactionNotes');
+if(found == 0)
+AUTOJOURNAL.TRANSITEM('Date',trndate);
+AUTOJOURNAL.TRANSITEM('Accountcode',trnaccount);
+AUTOJOURNAL.TRANSITEM('Description',trndesc);
+AUTOJOURNAL.TRANSITEM('YearNo','2026');
+AUTOJOURNAL.TRANSITEM('GrossAmount',trngross);
+<mark>AUTOJOURNAL.TRANSITEM('TransactionNotes',trnnotes);</mark>
+AUTOJOURNAL.ADD();
+else
+end
+rows = AUTOJOURNAL.PROCESS();
+AUTOJOURNAL.AUDITOFF();</div><h3>ARG PIE Post</h3><p>From the DACS script &ldquo;ARG PIE Post&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 2 TRUST&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+auditdir = AUTOJOURNAL.AUDITON();
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;PIEDIVIDEND&#x27;,&#x27;Argosy PIE dividend&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;YES&#x27;);
+staged = AUTOJOURNAL.LOAD();
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,trnaccount);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,trndesc);
+found = AUTOJOURNAL.FINDTRANS(&#x27;Accountcode,Description&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,trndate);
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,trnaccount);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,trndesc);
+AUTOJOURNAL.TRANSITEM(&#x27;YearNo&#x27;,&#x27;2026&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGrossNet&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,trnimputed);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDIvExcluded&#x27;,trnexcluded);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEIMPCRDividend&#x27;,trnimpcr);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,trnnotes);
+idno = AUTOJOURNAL.ADD();
+wasamt = AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,trndate);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGrossNet&#x27;,trngross);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,trnimputed);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDIvExcluded&#x27;,trnexcluded);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEIMPCRDividend&#x27;,trnimpcr);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,trnnotes);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC NO 2 TRUST');
+AUTOJOURNAL.YEARNO('2026');
+auditdir = AUTOJOURNAL.AUDITON();
+AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','BNKCASHANZ','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('PIEDIVIDEND','Argosy PIE dividend','680');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('YES');
+staged = AUTOJOURNAL.LOAD();
+AUTOJOURNAL.TRANSITEM('Accountcode',trnaccount);
+AUTOJOURNAL.TRANSITEM('Description',trndesc);
+found = AUTOJOURNAL.FINDTRANS('Accountcode,Description');
+AUTOJOURNAL.TRANSITEM('Date',trndate);
+AUTOJOURNAL.TRANSITEM('Accountcode',trnaccount);
+AUTOJOURNAL.TRANSITEM('Description',trndesc);
+AUTOJOURNAL.TRANSITEM('YearNo','2026');
+AUTOJOURNAL.TRANSITEM('GrossAmount',trngross);
+AUTOJOURNAL.TRANSITEM('PIEDivGross',trngross);
+AUTOJOURNAL.TRANSITEM('PIEDivGrossNet',trngross);
+AUTOJOURNAL.TRANSITEM('PIEDivImputed',trnimputed);
+AUTOJOURNAL.TRANSITEM('PIEDIvExcluded',trnexcluded);
+AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend',trnimpcr);
+<mark>AUTOJOURNAL.TRANSITEM('TransactionNotes',trnnotes);</mark>
+idno = AUTOJOURNAL.ADD();
+wasamt = AUTOJOURNAL.TRANSITEM('GrossAmount');
+AUTOJOURNAL.TRANSITEM('Date',trndate);
+AUTOJOURNAL.TRANSITEM('GrossAmount',trngross);
+AUTOJOURNAL.TRANSITEM('PIEDivGross',trngross);
+AUTOJOURNAL.TRANSITEM('PIEDivGrossNet',trngross);
+AUTOJOURNAL.TRANSITEM('PIEDivImputed',trnimputed);
+AUTOJOURNAL.TRANSITEM('PIEDIvExcluded',trnexcluded);
+AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend',trnimpcr);
+<mark>AUTOJOURNAL.TRANSITEM('TransactionNotes',trnnotes);</mark></div><h3>PIE Dividend</h3><p>From the DACS script &ldquo;PIE Dividend&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NZP HOLDINGS  LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NZP HOLDINGS  LTD&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Test Account&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;BANKACCOUNT&#x27;,&#x27;Bank Account&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;YES&#x27;);
+AUTOJOURNAL.LOAD();
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,&#x27;15/02/2026&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,&#x27;181&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;-1980.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,&#x27;PIE dividend - test PIE fund&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;YearNo&#x27;,&#x27;2026&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;TransactionNotes&#x27;,&#x27;Test value&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;DocummentName&#x27;,&#x27;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGross&#x27;,&#x27;-1980.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivGrossNet&#x27;,&#x27;-1980.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDivImputed&#x27;,&#x27;-450.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEDIvExcluded&#x27;,&#x27;-1530.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;PIEIMPCRDividend&#x27;,&#x27;175.00&#x27;);
+AUTOJOURNAL.ADD();
+rows = AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NZP HOLDINGS  LTD','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC NZP HOLDINGS  LTD');
+AUTOJOURNAL.YEARNO('2026');
+AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Test Account','BNKCASHANZ','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('BANKACCOUNT','Bank Account','680');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('YES');
+AUTOJOURNAL.LOAD();
+AUTOJOURNAL.TRANSITEM('Date','15/02/2026');
+AUTOJOURNAL.TRANSITEM('Accountcode','181');
+AUTOJOURNAL.TRANSITEM('GrossAmount','-1980.00');
+AUTOJOURNAL.TRANSITEM('Description','PIE dividend - test PIE fund');
+AUTOJOURNAL.TRANSITEM('YearNo','2026');
+<mark>AUTOJOURNAL.TRANSITEM('TransactionNotes','Test value');</mark>
+AUTOJOURNAL.TRANSITEM('DocummentName','');
+AUTOJOURNAL.TRANSITEM('PIEDivGross','-1980.00');
+AUTOJOURNAL.TRANSITEM('PIEDivGrossNet','-1980.00');
+AUTOJOURNAL.TRANSITEM('PIEDivImputed','-450.00');
+AUTOJOURNAL.TRANSITEM('PIEDIvExcluded','-1530.00');
+AUTOJOURNAL.TRANSITEM('PIEIMPCRDividend','175.00');
+AUTOJOURNAL.ADD();
+rows = AUTOJOURNAL.PROCESS();</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>AUTOJOURNAL.ENTITY(name) / YEARNO(year)</code></td><td>The entity and year.</td></tr><tr><td><code>AUTOJOURNAL.JOURNALTYPE(type, description, type name, named TB, default TB)</code></td><td>The journal type, as in the import.</td></tr><tr><td><code>AUTOJOURNAL.JOURNALNAME(journal, description, contra account)</code></td><td>The journal.</td></tr><tr><td><code>AUTOJOURNAL.ACTION(&#x27;POST&#x27;) / TAXPOSTING(&#x27;YES&#x27; or &#x27;NO&#x27;)</code></td><td>Post, with or without the TAX trial balance.</td></tr><tr><td><code>AUTOJOURNAL.LOAD()</code></td><td>Loads the journal with its posted amounts; returns the Financial Transaction Items.</td></tr><tr><td><code>AUTOJOURNAL.TRANSITEM(field, value) / TRANSITEM(field)</code></td><td>Sets or reads a field of the Financial Transaction Item in focus.</td></tr><tr><td><code>AUTOJOURNAL.FINDTRANS(&#x27;field,field&#x27;)</code></td><td>Finds a Financial Transaction Item by the fields set; returns its number, 0 when none.</td></tr><tr><td><code>AUTOJOURNAL.GETROW(n) / ROWS() / TRANSACTIONSEXIST()</code></td><td>Moves to a Financial Transaction Item, counts the Financial Transaction Items, tests for Financial Transaction Items.</td></tr><tr><td><code>AUTOJOURNAL.ADD() / UPDATE() / DELETE() / FREE()</code></td><td>Adds, updates or deletes the Financial Transaction Item in focus; FREE clears the staged Financial Transaction Items.</td></tr><tr><td><code>AUTOJOURNAL.PROCESS()</code></td><td>Posts the differences; returns the Financial Transaction Items processed.</td></tr><tr><td><code>AUTOJOURNAL.AUDITON() / AUDITOFF()</code></td><td>Starts and stops the audit record.</td></tr></table></details>
+<div class="nav"><a href="jnl-statistics.html"><small>&larr; Previous</small><b>Posting statistics</b></a><a class="nx" href="jnl-unattended.html"><small>Next &rarr;</small><b>Unattended posting</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

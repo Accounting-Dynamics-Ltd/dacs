@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic entity folders - DACS model diagrams</title>
+<meta name="description" content="The folder tree DACS builds under Documents for every group, entity and year - and the files of one year&#x27;s model.">
+<link rel="stylesheet" href="../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="index.html">&larr; All models</a><span class="brand">Accounting Dynamics</span><h1>Automatic entity folders</h1><p>The folder tree DACS builds under Documents for every group, entity and year - and the files of one year's model.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <a href="index.html"><b>Model diagrams</b></a> &middot; Guide: <a href="../services/entity-folders.html"><b>Entity folders and finance models</b></a></p></div>
+<div class="card"><h2>The tree</h2><pre class="tree">Documents\DACS
+&#9500;&#9472; FinancialEntities.XML / .TPS            the central entity dictionary
+&#9492;&#9472; ENTITYDATA
+    &#9492;&#9472; ABCDCODIVSGROUP                    a group
+        &#9500;&#9472; FinancialEntities.XML / .TPS    the group's own entity dictionary
+        &#9500;&#9472; GROUP FINANCIAL REPORTS ALL YEARS
+        &#9500;&#9472; ABCNO2TRUSTDEMO                an entity
+        &#9492;&#9472; ABCNO3COYDEMO                  an entity
+            &#9500;&#9472; AI AUTOMATION SCRIPTS
+            &#9500;&#9472; FINANCIAL REPORTS 2026
+            &#9492;&#9472; FINANCE MODELS 2026            the model of the year
+                &#9500;&#9472; ABC NO 3 COY LTD 2026 SMARTCHART
+                &#9500;&#9472; ABC NO 3 COY LTD 2026 JNLTYPES
+                &#9500;&#9472; ABC NO 3 COY LTD 2026 JNLDESCRIPTIONS BNKCASHANZ
+                &#9500;&#9472; ABC NO 3 COY LTD 2026 GENERALEXPENSE JNLTRANSACTIONS
+                &#9500;&#9472; ABC NO 3 COY LTD 2026 PIEDIVIDEND JNLTRANSACTIONS
+                &#9500;&#9472; ABC NO 3 COY LTD 2026 TRIALBALANCEYTD
+                &#9500;&#9472; ABC NO 3 COY LTD 2026 TAX TRIALBALANCE
+                &#9500;&#9472; ABC NO 3 COY LTD 2026 IRDTEN, TaxFormIDMap
+                &#9492;&#9472; ABC NO 3 COY LTD 2026 TBAccountGroupTypes        each file in XML and TPS</pre><p>The folders are made by DACS when the entity is registered or a year is created; the path is recorded in the entity dictionary. Each part of the model loads from its own file only when it is used.</p></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="FINANCIALFOLDER.CREATEENTITY(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;,&#x27;ABCDCODIVSGROUP&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.CREATEENTITY('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026','ABCDCODIVSGROUP');</div></div>
+<div class="nav"><a href="entity-dictionary-model.html"><small>&larr; Previous model</small><b>Entity dictionaries</b></a><a class="nx" href="entity-container-model.html"><small>Next model &rarr;</small><b>The entity container</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

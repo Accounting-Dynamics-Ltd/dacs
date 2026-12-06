@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Choose the target - Reading data from Excel - DACS services guide</title>
-<meta name="description" content="Send the rows to the journal rows, the smart chart, the worksheet trial balance or the dividend schedule.">
-<link rel="stylesheet" href="../../css/site.css?v=6">
+<meta name="description" content="Send the worksheet rows to the journal as Financial Transaction Items, or to the smart chart, the worksheet trial balance or the dividend schedule.">
+<link rel="stylesheet" href="../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
 </head>
 <body>
-<section class="hero"><a class="back" href="../data-sources.html">&larr; Reading data from Excel</a><span class="brand">Accounting Dynamics</span><h1>Choose the target</h1><p>Send the rows to the journal rows, the smart chart, the worksheet trial balance or the dividend schedule.</p></section>
+<section class="hero"><a class="back" href="../data-sources.html">&larr; Reading data from Excel</a><span class="brand">Accounting Dynamics</span><h1>Choose the target</h1><p>Send the worksheet rows to the journal as Financial Transaction Items, or to the smart chart, the worksheet trial balance or the dividend schedule.</p></section>
 <main>
 <div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../data-sources.html"><b>Reading data from Excel</b></a></p><p class="intro">The target is the object that receives the rows. For a journal import it is the journal rows.</p></div>
 <div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Map the range to the journal rows.</p><div class="code" data-code="MAPCOLUMNRANGE.TOOBJECT(&#x27;JOURNALTRANSACTIONLIST&#x27;);"><button class="copy" type="button">Copy</button>MAPCOLUMNRANGE.TOOBJECT('JOURNALTRANSACTIONLIST');</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Send the data events to the same object.</p><div class="code" data-code="DATASOURCE.DATAEVENTOBJECT(&#x27;JOURNALTRANSACTIONLIST&#x27;);"><button class="copy" type="button">Copy</button>DATASOURCE.DATAEVENTOBJECT('JOURNALTRANSACTIONLIST');</div></div></div></div>

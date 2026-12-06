@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Views over tables - DACS model diagrams</title>
+<meta name="description" content="Tables joined at run time - including a program&#x27;s own files - filtered, ordered and loaded into a queue.">
+<link rel="stylesheet" href="../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="index.html">&larr; All models</a><span class="brand">Accounting Dynamics</span><h1>Views over tables</h1><p>Tables joined at run time - including a program's own files - filtered, ordered and loaded into a queue.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <a href="index.html"><b>Model diagrams</b></a> &middot; Guide: <a href="../services/dynadata/dd-views.html"><b>Views and joins</b></a></p></div>
+<div class="card"><h2>Declare, open, load</h2><div class="dg"><div class="flow"><div class="node t1"><b>CUSTOMER</b><small>a dictionary table</small><span>Declared at run time.</span></div><div class="rt">&#10140;</div><div class="node t1"><b>ORDERS</b><small>a dictionary table</small><span>Declared at run time.</span></div><div class="rt">&#10140;</div><div class="node t3"><b>A program file</b><small>linked as a table</small><span>Compiled into the program.</span></div></div><div class="down"><em>joined</em></div><div class="node t2"><b>Declare the view</b><small>addview(name, declaration)</small><span>The VIEW, its JOINs and PROJECT fields over the dictionary's tables.</span></div><div class="down"></div><div class="node t2"><span class="tag">OPEN</span><b>Open</b><small>openview(name)</small><span>The fields of its tables bound, so FILTER and ORDER can use them, and the view opened.</span></div><div class="down"></div><div class="node t3"><b>Load</b><small>viewload(name)</small><span>Every row into a queue; answers the row count.</span></div><div class="down"></div><div class="node t6"><span class="tag">CLOSED</span><b>Close</b><small>closeview(name)</small><span></span></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.addview(&#x27;CUSTVIEW&#x27;,&#x27;CustView VIEW(CUSTOMER)|PROJECT(CUS:ID)|PROJECT(CUS:NAME)|JOIN(ORD:CUSTKEY,CUS:ID)|PROJECT(ORD:ORDNO)|END|END&#x27;);
+dynadict.openview(&#x27;CUSTVIEW&#x27;);
+rows = dynadict.viewload(&#x27;CUSTVIEW&#x27;);
+dynadict.closeview(&#x27;CUSTVIEW&#x27;);"><button class="copy" type="button">Copy</button>dynadict.addview('CUSTVIEW','CustView VIEW(CUSTOMER)|PROJECT(CUS:ID)|PROJECT(CUS:NAME)|JOIN(ORD:CUSTKEY,CUS:ID)|PROJECT(ORD:ORDNO)|END|END');
+dynadict.openview('CUSTVIEW');
+rows = dynadict.viewload('CUSTVIEW');
+dynadict.closeview('CUSTVIEW');</div></div>
+<div class="nav"><a href="dd-sql-model.html"><small>&larr; Previous model</small><b>SQL connections</b></a><a class="nx" href="dd-structures-model.html"><small>Next model &rarr;</small><b>Named structures</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

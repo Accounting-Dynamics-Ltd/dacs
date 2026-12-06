@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The entity report - DACS model diagrams</title>
+<meta name="description" content="From the trial balances of one or many entities to a finished Excel statement with cash and tax columns, sections, paragraphs and events.">
+<link rel="stylesheet" href="../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="index.html">&larr; All models</a><span class="brand">Accounting Dynamics</span><h1>The entity report</h1><p>From the trial balances of one or many entities to a finished Excel statement with cash and tax columns, sections, paragraphs and events.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <a href="index.html"><b>Model diagrams</b></a> &middot; Guide: <a href="../services/report/index.html"><b>The entity report</b></a></p></div>
+<div class="card"><h2>Building the report</h2><div class="dg"><div class="node t6"><b>LOAD each entity</b><small>REPORT('LOAD', entity, year)</small><span>One or many entities of the group, side by side.</span></div><div class="down"><em>the layout</em></div><div class="node t1"><b>LAYOUT</b><small>REPORT('LAYOUT','CASHTAX')</small><span>Cash only, single column, or cash and tax.</span></div><div class="down"><em>the columns</em></div><div class="flow"><div class="node t2"><b>CASH column</b><small>from TRIALBALANCEYTD</small><span>The accounts as banked.</span></div><div class="rt">&#10140;</div><div class="node t5"><b>TAX column</b><small>from TAX</small><span>The tax view, with its adjustments.</span></div></div><div class="down"><em>ordered and styled by the smart chart</em></div><div class="node t3"><b>Sections, titles and styles</b><small>PRINTREPORTSECTIONS, TITLE, STYLE</small><span>Which sections print, the titles, and how each row looks.</span></div><div class="down"><em>narrative</em></div><div class="node t4"><b>Paragraphs and events</b><small>paragraph files, fmentitytb.event</small><span>Notes, tax statements and code run at report open, footer and close.</span></div><div class="down"><em>output</em></div><div class="node t1"><b>PRINT to Excel, save, close</b><small>REPORT('PRINT', ...), REPORT('MSOFFICE','SAVE', file)</small><span>A finished workbook.</span></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LAYOUT&#x27;,&#x27;CASHTAX&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;EXCEL&#x27;,&#x27;2&#x27;,&#x27;2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;SAVE&#x27;,&#x27;&lt;file&gt;.xlsx&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;CLOSE&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO2TRUSTDEMO','2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO3COYDEMO','2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('LAYOUT','CASHTAX');
+TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','TRIALBALANCE','EXCEL','2','2');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','SAVE','&lt;file&gt;.xlsx');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','CLOSE');</div></div>
+<div class="nav"><a href="formatting-model.html"><small>&larr; Previous model</small><b>Report formatting layers</b></a><a class="nx" href="dyna-data-model.html"><small>Next model &rarr;</small><b>Dyna Data Group - executive summary</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

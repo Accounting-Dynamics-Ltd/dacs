@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove Financial Transaction Items - Automatic journals - DACS services guide</title>
+<meta name="description" content="Remove Financial Transaction Items once their amounts have been taken out of the trial balances.">
+<link rel="stylesheet" href="../../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../auto-journals.html">&larr; Automatic journals</a><span class="brand">Accounting Dynamics</span><h1>Remove Financial Transaction Items</h1><p>Remove Financial Transaction Items once their amounts have been taken out of the trial balances.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../auto-journals.html"><b>Automatic journals</b></a></p><p class="intro">Removing a Financial Transaction Item does not take its amount out of the trial balances. Set the Financial Transaction Item to 0 and post first, then remove it.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Set the Financial Transaction Item to 0 and post.</p><div class="code" data-code="AUTOJOURNAL.GETROW(1);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;0&#x27;);
+AUTOJOURNAL.UPDATE();
+AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>AUTOJOURNAL.GETROW(1);
+AUTOJOURNAL.TRANSITEM('GrossAmount','0');
+AUTOJOURNAL.UPDATE();
+AUTOJOURNAL.PROCESS();</div></div></div><div class="step"><div class="num">2</div><div class="sb"><p style="margin:6px 0">Remove the Financial Transaction Item and save.</p><div class="code" data-code="AUTOJOURNAL.LOAD();
+AUTOJOURNAL.GETROW(1);
+AUTOJOURNAL.DELETE();
+AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>AUTOJOURNAL.LOAD();
+AUTOJOURNAL.GETROW(1);
+AUTOJOURNAL.DELETE();
+AUTOJOURNAL.PROCESS();</div></div></div></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Afterwards set the workbook's IDNO cells of removed Financial Transaction Items to 0.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="AUTOJOURNAL.GETROW(1);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;0&#x27;);"><button class="copy" type="button">Copy</button>AUTOJOURNAL.GETROW(1);
+AUTOJOURNAL.TRANSITEM('GrossAmount','0');</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>AutoJournal General Expense</h3><p>From the DACS script &ldquo;AutoJournal General Expense&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABC NO 3 COY LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABC NO 3 COY LTD&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;GENERALEXPENSE&#x27;,&#x27;General expense&#x27;,&#x27;680&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;YES&#x27;);
+AUTOJOURNAL.LOAD();
+AUTOJOURNAL.GETROW(&#x27;1&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Accountcode&#x27;,&#x27;302&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;200.00&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Description&#x27;,&#x27;General expense&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;Date&#x27;,&#x27;30/06/2025&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;YearNo&#x27;,&#x27;2026&#x27;);
+AUTOJOURNAL.UPDATE();
+AUTOJOURNAL.PROCESS();
+TRIALBALANCE.GETBAL(&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;,&#x27;302&#x27;,&#x27;YTDCRDR&#x27;,0);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABC NO 3 COY LTD','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABC NO 3 COY LTD');
+AUTOJOURNAL.YEARNO('2026');
+AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','BNKCASHANZ','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('GENERALEXPENSE','General expense','680');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('YES');
+AUTOJOURNAL.LOAD();
+AUTOJOURNAL.GETROW('1');
+AUTOJOURNAL.TRANSITEM('Accountcode','302');
+<mark>AUTOJOURNAL.TRANSITEM('GrossAmount','200.00');</mark>
+AUTOJOURNAL.TRANSITEM('Description','General expense');
+AUTOJOURNAL.TRANSITEM('Date','30/06/2025');
+AUTOJOURNAL.TRANSITEM('YearNo','2026');
+AUTOJOURNAL.UPDATE();
+AUTOJOURNAL.PROCESS();
+TRIALBALANCE.GETBAL('ABCNO3COYDEMO','2026','302','YTDCRDR',0);</div></div>
+<div class="nav"><a href="correct-a-financial-transaction-item.html"><small>&larr; Previous</small><b>Correct a Financial Transaction Item</b></a><a class="nx" href="tax-posting.html"><small>Next &rarr;</small><b>Tax posting</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

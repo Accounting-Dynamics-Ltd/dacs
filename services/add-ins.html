@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plug and play add-ins - DACS services guide</title>
 <meta name="description" content="The core document financial services, extended by add-ins - AI generated - that plug in at run time and join the UBS world.">
-<link rel="stylesheet" href="../css/site.css?v=6">
+<link rel="stylesheet" href="../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -15,13 +15,121 @@
 <div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="add-ins/load-at-run-time.html"><b>&#128268; Load at run time</b><span>One statement loads an add-in from its folder; no rebuild, no restart.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="add-ins/becomes-a-script-object.html"><b>&#129513; Becomes a script object</b><span>The add-in's objects are named for scripts, and its services are created when first needed.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="add-ins/asks-dacs-by-word.html"><b>&#128172; Asks DACS by word</b><span>An add-in reads an entity's path, name, group and preferences, and DACS's settings, by command words.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="add-ins/ai-generated.html"><b>&#129302; AI generated</b><span>AI writes the add-in, its test scripts and its guide page from the interface and these pages.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="add-ins/part-of-the-ubs-world.html"><b>&#127760; Part of the UBS world</b><span>UBS services and UBSBindables - Excel, Word, PDF, email, AI and more - work beside DACS add-ins.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="add-ins/prints-in-the-report.html"><b>&#128424; Prints in the report</b><span>An add-in's tables print as paragraphs of the entity report, on its events.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="add-ins/b2b-application-plug-in-to-the-world.html"><b>&#127760; B2B application plug-in to the world</b><span>Through UBS, DACS reaches the world's web services, AI services and web sites, and hands work to HTTP job servers that any program can call.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="add-ins/external-database-connection-accessing.html"><b>&#128451; External database connection accessing</b><span>Through UBS, DACS reads from and writes to any ODBC database - SQL Server, Access, MySQL - and posts what it reads to its entities.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="dynadata/index.html"><b>&#128451; Dyna Data Group</b><span>Enterprise databases, MS SQL Server to Oracle, declared and reached at run time - tables, views, queues and SQL - through one data dictionary.</span><i class="more">Read more &rarr;</i></a></div></div>
 <div class="card"><h2>Where to find it</h2><h3>Add-ins today</h3><p>dacsnzincometaxledger - the New Zealand tax services (nztaxledger and its six services). dacsutcp - the Universal Tax Calculator Processor, loaded inside DACS or inside the Tax AI Co Pilot.</p><h3>Naming</h3><p>The file is dacs&lt;name&gt;.dll and its entry point dacs&lt;name&gt;, in lower case, following the UBS C++ add-in format.</p></div>
 <div class="card note"><h2>Good to know</h2><ul><li>See <a href="https://quantum-dynamics-ltd.github.io/iubss/services/guides/creating-a-ubsbindable.html">Create a UBSBindable</a> in the UBS Services Guide for the UBS side.</li></ul></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="nztaxledger.createincomestatement();
+nztaxstatements.entity(&#x27;ABC NO 2 TRUST&#x27;,2026);"><button class="copy" type="button">Copy</button>nztaxledger.createincomestatement();
+nztaxstatements.entity('ABC NO 2 TRUST',2026);</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>PIE Report Tax Ledger Paragraph</h3><p>From the DACS script &ldquo;PIE Report Tax Ledger Paragraph&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
 nztaxledger.createincomestatement();
-nztaxstatements.entity(&#x27;ABC NO 2 TRUST&#x27;,2026);
-addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;utcp&#x27;,&#x27;C:\\WIn32CodeProjects\\claubsUtcpwin32&#x27;);"><button class="copy" type="button">Copy</button>addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');
+nztaxstatements.entity(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;ABC NO 2 TRUST&#x27;);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;INCOME&#x27;,&#x27;INTEREST&#x27;,&#x27;Income from interest&#x27;,100.00);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;INCOME&#x27;,&#x27;DIVIDENDS&#x27;,&#x27;Income from dividends&#x27;,250.00);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;INCOME&#x27;,&#x27;TAXABLEINCOME&#x27;,&#x27;Taxable income&#x27;,350.00);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;TAX&#x27;,&#x27;TAXONINCOME&#x27;,&#x27;Tax on taxable income&#x27;,115.50);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;CREDITS&#x27;,&#x27;IMPUTATIONCREDITS&#x27;,&#x27;Imputation credits&#x27;,70.00);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;CREDITS&#x27;,&#x27;INTERESTRWT&#x27;,&#x27;Interest RWT&#x27;,33.00);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;RESULT&#x27;,&#x27;RESIDUALTAX&#x27;,&#x27;Residual tax to pay&#x27;,12.50);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;PAYMENTSCHEDULE&#x27;,&#x27;TERMINALPAYMENT&#x27;,&#x27;Terminal payment 07/04/2027&#x27;,12.50);
+linecount = nztaxstatements.count();
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LAYOUT&#x27;,&#x27;CASHTAX&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;SCRIPT&#x27;,&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\ABCNO2TRUSTDEMO\\AI AUTOMATION SCRIPTS\\ABCNO2TRUSTDEMO Tax Ledger Paragraph Event.txt&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;EXCEL&#x27;,&#x27;2&#x27;,&#x27;2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;SAVE&#x27;,&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\ABCNO2TRUSTDEMO\\FINANCIAL REPORTS 2026\\ABCNO2TRUSTDEMO 2026 PIE Report Tax Ledger Paragraph.xlsx&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;CLOSE&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+<mark>addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');</mark>
+<mark>nztaxledger.createincomestatement();</mark>
+<mark>nztaxstatements.entity('ABC NO 2 TRUST',2026,'ABC NO 2 TRUST');</mark>
+nztaxstatements.add('ABC NO 2 TRUST',2026,'INCOME','INTEREST','Income from interest',100.00);
+nztaxstatements.add('ABC NO 2 TRUST',2026,'INCOME','DIVIDENDS','Income from dividends',250.00);
+nztaxstatements.add('ABC NO 2 TRUST',2026,'INCOME','TAXABLEINCOME','Taxable income',350.00);
+nztaxstatements.add('ABC NO 2 TRUST',2026,'TAX','TAXONINCOME','Tax on taxable income',115.50);
+nztaxstatements.add('ABC NO 2 TRUST',2026,'CREDITS','IMPUTATIONCREDITS','Imputation credits',70.00);
+nztaxstatements.add('ABC NO 2 TRUST',2026,'CREDITS','INTERESTRWT','Interest RWT',33.00);
+nztaxstatements.add('ABC NO 2 TRUST',2026,'RESULT','RESIDUALTAX','Residual tax to pay',12.50);
+nztaxstatements.add('ABC NO 2 TRUST',2026,'PAYMENTSCHEDULE','TERMINALPAYMENT','Terminal payment 07/04/2027',12.50);
+linecount = nztaxstatements.count();
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO2TRUSTDEMO','2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('LAYOUT','CASHTAX');
+TRIALBALANCE.CONSOLIDATED.REPORT('SCRIPT','&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\ABCNO2TRUSTDEMO\\AI AUTOMATION SCRIPTS\\ABCNO2TRUSTDEMO Tax Ledger Paragraph Event.txt');
+TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','TRIALBALANCE','EXCEL','2','2');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','SAVE','&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\ABCNO2TRUSTDEMO\\FINANCIAL REPORTS 2026\\ABCNO2TRUSTDEMO 2026 PIE Report Tax Ledger Paragraph.xlsx');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','CLOSE');</div><h3>Two Entity Report Tax Ledgers</h3><p>From the DACS script &ldquo;Two Entity Report Tax Ledgers&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
 nztaxledger.createincomestatement();
-nztaxstatements.entity('ABC NO 2 TRUST',2026);
-addinresult = DACS.ADDIN('CLA','utcp','C:\\WIn32CodeProjects\\claubsUtcpwin32');</div></div>
+nztaxstatements.entity(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;ABC NO 2 TRUST&#x27;);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;INCOME&#x27;,&#x27;INTEREST&#x27;,&#x27;Income from interest&#x27;,100.00);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;INCOME&#x27;,&#x27;DIVIDENDS&#x27;,&#x27;Income from dividends&#x27;,250.00);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;INCOME&#x27;,&#x27;TAXABLEINCOME&#x27;,&#x27;Taxable income&#x27;,350.00);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;TAX&#x27;,&#x27;TAXONINCOME&#x27;,&#x27;Tax on taxable income&#x27;,115.50);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;CREDITS&#x27;,&#x27;IMPUTATIONCREDITS&#x27;,&#x27;Imputation credits&#x27;,70.00);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;CREDITS&#x27;,&#x27;INTERESTRWT&#x27;,&#x27;Interest RWT&#x27;,33.00);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;RESULT&#x27;,&#x27;RESIDUALTAX&#x27;,&#x27;Residual tax to pay&#x27;,12.50);
+nztaxstatements.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;PAYMENTSCHEDULE&#x27;,&#x27;TERMINALPAYMENT&#x27;,&#x27;Terminal payment 07/04/2027&#x27;,12.50);
+nztaxstatements.entity(&#x27;ABC NO 3 COY LTD&#x27;,2026,&#x27;ABC NO 3 COY LTD&#x27;);
+nztaxstatements.add(&#x27;ABC NO 3 COY LTD&#x27;,2026,&#x27;INCOME&#x27;,&#x27;INTEREST&#x27;,&#x27;Income from interest&#x27;,40.00);
+nztaxstatements.add(&#x27;ABC NO 3 COY LTD&#x27;,2026,&#x27;INCOME&#x27;,&#x27;DIVIDENDS&#x27;,&#x27;Income from dividends&#x27;,120.00);
+nztaxstatements.add(&#x27;ABC NO 3 COY LTD&#x27;,2026,&#x27;INCOME&#x27;,&#x27;TAXABLEINCOME&#x27;,&#x27;Taxable income&#x27;,160.00);
+nztaxstatements.add(&#x27;ABC NO 3 COY LTD&#x27;,2026,&#x27;TAX&#x27;,&#x27;TAXONINCOME&#x27;,&#x27;Tax on taxable income&#x27;,44.80);
+nztaxstatements.add(&#x27;ABC NO 3 COY LTD&#x27;,2026,&#x27;CREDITS&#x27;,&#x27;IMPUTATIONCREDITS&#x27;,&#x27;Imputation credits&#x27;,33.60);
+nztaxstatements.add(&#x27;ABC NO 3 COY LTD&#x27;,2026,&#x27;CREDITS&#x27;,&#x27;INTERESTRWT&#x27;,&#x27;Interest RWT&#x27;,11.20);
+nztaxstatements.add(&#x27;ABC NO 3 COY LTD&#x27;,2026,&#x27;RESULT&#x27;,&#x27;RESIDUALTAX&#x27;,&#x27;Residual tax to pay&#x27;,0.00);
+nztaxstatements.add(&#x27;ABC NO 3 COY LTD&#x27;,2026,&#x27;PAYMENTSCHEDULE&#x27;,&#x27;TERMINALPAYMENT&#x27;,&#x27;Terminal payment 07/04/2027&#x27;,0.00);
+consolidatedlines = nztaxstatements.consolidate();
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LAYOUT&#x27;,&#x27;CASHTAX&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;AUDIT&#x27;,&#x27;OFF&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;SCRIPT&#x27;,&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\GROUP FINANCIAL REPORTS ALL YEARS\\ABCDCODIVS Tax Ledger Paragraph Event.txt&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PRINT&#x27;,&#x27;TRIALBALANCE&#x27;,&#x27;EXCEL&#x27;,&#x27;2&#x27;,&#x27;2&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;SAVE&#x27;,&#x27;&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\GROUP FINANCIAL REPORTS ALL YEARS\\ABCDCODIVS 2026 Two Entity CashTax TAXLEDGER.xlsx&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;CLOSE&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+<mark>addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');</mark>
+<mark>nztaxledger.createincomestatement();</mark>
+<mark>nztaxstatements.entity('ABC NO 2 TRUST',2026,'ABC NO 2 TRUST');</mark>
+nztaxstatements.add('ABC NO 2 TRUST',2026,'INCOME','INTEREST','Income from interest',100.00);
+nztaxstatements.add('ABC NO 2 TRUST',2026,'INCOME','DIVIDENDS','Income from dividends',250.00);
+nztaxstatements.add('ABC NO 2 TRUST',2026,'INCOME','TAXABLEINCOME','Taxable income',350.00);
+nztaxstatements.add('ABC NO 2 TRUST',2026,'TAX','TAXONINCOME','Tax on taxable income',115.50);
+nztaxstatements.add('ABC NO 2 TRUST',2026,'CREDITS','IMPUTATIONCREDITS','Imputation credits',70.00);
+nztaxstatements.add('ABC NO 2 TRUST',2026,'CREDITS','INTERESTRWT','Interest RWT',33.00);
+nztaxstatements.add('ABC NO 2 TRUST',2026,'RESULT','RESIDUALTAX','Residual tax to pay',12.50);
+nztaxstatements.add('ABC NO 2 TRUST',2026,'PAYMENTSCHEDULE','TERMINALPAYMENT','Terminal payment 07/04/2027',12.50);
+nztaxstatements.entity('ABC NO 3 COY LTD',2026,'ABC NO 3 COY LTD');
+nztaxstatements.add('ABC NO 3 COY LTD',2026,'INCOME','INTEREST','Income from interest',40.00);
+nztaxstatements.add('ABC NO 3 COY LTD',2026,'INCOME','DIVIDENDS','Income from dividends',120.00);
+nztaxstatements.add('ABC NO 3 COY LTD',2026,'INCOME','TAXABLEINCOME','Taxable income',160.00);
+nztaxstatements.add('ABC NO 3 COY LTD',2026,'TAX','TAXONINCOME','Tax on taxable income',44.80);
+nztaxstatements.add('ABC NO 3 COY LTD',2026,'CREDITS','IMPUTATIONCREDITS','Imputation credits',33.60);
+nztaxstatements.add('ABC NO 3 COY LTD',2026,'CREDITS','INTERESTRWT','Interest RWT',11.20);
+nztaxstatements.add('ABC NO 3 COY LTD',2026,'RESULT','RESIDUALTAX','Residual tax to pay',0.00);
+nztaxstatements.add('ABC NO 3 COY LTD',2026,'PAYMENTSCHEDULE','TERMINALPAYMENT','Terminal payment 07/04/2027',0.00);
+consolidatedlines = nztaxstatements.consolidate();
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO2TRUSTDEMO','2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO3COYDEMO','2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('LAYOUT','CASHTAX');
+TRIALBALANCE.CONSOLIDATED.REPORT('AUDIT','OFF');
+TRIALBALANCE.CONSOLIDATED.REPORT('SCRIPT','&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\GROUP FINANCIAL REPORTS ALL YEARS\\ABCDCODIVS Tax Ledger Paragraph Event.txt');
+TRIALBALANCE.CONSOLIDATED.REPORT('PRINT','TRIALBALANCE','EXCEL','2','2');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','SAVE','&lt;documents&gt;\\DACS\\ENTITYDATA\\ABCDCODIVSGROUP\\GROUP FINANCIAL REPORTS ALL YEARS\\ABCDCODIVS 2026 Two Entity CashTax TAXLEDGER.xlsx');
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','CLOSE');</div><h3>Two Entity Report Tax Statements and Payment Schedule</h3><p>From the DACS script &ldquo;Two Entity Report Tax Statements and Payment Schedule&rdquo;, with the example entities.</p><div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;ABC NO 2 TRUST&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
+nztaxledger.createincomestatement();
+nztaxstatements.entity(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;ABC NO 2 TRUST&#x27;);
+nztaxstatements.entity(&#x27;ABC NO 3 COY LTD&#x27;,2026,&#x27;ABC NO 3 COY LTD&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;LOAD&#x27;,&#x27;ABCNO3COYDEMO&#x27;,&#x27;2026&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('ABCNO2TRUSTDEMO','ABC NO 2 TRUST','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+<mark>addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');</mark>
+<mark>nztaxledger.createincomestatement();</mark>
+<mark>nztaxstatements.entity('ABC NO 2 TRUST',2026,'ABC NO 2 TRUST');</mark>
+nztaxstatements.entity('ABC NO 3 COY LTD',2026,'ABC NO 3 COY LTD');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO2TRUSTDEMO','2026');
+TRIALBALANCE.CONSOLIDATED.REPORT('LOAD','ABCNO3COYDEMO','2026');</div></div>
 <details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>DACS.ADDIN(&#x27;CLA&#x27;, name, folder)</code></td><td>Loads dacs&lt;name&gt;.dll from the folder and calls its entry point.</td></tr><tr><td><code>dacs&lt;name&gt;(IApplicationsCentre address, IUniBindatypes address)</code></td><td>The entry point every add-in exports.</td></tr><tr><td><code>CommandcentreObjectIParams: OBJECT FINANCIALENTITY, COMMAND ENTITYPROPERTIES / ENTITIESLISTPATH / APPPROPERTY</code></td><td>How an add-in asks DACS by word.</td></tr></table></details>
 <div class="nav"><a href="entities-and-years.html"><small>&larr; Previous</small><b>Entities and years</b></a><a class="nx" href="automation.html"><small>Next &rarr;</small><b>Running DACS automatically</b></a></div>
 </main>

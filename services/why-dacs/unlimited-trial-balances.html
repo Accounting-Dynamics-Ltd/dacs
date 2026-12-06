@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Unlimited trial balances - What makes DACS different - DACS services guide</title>
 <meta name="description" content="One entity keeps default, CASH, TAX, TAXFILED and any further trial balances side by side, each fed by the same journals according to the journal type.">
-<link rel="stylesheet" href="../../css/site.css?v=6">
+<link rel="stylesheet" href="../../css/site.css?v=16">
 <link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
 </head>
 <body>
@@ -16,11 +16,35 @@
 x = TRIALBALANCE.GETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;181&#x27;,&#x27;YTDCRDR&#x27;,0);"><button class="copy" type="button">Copy</button>TRIALBALANCE.LOAD('TAX','SETFOCUS');
 x = TRIALBALANCE.GETBAL('ABCNO2TRUSTDEMO','2026','181','YTDCRDR',0);</div></div></div></div>
 <div class="card note"><h2>Good to know</h2><ul><li>See <a href="../trial-balances.html">Trial balances</a>.</li></ul></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="JOURNALTYPE.AddType(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+<div class="card auto"><h2>&#129302; Automate it</h2><p>These scripts do the same with no one at the mouse. AI or a scheduled run sends them to DACS, which runs them and closes when the work is done.</p><h3>In short</h3><p>The line that does it:</p><div class="code" data-code="JOURNALTYPE.AddType(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
 TRIALBALANCE.LOAD(&#x27;TAX&#x27;,&#x27;SETFOCUS&#x27;);
 x = TRIALBALANCE.GETBAL(&#x27;ABCNO2TRUSTDEMO&#x27;,&#x27;2026&#x27;,&#x27;181&#x27;,&#x27;YTDCRDR&#x27;,0);"><button class="copy" type="button">Copy</button>JOURNALTYPE.AddType('BNKCASHANZ','Bank Cash Anz','CASH','CONSOLIDATED');
 TRIALBALANCE.LOAD('TAX','SETFOCUS');
-x = TRIALBALANCE.GETBAL('ABCNO2TRUSTDEMO','2026','181','YTDCRDR',0);</div></div>
+x = TRIALBALANCE.GETBAL('ABCNO2TRUSTDEMO','2026','181','YTDCRDR',0);</div><h3 style="margin-top:22px">In real scripts</h3><p>The same commands in full DACS scripts; the lines that do it are highlighted where they appear.</p><h3>Automated Journal Contra Guide</h3><p>From the DACS script &ldquo;Automated Journal Contra Guide&rdquo;, with the example entities.</p><div class="code" data-code="AUTOJOURNAL.JOURNALNAME(&#x27;DIRECTBROKING&#x27;,&#x27;Direct Broking&#x27;,&#x27;683&#x27;);
+JOURNALTYPE.AddType(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+JOURNALTYPE.AddType(...,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;)
+JOURNAL.ENTITY(...) / JOURNAL.YEARNO(...)
+VERIFY    TRIALBALANCE.GETBAL for 177 and 680
+FINANCIALFOLDER.OPEN(&#x27;ABCNO3COYDEMO&#x27;,&#x27;ABCD CO LTD&#x27;,&#x27;ABCDCODIVSGROUP&#x27;,&#x27;2026&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;ABCD CO LTD&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;2026&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz&#x27;,&#x27;BNKCASHANZ&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;&lt;NAME&gt;&#x27;,&#x27;&lt;description&gt;&#x27;,&#x27;&lt;contra account&gt;&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;NO&#x27;);"><button class="copy" type="button">Copy</button>AUTOJOURNAL.JOURNALNAME('DIRECTBROKING','Direct Broking','683');
+<mark>JOURNALTYPE.AddType('BNKCASHANZ','Bank Cash Anz','CASH','CONSOLIDATED');</mark>
+JOURNALTYPE.AddType(...,'CASH','CONSOLIDATED')
+JOURNAL.ENTITY(...) / JOURNAL.YEARNO(...)
+VERIFY    TRIALBALANCE.GETBAL for 177 and 680
+FINANCIALFOLDER.OPEN('ABCNO3COYDEMO','ABCD CO LTD','ABCDCODIVSGROUP','2026');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('ABCD CO LTD');
+AUTOJOURNAL.YEARNO('2026');
+AUTOJOURNAL.JOURNALTYPE('BNKCASHANZ','Bank Cash Anz','BNKCASHANZ','CASH','CONSOLIDATED');
+AUTOJOURNAL.JOURNALNAME('&lt;NAME&gt;','&lt;description&gt;','&lt;contra account&gt;');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('NO');</div></div>
 <div class="nav"><a href="../why-dacs.html"><small>&larr; Back to</small><b>What makes DACS different</b></a><a class="nx" href="multi-country-in-one-entity.html"><small>Next &rarr;</small><b>Multi country in one entity</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
