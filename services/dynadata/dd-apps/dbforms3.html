@@ -11,10 +11,42 @@
 <body>
 <section class="hero"><a class="back" href="../dd-apps.html">&larr; Dyna Data Group applications</a><span class="brand">Accounting Dynamics</span><h1>DBForms3</h1><p>Forms and data applications on the dictionary.</p></section>
 <main>
-<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../dd-apps.html"><b>Dyna Data Group applications</b></a></p><p class="intro">DBForms3 uses the engine for its data, with an application service centre and window automation driven by scripts.</p></div>
-<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Its windows and data are driven from scripts.</p><div class="code" data-code="dynadict.opentable(&#x27;CUSTOMER&#x27;);"><button class="copy" type="button">Copy</button>dynadict.opentable('CUSTOMER');</div></div></div></div>
-<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.opentable(&#x27;CUSTOMER&#x27;);"><button class="copy" type="button">Copy</button>dynadict.opentable('CUSTOMER');</div></div>
-<div class="nav"><a href="../dd-apps.html"><small>&larr; Back to</small><b>Dyna Data Group applications</b></a><a class="nx" href="automated-tests.html"><small>Next &rarr;</small><b>Automated tests</b></a></div>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="../dd-apps.html"><b>Dyna Data Group applications</b></a></p><p class="intro">DBForms3 uses the engine for its data, with an application service centre and window automation driven by scripts: its forms declare and open their tables through the dictionary and read and write them by field name.</p></div>
+<div class="card"><h2>Step by step</h2><div class="step"><div class="num">1</div><div class="sb"><p style="margin:6px 0">Declare and open a table, then read it.</p><div class="code" data-code="dynadict.addtable(&#x27;CUSTOMER&#x27;,&#x27;CUS&#x27;,&#x27;TOPSPEED&#x27;,&#x27;customer.tps&#x27;);
+dynadict.addkey(&#x27;CUSTOMER&#x27;,&#x27;KEYID&#x27;,&#x27;CUS:ID&#x27;,&#x27;PRIMARY&#x27;);
+dynadict.adddbfield(&#x27;CUSTOMER&#x27;,&#x27;ID&#x27;,&#x27;LONG&#x27;);
+dynadict.adddbfield(&#x27;CUSTOMER&#x27;,&#x27;NAME&#x27;,&#x27;STRING(40)&#x27;);
+dynadict.opentable(&#x27;CUSTOMER&#x27;);
+t = dynadict.customer;
+t.set();
+t.next();
+n = t.name;"><button class="copy" type="button">Copy</button>dynadict.addtable('CUSTOMER','CUS','TOPSPEED','customer.tps');
+dynadict.addkey('CUSTOMER','KEYID','CUS:ID','PRIMARY');
+dynadict.adddbfield('CUSTOMER','ID','LONG');
+dynadict.adddbfield('CUSTOMER','NAME','STRING(40)');
+dynadict.opentable('CUSTOMER');
+t = dynadict.customer;
+t.set();
+t.next();
+n = t.name;</div></div></div></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.addtable(&#x27;CUSTOMER&#x27;,&#x27;CUS&#x27;,&#x27;TOPSPEED&#x27;,&#x27;customer.tps&#x27;);
+dynadict.addkey(&#x27;CUSTOMER&#x27;,&#x27;KEYID&#x27;,&#x27;CUS:ID&#x27;,&#x27;PRIMARY&#x27;);
+dynadict.adddbfield(&#x27;CUSTOMER&#x27;,&#x27;ID&#x27;,&#x27;LONG&#x27;);
+dynadict.adddbfield(&#x27;CUSTOMER&#x27;,&#x27;NAME&#x27;,&#x27;STRING(40)&#x27;);
+dynadict.opentable(&#x27;CUSTOMER&#x27;);
+t = dynadict.customer;
+t.set();
+t.next();
+n = t.name;"><button class="copy" type="button">Copy</button>dynadict.addtable('CUSTOMER','CUS','TOPSPEED','customer.tps');
+dynadict.addkey('CUSTOMER','KEYID','CUS:ID','PRIMARY');
+dynadict.adddbfield('CUSTOMER','ID','LONG');
+dynadict.adddbfield('CUSTOMER','NAME','STRING(40)');
+dynadict.opentable('CUSTOMER');
+t = dynadict.customer;
+t.set();
+t.next();
+n = t.name;</div></div>
+<div class="nav"><a href="../dd-apps.html"><small>&larr; Back to</small><b>Dyna Data Group applications</b></a><a class="nx" href="../dd-apps.html"><small>Back to &rarr;</small><b>Dyna Data Group applications</b></a></div>
 </main>
 <footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
 <script>
