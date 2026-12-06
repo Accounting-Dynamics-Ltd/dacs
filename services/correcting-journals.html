@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Correcting and Reposting Journals - Imported Journals and AUTOJOURNAL - DACS services guide</title>
+<meta name="description" content="Check a posting, correct amounts with AUTOJOURNAL, take a journal out of the trial balances or bring it into tax.">
+<link rel="stylesheet" href="../css/site.css?v=1">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Correcting and Reposting Journals - Imported Journals and AUTOJOURNAL</h1><p>Check a posting, correct amounts with AUTOJOURNAL, take a journal out of the trial balances or bring it into tax.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <b>Imports and journals</b></p><h3>On this page</h3><ul class="toc"><li><a href="#s0">About this guide</a></li><li><a href="#s1">How DACS records a posting</a></li><li><a href="#s2">Checking a posting</a></li><li><a href="#s3">Posting an import again with its IDNO numbers kept</a></li><li><a href="#s4">Correcting an amount with AUTOJOURNAL</a></li><li><a href="#s5">Taking a journal out of the trial balances</a></li><li><a href="#s6">Bringing a journal into the TAX trial balance</a></li><li><a href="#s7">Removing journal rows</a></li><li><a href="#s8">Putting the workbook IDNO column right</a></li><li><a href="#s9">Troubleshooting</a></li></ul></div>
+<div class="card" id="s0"><h2>About this guide</h2>
+<p>A journal posted by an Excel import, or by an AUTOJOURNAL script, can be posted again, corrected, taken out of the trial balances, removed, and brought into a trial balance it missed. This guide shows how, and how to check each step.</p>
+<p>Running an import is described in <a href="excel-imports.html">Import bank statements and journals</a>.</p></div>
+<div class="card" id="s1"><h2>How DACS records a posting</h2>
+<p>Each journal row is saved in &lt;entity name&gt; &lt;year&gt; &lt;journal&gt; JNLTRANSACTIONS.XML in the entity's FINANCE MODELS folder for the year. Four fields of the row matter here:</p>
+<pre class="tbl">IDNO                        the row's number. An import writes it into the workbook's IDNO column.
+                            The next import finds the row by it.
+GrossAmount                 the amount of the row now.
+POSTEDAMOUNT                the amount last posted to the trial balances.
+TRANSACTIONPROCESSITEMNO    how many times the row has been posted (from the DACS build of
+                            30 November 2026, 5:34 pm). TRANSACTIONPROCEEDITEMO holds the count
+                            before the last posting.</pre>
+<p>When a journal is posted, each row posts GrossAmount less POSTEDAMOUNT, and POSTEDAMOUNT is then set to GrossAmount. So:</p>
+<ul><li>a new row (POSTEDAMOUNT 0) posts its whole amount;</li><li>a row that has not changed posts nothing;</li><li>a row whose amount was changed posts only the change.</li></ul>
+<p>One POSTEDAMOUNT serves every trial balance the journal posts to (CONSOLIDATED, the named trial balance such as CASH, and TAX). See section 6 for what that means for the TAX trial balance.</p></div>
+<div class="card" id="s2"><h2>Checking a posting</h2>
+<p>A posting is checked when</p>
+<ul><li>the JNLTRANSACTIONS file holds the expected rows, with the expected IDNO numbers;</li><li>the posting count of every row has risen by 1;</li><li>each account in each trial balance the journal should reach shows the expected change.</li></ul>
+<pre class="tbl">The trial balances are, in the same folder:
+  &lt;entity name&gt; &lt;year&gt; TRIALBALANCEYTD.XML         CONSOLIDATED
+  &lt;entity name&gt; &lt;year&gt; CASH TRIALBALANCE.XML       CASH
+  &lt;entity name&gt; &lt;year&gt; TAX TRIALBALANCE.XML        TAX</pre>
+<p>Compare an account's YtdCRDR + ContraYtd, not the two fields apart. After a journal is reset and posted again, the same balance can be split differently between the two.</p>
+<p>"exit code 0" from the run and new file times do not show that anything was posted.</p></div>
+<div class="card" id="s3"><h2>Posting an import again with its IDNO numbers kept</h2>
+<p>Run the import again with the workbook as it was saved after the last import. DACS finds each row by its IDNO and posts only the change. Nothing is added.</p>
+<p>If a row's IDNO cell holds 0, the row is added as new and posted in full. That is how a journal comes to be posted twice: the workbook was not saved after the earlier import.</p></div>
+<div class="card" id="s4"><h2>Correcting an amount with AUTOJOURNAL</h2>
+<p>AUTOJOURNAL loads a posted journal - including one posted by an import - with its posted amounts. Change the row and PROCESS: only the change is posted.</p>
+<div class="code" data-code="FINANCIALFOLDER.OPEN(&#x27;&lt;entity id&gt;&#x27;,&#x27;&lt;entity id or name&gt;&#x27;,&#x27;&lt;group&gt;&#x27;,&#x27;&lt;year&gt;&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);
+AUTOJOURNAL.ENTITY(&#x27;&lt;entity name&gt;&#x27;);
+AUTOJOURNAL.YEARNO(&#x27;&lt;year&gt;&#x27;);
+AUTOJOURNAL.JOURNALTYPE(&#x27;&lt;type&gt;&#x27;,&#x27;&lt;type description&gt;&#x27;,&#x27;&lt;named trial balance&gt;&#x27;,&#x27;&lt;default trial balance&gt;&#x27;);
+AUTOJOURNAL.JOURNALNAME(&#x27;&lt;journal&gt;&#x27;,&#x27;&lt;description&gt;&#x27;,&#x27;&lt;contra account&gt;&#x27;);
+AUTOJOURNAL.ACTION(&#x27;POST&#x27;);
+AUTOJOURNAL.TAXPOSTING(&#x27;NO&#x27;);                  or &#x27;YES&#x27; - section 6
+AUTOJOURNAL.LOAD();
+AUTOJOURNAL.GETROW(&lt;row&gt;);                     or AUTOJOURNAL.FINDTRANS(&#x27;&lt;column&gt;,&lt;column&gt;&#x27;);
+AUTOJOURNAL.TRANSITEM(&#x27;GrossAmount&#x27;,&#x27;&lt;new amount&gt;&#x27;);
+AUTOJOURNAL.UPDATE();
+AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.OPEN('&lt;entity id&gt;','&lt;entity id or name&gt;','&lt;group&gt;','&lt;year&gt;');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');
+AUTOJOURNAL.ENTITY('&lt;entity name&gt;');
+AUTOJOURNAL.YEARNO('&lt;year&gt;');
+AUTOJOURNAL.JOURNALTYPE('&lt;type&gt;','&lt;type description&gt;','&lt;named trial balance&gt;','&lt;default trial balance&gt;');
+AUTOJOURNAL.JOURNALNAME('&lt;journal&gt;','&lt;description&gt;','&lt;contra account&gt;');
+AUTOJOURNAL.ACTION('POST');
+AUTOJOURNAL.TAXPOSTING('NO');                  or 'YES' - section 6
+AUTOJOURNAL.LOAD();
+AUTOJOURNAL.GETROW(&lt;row&gt;);                     or AUTOJOURNAL.FINDTRANS('&lt;column&gt;,&lt;column&gt;');
+AUTOJOURNAL.TRANSITEM('GrossAmount','&lt;new amount&gt;');
+AUTOJOURNAL.UPDATE();
+AUTOJOURNAL.PROCESS();</div>
+<pre class="tbl">JOURNALTYPE    give the same four values as the import script's JOURNALTYPE.AddType line, so the
+               journal posts to the same trial balances.
+JOURNALNAME    the journal name is the name of its JNLTRANSACTIONS file, for example ANZ SECURITIES;
+               the contra account is the one in the import script's JOURNAL.ADDSTATEMENT line.
+GETROW         counts from 1, in the order of the JNLTRANSACTIONS file.
+FINDTRANS      finds a row by the values set first with TRANSITEM, for example Accountcode and
+               TransactionNotes.</pre>
+<p>Never use AUTOJOURNAL.FREE and ADD on a posted journal. They drop the posted amounts, and every row is posted again in full.</p>
+<p>AUTOJOURNAL.AUDITON() before LOAD writes a dated record of each changed row to the entity's AUTOJOURNAL AUDIT folder.</p>
+<p>Run the script with DACS from the command line:</p>
+<div class="code" data-code="DACSFEMMODEL.exe --ENTITIESPATH &quot;&lt;group&gt;\FinancialEntities&quot; --gui off &quot;&lt;script&gt;&quot; --EXIT"><button class="copy" type="button">Copy</button>DACSFEMMODEL.exe --ENTITIESPATH "&lt;group&gt;\FinancialEntities" --gui off "&lt;script&gt;" --EXIT</div></div>
+<div class="card" id="s5"><h2>Taking a journal out of the trial balances</h2>
+<p>Set every row to 0 (section 4) and PROCESS. Each row posts minus what it had posted, so the journal comes out of every trial balance the run posts to. The rows and their IDNO numbers stay.</p>
+<pre class="tbl">TAXPOSTING('NO')    takes the journal out of CONSOLIDATED and the named trial balance; TAX is left alone.
+TAXPOSTING('YES')   takes it out of TAX as well. Use this only when the journal is in TAX.</pre></div>
+<div class="card" id="s6"><h2>Bringing a journal into the TAX trial balance</h2>
+<p>A journal reaches the TAX trial balance only when it posts to a PIE or DIV account (smart chart MultPartTypeID), or tax posting is switched on for the run. A journal without such accounts, posted with the posting windows hidden, reaches CONSOLIDATED and the named trial balance only.</p>
+<p>Posting it again with tax posting on does not help: its rows are unchanged, so they post 0 - to TAX as well. Do it in two runs:</p>
+<ol><li>Set every row to 0 with AUTOJOURNAL.TAXPOSTING('NO') and PROCESS (section 5).</li><li>Set every row back to its amount with AUTOJOURNAL.TAXPOSTING('YES') and PROCESS.</li></ol>
+<p>Doing the reset with TAXPOSTING('YES') would post minus amounts into a TAX trial balance that never held the journal.</p>
+<h3>Switching tax posting on for an import</h3>
+<div class="sub"><p>In the run script, put a task before Run Document that opens the entity and switches it on:</p></div>
+<div class="code" data-code="autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Tax posting on&#x27;));
+{
+   FINANCIALFOLDER.OPEN(&#x27;&lt;entity id&gt;&#x27;,&#x27;&lt;entity id&gt;&#x27;,&#x27;&lt;group&gt;&#x27;,&#x27;&lt;year&gt;&#x27;);
+   AUTOJOURNAL.ENTITY(&#x27;&lt;entity name&gt;&#x27;);
+   AUTOJOURNAL.YEARNO(&#x27;&lt;year&gt;&#x27;);
+   AUTOJOURNAL.TAXPOSTING(&#x27;YES&#x27;);
+};"><button class="copy" type="button">Copy</button>autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Tax posting on'));
+{
+   FINANCIALFOLDER.OPEN('&lt;entity id&gt;','&lt;entity id&gt;','&lt;group&gt;','&lt;year&gt;');
+   AUTOJOURNAL.ENTITY('&lt;entity name&gt;');
+   AUTOJOURNAL.YEARNO('&lt;year&gt;');
+   AUTOJOURNAL.TAXPOSTING('YES');
+};</div></div>
+<div class="card" id="s7"><h2>Removing journal rows</h2>
+<p>DELETE removes a row from the journal but does not take its amount out of the trial balances. So:</p>
+<ol><li>Take the journal out of the trial balances (section 5) - with TAXPOSTING('YES') if it is in TAX.</li><li>Remove the rows and save:</li></ol>
+<div class="code" data-code="... the same opening lines as section 4 ...
+AUTOJOURNAL.LOAD();
+AUTOJOURNAL.GETROW(1);
+AUTOJOURNAL.DELETE();          GETROW(1) and DELETE once for each row
+AUTOJOURNAL.PROCESS();"><button class="copy" type="button">Copy</button>... the same opening lines as section 4 ...
+AUTOJOURNAL.LOAD();
+AUTOJOURNAL.GETROW(1);
+AUTOJOURNAL.DELETE();          GETROW(1) and DELETE once for each row
+AUTOJOURNAL.PROCESS();</div></div>
+<div class="card" id="s8"><h2>Putting the workbook IDNO column right</h2>
+<p>After any of sections 4 to 7, make the workbook's IDNO column match the journal before the next import:</p>
+<pre class="tbl">rows kept (sections 4, 5, 6)    the IDNO cells hold the journal's IDNO numbers - the next import finds
+                                the rows and posts only changes
+rows removed (section 7)        the IDNO cells hold 0 - the next import adds the rows as new and writes
+                                the new numbers into the cells</pre>
+<p>The import's own save keeps the cells right from one import to the next (from the DACS build of 30 November 2026, 5:58 pm). To change the cells yourself, open the workbook with events off and calculation manual, so that its LINK cells do not post while it is open; set the cells; restore automatic calculation; save. Close DACS first.</p></div>
+<div class="card note" id="s9"><h2>Troubleshooting</h2>
+<h3>A repost added the rows a second time</h3>
+<div class="sub"><p>The workbook IDNO cells held 0 (section 8). Take the added rows out (sections 5 and 7), then put the IDNO cells right.</p></div>
+<h3>A changed amount posted in full instead of the difference</h3>
+<div class="sub"><p>The journal was staged with FREE and ADD, not LOAD (section 4).</p></div>
+<h3>The journal is still missing from TAX after posting with TAXPOSTING('YES')</h3>
+<div class="sub"><p>The rows had not changed, so they posted 0. Reset to 0 with TAX off, then post again with TAX on (section 6).</p></div>
+<h3>The trial balance went below what it held before the journal</h3>
+<div class="sub"><p>A reset was posted with TAXPOSTING('YES') to a TAX trial balance that never held the journal. Post the amounts back with TAXPOSTING('YES') to undo it.</p></div>
+<h3>Rows were deleted but the trial balance still holds them</h3>
+<div class="sub"><p>They were not set to 0 and posted first (section 7). The amounts can no longer be reached through the rows; post a correcting journal for them.</p></div>
+<h3>A figure looks wrong after a reset and repost</h3>
+<div class="sub"><p>Compare YtdCRDR + ContraYtd, not the fields apart (section 2).</p></div>
+<h3>Was a row posted?</h3>
+<div class="sub"><p>Its posting count (TRANSACTIONPROCESSITEMNO) rises by 1 at every posting. No rise, no posting.</p></div></div>
+<div class="nav"><a href="excel-imports.html"><small>&larr; Previous</small><b>Import bank statements and journals</b></a><a class="nx" href="multi-entity-report.html"><small>Next &rarr;</small><b>Multi entity report layout</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

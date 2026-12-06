@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Tax Payment Schedule Service (nztaxpaymentschedule) - DACS services guide</title>
+<meta name="description" content="The Payment Schedule table of a return: cross table, payment ledger and report texts.">
+<link rel="stylesheet" href="../css/site.css?v=1">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>The Tax Payment Schedule Service (nztaxpaymentschedule)</h1><p>The Payment Schedule table of a return: cross table, payment ledger and report texts.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <b>New Zealand tax add-in</b></p><h3>On this page</h3><ul class="toc"><li><a href="#s0">About this guide</a></li><li><a href="#s1">What the service holds</a></li><li><a href="#s2">Starting the service</a></li><li><a href="#s3">What is &quot;in focus&quot;</a></li><li><a href="#s4">Entering and working with the schedule</a></li><li><a href="#s5">Reading and setting schedule fields</a></li><li><a href="#s6">Building the payment ledger</a></li><li><a href="#s7">Reading the payment ledger</a></li><li><a href="#s8">Changing the texts the service prints</a></li><li><a href="#s9">Example: entering the schedules</a></li><li><a href="#s10">Example: printing the default report</a></li><li><a href="#s11">Example: printing the payment ledger yourself</a></li><li><a href="#s12">Rules to remember</a></li></ul></div>
+<div class="card" id="s0"><h2>About this guide</h2>
+<p>The nztaxpaymentschedule service holds the Payment Schedule table of a New Zealand tax return for each entity and tax year, and builds one consolidated schedule for the whole group. It is part of the DACS tax add-in and is used by script writers who enter tax payment schedules and print them in reports. This guide explains how to start the service, how to enter the schedule lines, how to read them back as a payment ledger, how to change the texts it prints, and how to put the schedule into a report.</p></div>
+<div class="card" id="s1"><h2>What the service holds</h2>
+<p>The service gives you the same payment data in two layouts.</p>
+<h3>The cross table</h3>
+<div class="sub"><p>The layout of the tax return. There is one row for each schedule line and one column for each instalment: first, second, terminal, third and total.</p></div>
+<h3>The payment ledger</h3>
+<div class="sub"><p>The vertical layout. There is one row for each payment, with the amount for each entity. When it is printed, the entities are the columns.</p></div>
+<p>The service also holds every text it prints in a report (titles, column headings, notes). Each text has a default that your script can change (section 8).</p></div>
+<div class="card" id="s2"><h2>Starting the service</h2>
+<p>Load the tax add-in and create the schedule with these two lines:</p>
+<div class="code" data-code="DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
+nztaxledger.createtaxschedule();"><button class="copy" type="button">Copy</button>DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');
+nztaxledger.createtaxschedule();</div>
+<p>After that, your script uses the service by the name nztaxpaymentschedule.</p>
+<p>Note: a script must not contain comment lines.</p></div>
+<div class="card" id="s3"><h2>What is &quot;in focus&quot;</h2>
+<p>Most commands work on whatever is currently "in focus", so it helps to know what that means.</p>
+<h3>The schedule in focus</h3>
+<div class="sub"><p>Either the schedule of one entity for one year, or the consolidated schedule. The commands entity, add and consolidated change it. The line commands and the line fields read and write this schedule.</p></div>
+<h3>The line in focus</h3>
+<div class="sub"><p>One line of the schedule in focus. The commands row and get change it.</p></div>
+<h3>The ledger focus</h3>
+<div class="sub"><p>When you read the payment ledger (sections 6 and 7) you choose an instalment, a ledger row and a ledger entity, each with its own command. The ledger focus is separate from the schedule in focus: changing one does not change the other.</p></div></div>
+<div class="card" id="s4"><h2>Entering and working with the schedule</h2>
+<h3>entity(entityid, taxyear, headingname)</h3>
+<div class="sub"><p>Puts an entity's schedule for the year in focus, and adds the entity year first if it does not exist. headingname is the heading printed over the entity's column and may be left off. Returns: the entity row.</p></div>
+<div class="code" data-code="nztaxpaymentschedule.entity(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;ABC NO 2 TRUST&#x27;);"><button class="copy" type="button">Copy</button>nztaxpaymentschedule.entity('ABC NO 2 TRUST',2026,'ABC NO 2 TRUST');</div>
+<h3>entities()</h3>
+<div class="sub"><p>Returns: the number of entity years the service holds.</p></div>
+<h3>add(entityid, taxyear, lineid, description, first, second, terminal, third, total)</h3>
+<div class="sub"><p>Adds a schedule line, or replaces the amounts of a line that already exists. If total is left off, it is the sum of the four instalments. The entity year is added if needed and put in focus. Returns: the row.</p></div>
+<div class="code" data-code="nztaxpaymentschedule.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;PAYMENTS&#x27;,&#x27;2027 Payments&#x27;,-100.00,-100.00,0.00,0.00);"><button class="copy" type="button">Copy</button>nztaxpaymentschedule.add('ABC NO 2 TRUST',2026,'PAYMENTS','2027 Payments',-100.00,-100.00,0.00,0.00);</div>
+<h3>get(entityid, taxyear, lineid)</h3>
+<div class="sub"><p>Puts a line in focus so you can read or change its fields. Returns: the total of the line.</p></div>
+<h3>amountsdue()</h3>
+<div class="sub"><p>Writes the Amounts Due line (line id AMOUNTSDUE) of the schedule in focus. Each column is the sum of that column over all the other lines. Returns: the row.</p></div>
+<h3>count()</h3>
+<div class="sub"><p>Returns: the number of lines in the schedule in focus.</p></div>
+<h3>row(rowno)</h3>
+<div class="sub"><p>Puts line number rowno of the schedule in focus in focus. Returns: the row.</p></div>
+<h3>free()</h3>
+<div class="sub"><p>Removes every line of the schedule in focus. Returns: the number of lines removed.</p></div>
+<h3>consolidate()</h3>
+<div class="sub"><p>Builds the consolidated schedule: the five columns of every entity, added up by tax year and line id. The consolidated schedule is then in focus. Returns: the number of lines read.</p></div>
+<h3>consolidated()</h3>
+<div class="sub"><p>Puts the consolidated schedule in focus. Returns: its number of lines.</p></div>
+<h3>datafolder(basepath, group, entityfolder, taxyear)</h3>
+<div class="sub"><p>Sets where the files of the entity in focus are kept, using its DACS data folder: &lt;basepath&gt;\&lt;group&gt;\&lt;entityfolder&gt;\FINANCE MODELS &lt;taxyear&gt;\ Returns: the path, or '' if no entity is in focus or any part is empty.</p></div>
+<h3>hostfolder(entityfolder, taxyear)</h3>
+<div class="sub"><p>Sets where the files of the entity in focus are kept, using the data folder DACS already holds for that entity and year. Returns: the path, or '' if DACS has no folder for it.</p></div>
+<h3>save(path, filename)</h3>
+<div class="sub"><p>Saves the schedule in focus as an XML file. Returns: the number of lines saved.</p></div>
+<h3>load(path, filename)</h3>
+<div class="sub"><p>Loads the schedule in focus from an XML file. Returns: the number of lines held.</p></div>
+<div class="sub"><p>For save and load: a path ends with a backslash. If the path or file name is empty, it is taken from the entity in focus. The default file name is &lt;entity name&gt; &lt;year&gt; TaxPaymentSchedule.</p></div>
+<h3>loadentity(entityid, entityname, taxyear, path, filename)</h3>
+<div class="sub"><p>Adds the entity year and loads its file in one step. path and filename may be left off. Returns: the number of lines held.</p></div>
+<h3>printparagraph(paragraphname, taxyear, startrow)</h3>
+<div class="sub"><p>Prints the standard payment ledger report for taxyear into a report paragraph, starting at row startrow. The report has the title and notes, the entity headings and IRD numbers, every ledger row for instalments 1 to 4, and the total amounts due. See section 10 for an example. Returns: the next free row, or startrow if nothing was printed.</p></div>
+<h3>The right order for Amounts Due</h3>
+<div class="sub"><p>Call consolidate first. Then call amountsdue for the consolidated schedule and again for each entity, so that Amounts Due is the last line of every schedule.</p></div>
+<h3>Lines you will usually enter</h3>
+<div class="sub"><p>The returns use these lines: Residual Tax to Pay, Refund Due, Payments, Provisional Tax, Transfer to or from an IRD number, Penalties and Amounts Due.</p></div></div>
+<div class="card" id="s5"><h2>Reading and setting schedule fields</h2>
+<h3>Fields of the line in focus (read and write)</h3>
+<div class="sub"><p>entityid, taxyear, lineid, description firstinstalment, secondinstalment, terminal, thirdinstalment, total</p></div>
+<pre class="tbl">Fields of the entity in focus
+  entityyear                                                        read only
+  entityheadingname, lentityname, lentitypath, irdnumber            read and write
+  firstinstalmentdate, secondinstalmentdate, terminaldate,
+  thirdinstalmentdate, provisionaltaxnote                           read and write</pre>
+<p>You can set a field either way:</p>
+<div class="code" data-code="nztaxpaymentschedule.terminaldate = &#x27;Credit&#x27;;
+nztaxpaymentschedule.terminaldate(&#x27;Credit&#x27;);"><button class="copy" type="button">Copy</button>nztaxpaymentschedule.terminaldate = 'Credit';
+nztaxpaymentschedule.terminaldate('Credit');</div>
+<p>And read it either way:</p>
+<div class="code" data-code="x = nztaxpaymentschedule.total();
+x = nztaxpaymentschedule.total + 0;"><button class="copy" type="button">Copy</button>x = nztaxpaymentschedule.total();
+x = nztaxpaymentschedule.total + 0;</div>
+<p>To read a field, call it with brackets, use it inside an expression, or pass it straight to another command as a value. Do not write x = nztaxpaymentschedule.irdnumber; with no brackets (see Rules to remember).</p>
+<p>The terminal column is headed with a date, or with the text Credit.</p>
+<p>The consolidated schedule has no entity of its own, so the entity fields are empty while it is in focus.</p></div>
+<div class="card" id="s6"><h2>Building the payment ledger</h2>
+<p>The payment ledger is built from the cross table lines. The cross table remains the only place the amounts are held.</p>
+<h3>buildledger(taxyear)</h3>
+<div class="sub"><p>Builds the ledger from the schedules of every entity for taxyear. There is one ledger row for each instalment and line that has an amount for any entity. The Amounts Due line is not included. Returns: the number of ledger rows.</p></div>
+<h3>ledgercount()</h3>
+<div class="sub"><p>Returns: the number of ledger rows held.</p></div>
+<pre class="tbl">ledgerinstalment(instalmentno)
+  Chooses the instalment to read:
+      1  first
+      2  second
+      3  terminal
+      4  third
+      5  total
+  Returns: the number of ledger rows for that instalment.</pre>
+<h3>ledgerrow(rowno)</h3>
+<div class="sub"><p>Chooses ledger row rowno of the chosen instalment. Returns: the ledger row number.</p></div>
+<h3>ledgerentity(entityid, taxyear)</h3>
+<div class="sub"><p>Chooses the entity whose amount and due date you want to read. Use CONSOLIDATED as the entityid to read the sum of all the entities. Returns: 1.</p></div></div>
+<div class="card" id="s7"><h2>Reading the payment ledger</h2>
+<p>These fields are read only. They use the instalment, row and entity chosen in section 6.</p>
+<pre class="tbl">ledgerlineid          The line id of the ledger row.
+ledgerdescription     The description of the ledger row.
+ledgerinstalmentno    The instalment number.
+ledgerinstalmentname  The instalment name, from the texts INSTALMENT1 to INSTALMENT5.
+ledgertitle           The whole payment in one cell, laid out by the text TITLELAYOUT.
+                      By default it looks like: 1st, 28/08/26 - 2027 Payments
+                      The due date shown is that of the chosen ledger entity.
+ledgeryeartitle       The text YEAR followed by the tax year, for example: Year 2026
+ledgeramount          The amount of the ledger row for the chosen entity.
+ledgerduedate         The due date of the instalment for the chosen entity. Empty for CONSOLIDATED.
+ledgeramountsdue      The total of the instalment's amounts for the chosen entity. With instalment 5
+                      chosen, the total over every instalment.</pre></div>
+<div class="card" id="s8"><h2>Changing the texts the service prints</h2>
+<p>Every text the service prints has a text id and a default value. Your script can read a text, change it, or add a text id of its own.</p>
+<h3>text(id)</h3>
+<div class="sub"><p>Returns: the text for id.</p></div>
+<h3>text(id, value)</h3>
+<div class="sub"><p>Sets the text for id. If the id does not exist yet, it is added. Returns: the text.</p></div>
+<h3>defaulttexts()</h3>
+<div class="sub"><p>Clears all the texts and loads the defaults again. Returns: the number of texts held.</p></div>
+<h3>text&lt;id&gt; as a field</h3>
+<div class="sub"><p>You can also read or set a text as a field named text followed by the id. For example, textverticaltitle is the text VERTICALTITLE.</p></div>
+<p>Examples:</p>
+<div class="code" data-code="nztaxpaymentschedule.text(&#x27;INSTALMENT1&#x27;,&#x27;1st Prov&#x27;);
+nztaxpaymentschedule.textinstalment1 = &#x27;1st Prov&#x27;;
+x = nztaxpaymentschedule.text(&#x27;VERTICALTITLE&#x27;);"><button class="copy" type="button">Copy</button>nztaxpaymentschedule.text('INSTALMENT1','1st Prov');
+nztaxpaymentschedule.textinstalment1 = '1st Prov';
+x = nztaxpaymentschedule.text('VERTICALTITLE');</div>
+<p>The texts and their defaults</p>
+<pre class="tbl">Text id            Default
+-----------------  ---------------------------------------------------------------------------------
+INSTALMENT1        1st
+INSTALMENT2        2nd
+INSTALMENT3        Terminal
+INSTALMENT4        3rd
+INSTALMENT5        Total
+COLUMN1            1st Inst.
+COLUMN2            2nd Inst.
+COLUMN3            Terminal
+COLUMN4            3rd Inst.
+COLUMN5            Total
+TITLELAYOUT        [INSTALMENT], [DUEDATE] - [DESCRIPTION]
+AMOUNTSDUE         Amounts Due
+TOTALAMOUNTSDUE    Total Amounts Due
+YEAR               Year
+IRDNUMBER          IRD number
+CONSOLIDATED       CONSOLIDATED
+CROSSTITLE         New Zealand Tax Payment Schedules - Cross Table
+CROSSNOTE          The layout of the return: one column for each instalment and one row for
+                   each schedule line.
+VERTICALTITLE      New Zealand Tax Payment Schedules - Vertical
+VERTICALNOTE1      A payment ledger in the layout of the trial balance: the entities are the
+                   columns and each payment is one row, with one total of the amounts due.
+VERTICALNOTE2      Only the lines with an amount at an instalment are printed. DACS prints
+                   either layout, or both as here, from the same payment schedule data.</pre>
+<pre class="tbl">What the texts are used for
+  INSTALMENT1 to INSTALMENT5   the instalment names in the payment ledger
+  COLUMN1 to COLUMN5           the column headings of the cross table
+  AMOUNTSDUE                   the description of the line written by amountsdue()
+  TOTALAMOUNTSDUE              the label of the ledger's total row</pre>
+<pre class="tbl">Changing the layout of the ledger title
+  TITLELAYOUT can use the tokens [INSTALMENT], [DUEDATE] and [DESCRIPTION]. To put the date first, set it
+  to:  [DUEDATE] [INSTALMENT] [DESCRIPTION]</pre>
+<h3>Good to know</h3>
+<ul><li>Set a text before the statement that uses it. For example, set AMOUNTSDUE before you call amountsdue().</li><li>A text can be up to 255 characters long.</li><li>The entity headings are not texts. Each one is the entityheadingname of its entity.</li></ul></div>
+<div class="card" id="s9"><h2>Example: entering the schedules</h2>
+<p>This script enters one entity's schedule, consolidates, and writes the Amounts Due lines in the right order.</p>
+<div class="code" data-code="nztaxpaymentschedule.entity(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;ABC NO 2 TRUST&#x27;);
+nztaxpaymentschedule.irdnumber = &#x27;000-000-001&#x27;;
+nztaxpaymentschedule.firstinstalmentdate = &#x27;28/08/26&#x27;;
+nztaxpaymentschedule.secondinstalmentdate = &#x27;15/01/27&#x27;;
+nztaxpaymentschedule.terminaldate = &#x27;07/04/27&#x27;;
+nztaxpaymentschedule.thirdinstalmentdate = &#x27;07/05/27&#x27;;
+nztaxpaymentschedule.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;RESIDUALTAX&#x27;,&#x27;2026 Residual Tax to Pay&#x27;,0.00,0.00,12.50,0.00);
+nztaxpaymentschedule.add(&#x27;ABC NO 2 TRUST&#x27;,2026,&#x27;PAYMENTS&#x27;,&#x27;2027 Payments&#x27;,-100.00,-100.00,0.00,0.00);
+nztaxpaymentschedule.consolidate();
+nztaxpaymentschedule.amountsdue();
+nztaxpaymentschedule.entity(&#x27;ABC NO 2 TRUST&#x27;,2026);
+nztaxpaymentschedule.amountsdue();"><button class="copy" type="button">Copy</button>nztaxpaymentschedule.entity('ABC NO 2 TRUST',2026,'ABC NO 2 TRUST');
+nztaxpaymentschedule.irdnumber = '000-000-001';
+nztaxpaymentschedule.firstinstalmentdate = '28/08/26';
+nztaxpaymentschedule.secondinstalmentdate = '15/01/27';
+nztaxpaymentschedule.terminaldate = '07/04/27';
+nztaxpaymentschedule.thirdinstalmentdate = '07/05/27';
+nztaxpaymentschedule.add('ABC NO 2 TRUST',2026,'RESIDUALTAX','2026 Residual Tax to Pay',0.00,0.00,12.50,0.00);
+nztaxpaymentschedule.add('ABC NO 2 TRUST',2026,'PAYMENTS','2027 Payments',-100.00,-100.00,0.00,0.00);
+nztaxpaymentschedule.consolidate();
+nztaxpaymentschedule.amountsdue();
+nztaxpaymentschedule.entity('ABC NO 2 TRUST',2026);
+nztaxpaymentschedule.amountsdue();</div>
+<p>The first amountsdue() runs on the consolidated schedule, because consolidate() leaves it in focus. The entity line then puts the trust back in focus for the second amountsdue().</p></div>
+<div class="card" id="s10"><h2>Example: printing the default report</h2>
+<p>Put printparagraph in a report event script. It prints the whole payment ledger report into the paragraph TAXSCHEDULE.</p>
+<div class="code" data-code="wgui(guievents(&#x27;MULTIENTITYREPORTS&#x27;,&#x27;EVENTS&#x27;,&#x27;PRINTREPORTEND&#x27;,&#x27;&#x27;,&#x27;2026&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;ONCE&#x27;)) {
+   paragraphs.excel.addparagraph(&#x27;TAXSCHEDULE&#x27;, 1, 1);
+   printrow = 1;
+   printrow = nztaxpaymentschedule.printparagraph(&#x27;TAXSCHEDULE&#x27;, 2026, printrow);
+   report.command(&#x27;GENERATEPARAGRAPHS&#x27;);
+};"><button class="copy" type="button">Copy</button>wgui(guievents('MULTIENTITYREPORTS','EVENTS','PRINTREPORTEND','','2026','','','','ONCE')) {
+   paragraphs.excel.addparagraph('TAXSCHEDULE', 1, 1);
+   printrow = 1;
+   printrow = nztaxpaymentschedule.printparagraph('TAXSCHEDULE', 2026, printrow);
+   report.command('GENERATEPARAGRAPHS');
+};</div></div>
+<div class="card" id="s11"><h2>Example: printing the payment ledger yourself</h2>
+<p>If you want your own layout, build the ledger and print each cell yourself. Here the entities are the columns: the title goes in column 3, ABC NO 2 TRUST in column 4, ABC NO 3 COY LTD in column 7 and the consolidated total in column 9.</p>
+<div class="code" data-code="ledgerrows = nztaxpaymentschedule.buildledger(2026);
+instalmentlines = nztaxpaymentschedule.ledgerinstalment(1);
+loop(instalmentlines) {
+   lineno = key + 1;
+   nztaxpaymentschedule.ledgerrow(lineno);
+   nztaxpaymentschedule.ledgerentity(&#x27;ABC NO 2 TRUST&#x27;,2026);
+   paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, nztaxpaymentschedule.ledgertitle, 1, 10, 0, 0, printrow, 3, 0, 0, 0);
+   paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, nztaxpaymentschedule.ledgeramount, 0, 10, 0, 0, printrow, 4, 0, 0, 0);
+   nztaxpaymentschedule.ledgerentity(&#x27;ABC NO 3 COY LTD&#x27;,2026);
+   paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, nztaxpaymentschedule.ledgeramount, 0, 10, 0, 0, printrow, 7, 0, 0, 0);
+   nztaxpaymentschedule.ledgerentity(&#x27;CONSOLIDATED&#x27;,2026);
+   paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, nztaxpaymentschedule.ledgeramount, 0, 10, 0, 0, printrow, 9, 0, 0, 0);
+   printrow = printrow + 1;
+};
+nztaxpaymentschedule.ledgerinstalment(5);
+nztaxpaymentschedule.ledgerentity(&#x27;ABC NO 2 TRUST&#x27;,2026);
+paragraphs.excel.addfragment(&#x27;TAXSCHEDULE&#x27;, nztaxpaymentschedule.ledgeramountsdue, 1, 10, 0, 0, printrow, 4, 0, 0, 0);"><button class="copy" type="button">Copy</button>ledgerrows = nztaxpaymentschedule.buildledger(2026);
+instalmentlines = nztaxpaymentschedule.ledgerinstalment(1);
+loop(instalmentlines) {
+   lineno = key + 1;
+   nztaxpaymentschedule.ledgerrow(lineno);
+   nztaxpaymentschedule.ledgerentity('ABC NO 2 TRUST',2026);
+   paragraphs.excel.addfragment('TAXSCHEDULE', nztaxpaymentschedule.ledgertitle, 1, 10, 0, 0, printrow, 3, 0, 0, 0);
+   paragraphs.excel.addfragment('TAXSCHEDULE', nztaxpaymentschedule.ledgeramount, 0, 10, 0, 0, printrow, 4, 0, 0, 0);
+   nztaxpaymentschedule.ledgerentity('ABC NO 3 COY LTD',2026);
+   paragraphs.excel.addfragment('TAXSCHEDULE', nztaxpaymentschedule.ledgeramount, 0, 10, 0, 0, printrow, 7, 0, 0, 0);
+   nztaxpaymentschedule.ledgerentity('CONSOLIDATED',2026);
+   paragraphs.excel.addfragment('TAXSCHEDULE', nztaxpaymentschedule.ledgeramount, 0, 10, 0, 0, printrow, 9, 0, 0, 0);
+   printrow = printrow + 1;
+};
+nztaxpaymentschedule.ledgerinstalment(5);
+nztaxpaymentschedule.ledgerentity('ABC NO 2 TRUST',2026);
+paragraphs.excel.addfragment('TAXSCHEDULE', nztaxpaymentschedule.ledgeramountsdue, 1, 10, 0, 0, printrow, 4, 0, 0, 0);</div>
+<p>Write the same loop for instalments 2, 3 and 4 before the total.</p></div>
+<div class="card note" id="s12"><h2>Rules to remember</h2>
+<ul><li>A count returned by a command (count, ledgerinstalment, buildledger) can be kept in a script variable and used as a loop count, as in section 11.</li><li>Call buildledger again after you change any schedule lines. The ledger is not saved to XML.</li><li>A ledger row has only one title. If the entities have different due dates for an instalment, the title shows the date of the ledger entity chosen when ledgertitle is read.</li><li>The CONSOLIDATED column simply adds the entities together. An amount one taxpayer owes is not set off against a refund due to another.</li><li>On the returns a blank cell and 0.00 mean different things, but the schedule holds both as 0.</li><li>Read a field with brackets: x = nztaxpaymentschedule.irdnumber(); Without brackets x holds the field itself, not its value. A field used inside an expression, or passed to a command, needs no brackets.</li><li>The consolidated schedule has no entity fields. They are empty while it is in focus.</li><li>Call amountsdue after consolidate and after all other lines are added, for the consolidated schedule and for each entity.</li><li>Set the AMOUNTSDUE text before amountsdue() is called.</li><li>A due date such as 07/04/27 reaches Excel as text, and Excel may turn it into a month-first date.</li><li>datafolder returns '' when no entity is in focus or one of its values is empty. hostfolder returns '' when DACS holds no data folder for that entity and year.</li></ul></div>
+<div class="nav"><a href="nztaxstatements.html"><small>&larr; Previous</small><b>nztaxstatements</b></a><a class="nx" href="nzimputation.html"><small>Next &rarr;</small><b>nzimputation</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

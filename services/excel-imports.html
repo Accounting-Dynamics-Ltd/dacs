@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Importing Bank Statements and Journals from an Excel Workbook - DACS services guide</title>
+<meta name="description" content="Read a bank statement or journal from an Excel workbook and post it to an entity, by hand or from a script.">
+<link rel="stylesheet" href="../css/site.css?v=1">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Importing Bank Statements and Journals from an Excel Workbook</h1><p>Read a bank statement or journal from an Excel workbook and post it to an entity, by hand or from a script.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <b>Imports and journals</b></p><h3>On this page</h3><ul class="toc"><li><a href="#s0">About this guide</a></li><li><a href="#s1">Before you start</a></li><li><a href="#s2">Setting up the workbook</a></li><li><a href="#s3">Telling DACS about the workbook</a></li><li><a href="#s4">Running an import by hand</a></li><li><a href="#s5">Running an import automatically</a></li><li><a href="#s6">Showing or hiding windows during an import</a></li><li><a href="#s7">Saving the workbook afterwards</a></li><li><a href="#s8">Which trial balances an import posts to</a></li><li><a href="#s9">Correcting or undoing an import</a></li><li><a href="#s10">Checking the result</a></li><li><a href="#s11">Troubleshooting</a></li></ul></div>
+<div class="card" id="s0"><h2>About this guide</h2>
+<p>DACS can read a bank statement or a journal straight out of an Excel workbook and post it to an entity's accounts. This guide shows you how to prepare the entity, set up the workbook, tell DACS where the workbook is, and run the import - either by hand from the DACS window, or automatically from a script.</p></div>
+<div class="card" id="s1"><h2>Before you start</h2>
+<p>Check these three things before you run an import.</p>
+<h3>The entity is in your entities list</h3>
+<div class="sub"><p>DACS can only import into an entity that is in the entities list it was started with.</p></div>
+<h3>The entity has a chart of accounts for the year</h3>
+<div class="sub"><p>DACS posts each row to an account in the entity's smart chart. Any row whose account code is not in the chart is left out, so every account the workbook uses must be in the chart first.</p></div>
+<div class="sub"><p>The chart is created by the entity's setup script, not by the workbook. The script is kept in the entity's FINANCE MODELS folder for the year and is named:</p></div>
+<div class="sub"><p>&lt;entity id&gt; Entity Smartchart &lt;year&gt; Setup.txt</p></div>
+<div class="sub"><p>To make one for a new entity, copy the setup script of a demonstration entity, for example ABCDCODIVSGROUP\ABCNO2TRUSTDEMO\AI AUTOMATION SCRIPTS\ABCNO2TRUSTDEMO Entity Smartchart 2026 Setup.txt, and change it. It begins:</p></div>
+<div class="code" data-code="FINANCIALFOLDER.CREATEENTITY(&#x27;&lt;entity id&gt;&#x27;,&#x27;&lt;entity name&gt;&#x27;,&#x27;&lt;group&gt;&#x27;,&#x27;&lt;year&gt;&#x27;,&#x27;&lt;group&gt;&#x27;);
+FINANCIALFOLDER.OPEN(&#x27;&lt;entity id&gt;&#x27;,&#x27;&lt;entity name&gt;&#x27;,&#x27;&lt;group&gt;&#x27;,&#x27;&lt;year&gt;&#x27;);
+FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);"><button class="copy" type="button">Copy</button>FINANCIALFOLDER.CREATEENTITY('&lt;entity id&gt;','&lt;entity name&gt;','&lt;group&gt;','&lt;year&gt;','&lt;group&gt;');
+FINANCIALFOLDER.OPEN('&lt;entity id&gt;','&lt;entity name&gt;','&lt;group&gt;','&lt;year&gt;');
+FINANCIALFOLDER.COMMANDS('GUI','ALLOFF');</div>
+<div class="code" data-code="and then adds each account with SMARTCHART.ADD and finishes with SMARTCHART.SAVE();"><button class="copy" type="button">Copy</button>and then adds each account with SMARTCHART.ADD and finishes with SMARTCHART.SAVE();</div>
+<div class="sub"><p>You can tell the chart exists when the FINANCE MODELS folder for the year contains &lt;entity name&gt; &lt;year&gt; SMARTCHART.XML.</p></div>
+<h3>Opening balances are loaded</h3>
+<div class="sub"><p>If the entity has opening balances, load them before the first import (TRIALBALANCE.LOAD, ADD, SETBAL and SAVE).</p></div></div>
+<div class="card" id="s2"><h2>Setting up the workbook</h2>
+<p>Start from the pattern workbook and keep the layout described here.</p>
+<h3>Choosing what to import - cell A4</h3>
+<div class="sub"><p>The first sheet is called Transactions. Cell A4 on that sheet tells DACS which import to run. Put one of these formulas in A4:</p></div>
+<pre class="tbl">+D1      import the smart chart
++AQ13    import the bank statement journal
++BR15    import the broking journal</pre>
+<div class="sub"><p>DACS runs one import each time. To run a different one, change A4 and run the workbook again.</p></div>
+<h3>Switching an import on</h3>
+<div class="sub"><p>Each import has a LINK cell next to it: D2, AR14 and BS16. An import only runs when its LINK cell is 1.</p></div>
+<h3>The IDNO column</h3>
+<div class="sub"><p>Each journal has an IDNO column (column AU for the bank statement, BV for broking). It is how DACS knows whether a row is new:</p></div>
+<pre class="tbl">0 or empty    a new row. DACS adds it and writes the new IDNO number into the cell.
+a number      a row DACS already has. DACS finds that row and updates it.</pre>
+<div class="sub"><p>If a row has a number that DACS does not recognise, the row is not posted and its IDNO is reset to 0. So when you start a new workbook, or copy one for another entity, put 0 in the IDNO of every row that has not been posted yet.</p></div>
+<h3>The end of the journal</h3>
+<div class="sub"><p>The journal ends with a row that has 0 in IDNO and no account code. Keep that row inside the journal's range. It marks the end and is not posted.</p></div></div>
+<div class="card" id="s3"><h2>Telling DACS about the workbook</h2>
+<p>DACS keeps a register of each entity's documents. Before a workbook can be run, it must be added to that register.</p>
+<pre class="tbl">Where to keep the workbook
+  Save it in the entity's folder for the year:  &lt;group&gt;\&lt;entity id&gt;\FINANCE MODELS &lt;year&gt;</pre>
+<h3>Adding it to the register</h3>
+<div class="sub"><p>Add one line like this to a script, or to Documents\DACS\default scripts setup &lt;year&gt;.txt:</p></div>
+<div class="sub"><p>entitydocumentfolders('DACS','&lt;entity id&gt;','&lt;entity name&gt;',&lt;year&gt;,'EXCEL','RUN','&lt;workbook name&gt;',</p>
+<div class="sub"><p>global.documentfolderentitiespath,'&lt;description&gt;','EXCEL',global.documentfolderpath, 'FINANCE MODELS','&lt;entity id&gt;','PATHDOC','&lt;group&gt;','&lt;group&gt;','&lt;from date&gt;','&lt;to date&gt;', 'IMPORTDATA,AUTOCLOSE');</p></div></div>
+<div class="sub"><p>In most cases you only change the parts in &lt; &gt;. The full list of values, in order:</p></div>
+<pre class="tbl"> 1  register (DACS or OMC)       11  relative path
+ 2  entity id                    12  parent folder
+ 3  entity name                  13  entity folder
+ 4  year                         14  how the path is built
+ 5  service                      15  group folder
+ 6  action                       16  group
+ 7  workbook name                17  from date
+ 8  document path                18  to date
+ 9  description                  19  options (can be left off)
+10  application</pre>
+<div class="sub"><p>Leave global.documentfolderpath and global.documentfolderentitiespath exactly as written. DACS fills them in for you.</p></div>
+<div class="sub"><p>With PATHDOC (value 14), DACS looks for the workbook in the entity's FINANCE MODELS folder for the year, and creates that folder if it is missing. The register then shows Document Exists or Document Not Found, so you can see straight away whether DACS has found the file.</p></div>
+<div class="sub"><p>The options (value 19):</p></div>
+<pre class="tbl">IMPORTDATA             the workbook is an import
+AUTOCLOSE              close Excel when the import finishes (add a number for a time limit)
+AUTOCELLSCRIPTSEARCH   search the workbook's cells for scripts</pre>
+<h3>Adding the same workbook again</h3>
+<div class="sub"><p>A workbook is identified by its entity, year, service and name. If you run the line again with the same four values, the existing entry is updated - you do not get a second copy.</p></div>
+<h3>The event number in the register</h3>
+<div class="sub"><p>Each register entry holds an event number (AppEventID). For a workbook it is the number of the event that opens Excel and runs the import (GLOBALPROCESSEXCELDOCUMENT). If the number is wrong, Run Document does nothing at all and no message is shown.</p></div>
+<div class="sub"><p>The numbers changed in the DACS build of 30 November 2026: the DACS program events now follow the named object events instead of starting at 1, so every program event number moved up by 81.</p></div>
+<pre class="tbl">GLOBALPROCESSEXCELDOCUMENT   63 before that build    144 from that build
+PROCESSDACSDOCUMENT          65 before that build    146 from that build</pre>
+<div class="sub"><p>A workbook registered before 30 November 2026 still holds 63 and must be given 144.</p></div>
+<h3>Adding it from a run script</h3>
+<div class="sub"><p>You can put the entitydocumentfolders line at the top of the script that runs the import (outside any task). The entry is saved when the document window closes.</p></div></div>
+<div class="card" id="s4"><h2>Running an import by hand</h2>
+<ol><li>Start DACS and open the entity document manager.</li><li>Choose the year and press Get Documents.</li><li>Select the workbook in the list.</li><li>Press Run Document.</li></ol>
+<p>DACS opens the workbook in Excel, runs the import chosen in cell A4, posts the rows and closes the workbook. Now go to section 7 and save the workbook.</p></div>
+<div class="card" id="s5"><h2>Running an import automatically</h2>
+<p>A script can do the same steps without anyone at the screen.</p>
+<h3>Starting DACS with the script</h3>
+<div class="sub"><p>From the folder C:\DACS\DACS 3.0 2025, run:</p></div>
+<div class="code" data-code="DACSFEMMODEL.exe --session --ENTITIESPATH &quot;&lt;group&gt;\FinancialEntities&quot;
+  --macroevent DACSFEMWINDOW ClaAppCommandEqu:WindowbeforeEvents &quot;&lt;run script&gt;&quot;"><button class="copy" type="button">Copy</button>DACSFEMMODEL.exe --session --ENTITIESPATH "&lt;group&gt;\FinancialEntities"
+  --macroevent DACSFEMWINDOW ClaAppCommandEqu:WindowbeforeEvents "&lt;run script&gt;"</div>
+<div class="sub"><p>Always include --session. Without it, DACS remembers the script and runs it again every time it starts.</p></div>
+<h3>What the script does</h3>
+<div class="sub"><p>The script finds the workbook in the register, presses Run Document, and closes the window when it has finished.</p></div>
+<div class="sub"><p>The window is not open when the script starts, so anything that uses the window, its buttons or its list must go inside a task. The entitydocumentfolders line is the only exception.</p></div>
+<div class="sub"><p>A run script can also hide the posting windows through the entity's preferences (section 6) before the workbook is run:</p></div>
+<div class="sub"><p>It begins with these lines, outside any task:</p></div>
+<div class="code" data-code="entitymetadata.addlist(&#x27;ABCNO2TRUSTDEMO&#x27;);
+entitymetadata.setitem(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);"><button class="copy" type="button">Copy</button>entitymetadata.addlist('ABCNO2TRUSTDEMO');
+entitymetadata.setitem('GUI','ALLOFF');</div>
+<h3>Starting DACS from PowerShell</h3>
+<div class="sub"><p>"exit code 0" only means DACS closed; it does not mean anything was posted. Always check the result (section 10).</p></div>
+<h3>Finding the workbook in the register</h3>
+<div class="sub"><p>In a script the register is called guidacdacsdocs. Find the workbook's row by its four identifying values:</p></div>
+<div class="code" data-code="row = guidacdacsdocs.GETKEYVALUE(&#x27;EntityID,EntityYearNo,DocService,DocName&#x27;,
+        &#x27;&lt;entity id&gt;&#x27;,&#x27;&lt;year&gt;&#x27;,&#x27;&lt;service&gt;&#x27;,&#x27;&lt;workbook name&gt;&#x27;);"><button class="copy" type="button">Copy</button>row = guidacdacsdocs.GETKEYVALUE('EntityID,EntityYearNo,DocService,DocName',
+        '&lt;entity id&gt;','&lt;year&gt;','&lt;service&gt;','&lt;workbook name&gt;');</div>
+<div class="sub"><p>The answer is the row number, or 0 if the workbook is not registered. You can also use guidacdacsdocs.FINDKEY('&lt;workbook name&gt;','DocName') to search by name only, and guidacdacsdocs.LISTCOUNT() to count the rows.</p></div>
+<p>Running the workbook</p>
+<div class="code" data-code="autotask(wguievents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Run the workbook&#x27;));
+{ LISTFolderDACSEntityScripts.controlevent(row,&#x27;NEWSELECTION&#x27;); OkRunDacButton.controlevent(0,&#x27;ACCEPTED&#x27;); };"><button class="copy" type="button">Copy</button>autotask(wguievents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Run the workbook'));
+{ LISTFolderDACSEntityScripts.controlevent(row,'NEWSELECTION'); OkRunDacButton.controlevent(0,'ACCEPTED'); };</div>
+<p>Closing the window at the end</p>
+<div class="code" data-code="autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Close the window&#x27;));
+{ guidacsentitywindow.close(); };"><button class="copy" type="button">Copy</button>autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Close the window'));
+{ guidacsentitywindow.close(); };</div>
+<h3>Keeping the tasks in order</h3>
+<div class="sub"><p>Each task starts about three seconds after it is added, whatever delay you give it. To make sure the window does not close before the import has finished, set global.appclose = 1; and end with this task:</p></div>
+<div class="code" data-code="{ guidacsentitywindow.task.continue = global.appclose == 1; };"><button class="copy" type="button">Copy</button>{ guidacsentitywindow.task.continue = global.appclose == 1; };</div>
+<p>Removing a workbook from the register</p>
+<div class="code" data-code="row = guidacdacsdocs.GETKEYVALUE(&lt;the four identifying values&gt;);
+if (row &gt; 0) { guidacdacsdocs.LISTREMOVEAT(row); };"><button class="copy" type="button">Copy</button>row = guidacdacsdocs.GETKEYVALUE(&lt;the four identifying values&gt;);
+if (row &gt; 0) { guidacdacsdocs.LISTREMOVEAT(row); };</div>
+<div class="sub"><p>The change is saved when the window closes.</p></div></div>
+<div class="card" id="s6"><h2>Showing or hiding windows during an import</h2>
+<p>From the DACS build of 29 November 2026, an import runs without stopping to show windows. You can ask for them when you want to watch what is happening:</p>
+<div class="code" data-code="Window                                  How to show it
+--------------------------------------  ------------------------------------------------------------
+Posting options and posting progress    FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;ALLON&#x27;);
+Import progress                         FINANCIALFOLDER.COMMANDS(&#x27;GUI&#x27;,&#x27;EXCHANGEIMPORT&#x27;);
+                                          (from the DACS build of 30 November 2026)
+Ole Excel Connection                    excel.exceltransactionimportwindow(1);
+List Items                              excel.excelscriptlistwindow(1);"><button class="copy" type="button">Copy</button>Window                                  How to show it
+--------------------------------------  ------------------------------------------------------------
+Posting options and posting progress    FINANCIALFOLDER.COMMANDS('GUI','ALLON');
+Import progress                         FINANCIALFOLDER.COMMANDS('GUI','EXCHANGEIMPORT');
+                                          (from the DACS build of 30 November 2026)
+Ole Excel Connection                    excel.exceltransactionimportwindow(1);
+List Items                              excel.excelscriptlistwindow(1);</div>
+<p>FINANCIALFOLDER.COMMANDS only works after the entity has been opened with FINANCIALFOLDER.OPEN. Instead of ALLON you can name single windows: TBOPTIONS, TRANSPROGRESS, MESSAGES or EXCHANGEIMPORT. ALLOFF hides them all again.</p>
+<h3>Setting this before the entity is opened</h3>
+<div class="sub"><p>If the entity is not open yet, set its preferences under the name entitymetadata. They are used when the entity opens:</p></div>
+<div class="code" data-code="entitymetadata.addlist(&#x27;&lt;entity id&gt;&#x27;);
+entitymetadata.setitem(&#x27;GUI&#x27;,&#x27;ALLOFF&#x27;);"><button class="copy" type="button">Copy</button>entitymetadata.addlist('&lt;entity id&gt;');
+entitymetadata.setitem('GUI','ALLOFF');</div>
+<div class="sub"><p>If the entity is already open, use FINANCIALFOLDER.COMMANDS instead.</p></div>
+<h3>Statements that do not hide the windows</h3>
+<div class="sub"><p>FinancialFolder.GUI('JOURNALS','ALLOFF') does not hide the posting windows. It changes the debug log settings instead, because the first value must be the word GUI. Use FINANCIALFOLDER.COMMANDS('GUI',...) or entitymetadata.</p></div>
+<h3>Excel itself</h3>
+<div class="sub"><p>The settings above hide the DACS windows only. Excel is opened for the import and, when the workbook is registered with AUTOCLOSE, is saved and closed at the end of the run (section 7).</p></div></div>
+<div class="card" id="s7"><h2>Saving the workbook afterwards</h2>
+<p>During the import DACS writes the new IDNO numbers into the workbook. The workbook must be saved afterwards, so that it matches what DACS has posted. If it is not saved, the rows still show 0 in IDNO and the next import posts them a second time.</p>
+<h3>From the DACS build of 30 November 2026 (5:58 pm) the workbook is saved for you</h3>
+<div class="sub"><p>When the workbook is registered with AUTOCLOSE, DACS saves it in place, under its own name and file type, just before it closes Excel. No question is asked and Excel does not stay open. A workbook made by a script is saved by that script before it is registered, so it always has its name and extension.</p></div>
+<div class="sub"><p>The save is sent only when the registered path is a valid Windows path and its last part a valid Windows file name. Otherwise the log DACS Services UBS.XML shows "E6 save not sent - DOCPATH is not a valid Windows path name".</p></div>
+<h3>Earlier builds</h3>
+<div class="sub"><p>With a build before 30 November 2026 5:58 pm, Excel asks "Save your changes to this file?" at the end of the run and waits until someone answers. Always choose Save.</p></div></div>
+<div class="card" id="s8"><h2>Which trial balances an import posts to</h2>
+<p>One import can post to up to three trial balances, one after the other.</p>
+<pre class="tbl">1st  the default trial balance     the 5th value of JOURNALTYPE.AddType, for example CONSOLIDATED.
+                                   Saved as &lt;entity name&gt; &lt;year&gt; TRIALBALANCEYTD.XML
+2nd  the named trial balance       the 4th value of JOURNALTYPE.AddType, for example CASH.
+                                   Saved as &lt;entity name&gt; &lt;year&gt; CASH TRIALBALANCE.XML
+3rd  the TAX trial balance         only when one of the three conditions below holds.
+                                   Saved as &lt;entity name&gt; &lt;year&gt; TAX TRIALBALANCE.XML</pre>
+<div class="sub"><p>The journal script in the workbook sets the first two:</p>
+<div class="code" data-code="JOURNALTYPE.AddType(&#x27;BNKCASHANZ&#x27;,&#x27;Bank Cash Anz 00-0000-0000001-00&#x27;,&#x27;CASH&#x27;,&#x27;CONSOLIDATED&#x27;);"><button class="copy" type="button">Copy</button>JOURNALTYPE.AddType('BNKCASHANZ','Bank Cash Anz 00-0000-0000001-00','CASH','CONSOLIDATED');</div>
+<p>Both must be filled in. If either is empty, the import posts to one trial balance only.</p></div>
+<h3>When the TAX trial balance is posted</h3>
+<div class="sub"><p>Any one of these is enough:</p></div>
+<ol><li>the journal posts to an account whose MultPartTypeID in the smart chart is PIE</li><li>the journal posts to an account whose MultPartTypeID in the smart chart is DIV</li><li>tax posting is switched on for the run</li></ol>
+<div class="code" data-code="The chart setup script sets the account type, for example:
+    SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;INDIVINCOME&#x27;,&#x27;MultPartTypeID&#x27;,&#x27;DIV&#x27;);  account 180
+    SMARTCHART.SETPROPERTY(&#x27;ASSIGN&#x27;,&#x27;AccountType&#x27;,&#x27;P&#x27;,&#x27;SumTo&#x27;,&#x27;INDIVINCOME&#x27;,&#x27;MultPartTypeID&#x27;,&#x27;PIE&#x27;);  account 181"><button class="copy" type="button">Copy</button>The chart setup script sets the account type, for example:
+    SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','INDIVINCOME','MultPartTypeID','DIV');  account 180
+    SMARTCHART.SETPROPERTY('ASSIGN','AccountType','P','SumTo','INDIVINCOME','MultPartTypeID','PIE');  account 181</div>
+<div class="sub"><p>Switching tax posting on (c):</p>
+<ul><li>by hand: show the posting options window (FINANCIALFOLDER.COMMANDS('GUI','TBOPTIONS')) and press "OK Post To Tax Trial balance";</li><li>from the run script, in a task before Run Document:</li></ul></div>
+<div class="code" data-code="autotask(taskevents(&#x27;GUICLA&#x27;,&#x27;GuiClaWindow&#x27;,&#x27;DacsServices&#x27;,&#x27;AUTOTASK&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,0,0,&#x27;Tax posting on&#x27;));
+{
+   FINANCIALFOLDER.OPEN(&#x27;&lt;entity id&gt;&#x27;,&#x27;&lt;entity id&gt;&#x27;,&#x27;&lt;group&gt;&#x27;,&#x27;&lt;year&gt;&#x27;);
+   AUTOJOURNAL.ENTITY(&#x27;&lt;entity name&gt;&#x27;);
+   AUTOJOURNAL.YEARNO(&#x27;&lt;year&gt;&#x27;);
+   AUTOJOURNAL.TAXPOSTING(&#x27;YES&#x27;);
+};"><button class="copy" type="button">Copy</button>autotask(taskevents('GUICLA','GuiClaWindow','DacsServices','AUTOTASK','','','',0,0,'Tax posting on'));
+{
+   FINANCIALFOLDER.OPEN('&lt;entity id&gt;','&lt;entity id&gt;','&lt;group&gt;','&lt;year&gt;');
+   AUTOJOURNAL.ENTITY('&lt;entity name&gt;');
+   AUTOJOURNAL.YEARNO('&lt;year&gt;');
+   AUTOJOURNAL.TAXPOSTING('YES');
+};</div>
+<div class="sub"><ul><li>JOURNAL.SETPROPERTY does nothing; it cannot switch tax posting on.</li></ul></div>
+<div class="sub"><p>Without (c) and with the posting windows hidden, a journal without PIE or DIV accounts reaches the first two trial balances only.</p></div>
+<h3>One posted amount for all three</h3>
+<div class="sub"><p>Each journal row remembers the amount last posted (postedAmount), once, not for each trial balance. A later posting of the row posts only the difference. A row posted to two trial balances and then posted again with tax posting on therefore posts 0 to the TAX trial balance. To bring such a journal into the TAX trial balance, reset it to 0 with tax posting off, then post the amounts again with tax posting on - see <a href="correcting-journals.html">Correct and repost journals</a>.</p></div></div>
+<div class="card" id="s9"><h2>Correcting or undoing an import</h2>
+<p>Correcting, resetting, removing and reposting an imported journal, and putting the workbook IDNO column right afterwards, are described in</p>
+<pre class="tbl"><a href="correcting-journals.html">Correct and repost journals</a>  </pre>
+<p>In short: AUTOJOURNAL loads the journal with the amounts already posted and posts only the difference. Never use AUTOJOURNAL.FREE and ADD on a posted journal - they post everything again.</p>
+<h3>Posting again with the IDNO numbers kept</h3>
+<div class="sub"><p>A row that already has its IDNO is found and only the difference is posted.</p></div></div>
+<div class="card" id="s10"><h2>Checking the result</h2>
+<p>Look in the entity's FINANCE MODELS folder for the year:</p>
+<pre class="tbl">&lt;entity name&gt; &lt;year&gt; &lt;journal&gt; JNLTRANSACTIONS.XML      the imported journal rows
+&lt;entity name&gt; &lt;year&gt; TRIALBALANCEYTD.XML                the posted balances
+&lt;entity name&gt; &lt;year&gt; CASH TRIALBALANCE.XML              the posted cash balances
+&lt;entity name&gt; &lt;year&gt; TAX TRIALBALANCE.XML               only when the journal has PIE or dividend
+                                                        accounts, or tax posting is switched on</pre>
+<p>A run is only checked when, for each journal it should post,</p>
+<ul><li>its JNLTRANSACTIONS file exists and holds the expected number of rows,</li><li>each account's YtdCRDR in each trial balance it should reach equals the expected total,</li><li>the workbook's IDNO column holds the new numbers after the save,</li><li>the posting count of the rows has risen (below).</li></ul>
+<h3>The posting count (from the DACS build of 30 November 2026, 5:34 pm)</h3>
+<div class="sub"><p>Every journal row has a posting count, saved in the JNLTRANSACTIONS file as TRANSACTIONPROCESSITEMNO, and the count before the last posting as TRANSACTIONPROCEEDITEMO. Each posting raises the count by 1, whether the amount changed or not. If the count has not risen, the row was not posted.</p></div>
+<h3>Comparing account 680 and 683 figures</h3>
+<div class="sub"><p>Compare YtdCRDR + ContraYtd, not the two fields apart. After reposting, the same balance can be split differently between the two fields.</p></div>
+<p>The time stamp of a file and "exit code 0" are not enough. A run that posted one journal of two is reported as one posted and one not posted.</p>
+<p>If something did not post, the logs in C:\DACS\DACS 3.0 2025\debuglogs show what happened. Each run replaces the previous logs.</p>
+<pre class="tbl">DACS Services UBS.XML              the Excel import from start to finish
+Dacs UBS Scripts.XML               each step of the import script
+Dacs Container &lt;entity name&gt;.XML   each cell read and written, and any row that was left out
+Next Event DACSFEMWINDOW ... .XML  the Run Document button press</pre></div>
+<div class="card note" id="s11"><h2>Troubleshooting</h2>
+<h3>Run Document does nothing at all</h3>
+<div class="sub"><p>The run ends within a few seconds. The Next Event log shows "Note 9.2 RETURN DOCScriptsExecute result 0" and DACS Services UBS.XML has no EXCELDOCUMENT lines. The register entry holds an out of date event number (section 3, "The event number in the register"). Run the workbook's entitydocumentfolders line again; it sets the current number.</p></div>
+<h3>The broking journal is not in the TAX trial balance</h3>
+<div class="sub"><p>It has no PIE or DIV account and tax posting was not switched on (section 8).</p></div>
+<h3>Nothing was posted</h3>
+<div class="sub"><p>The log DACS Services UBS.XML shows something like "Transactionsadd=7 Records=0". The IDNO cells hold numbers DACS does not recognise. Set them to 0, save the workbook and run again.</p></div>
+<h3>Rows are missing</h3>
+<div class="sub"><p>Their account codes are not in the smart chart. Add the accounts to the chart setup script, run it, then run the import again.</p></div>
+<h3>No chart was found</h3>
+<div class="sub"><p>The log shows "SmartChart Loaded Records=0", or there is no SMARTCHART.XML file. Run the entity's chart setup script for that year (section 1).</p></div>
+<h3>The import did not start</h3>
+<div class="sub"><p>The log shows "scripts found 0". Cell A4 does not point to an import, or that import's LINK cell is not 1 (section 2).</p></div>
+<h3>The wrong journal was posted</h3>
+<div class="sub"><p>Cell A4 points to a different import. Change it and run again.</p></div>
+<h3>The same rows were posted twice</h3>
+<div class="sub"><p>The workbook was not saved after the previous import (section 7), so its IDNO cells still held 0.</p></div>
+<h3>Excel stays open on "Save your changes to this file?"</h3>
+<div class="sub"><p>The DACS build is older than 30 November 2026 5:58 pm, or the workbook is not registered with AUTOCLOSE. Choose Save.</p></div>
+<h3>The import stopped part way</h3>
+<div class="sub"><p>The Next Event log has no "RETURN" line. DACS closed before the import finished. Check DACS Services UBS.XML to see the last step reached.</p></div>
+<h3>Excel reports "GetId Failed"</h3>
+<div class="sub"><p>Excel stopped responding. Close DACS and Excel, then run again.</p></div>
+<h3>The script cannot find the workbook in the register</h3>
+<div class="sub"><p>GETKEYVALUE or FINDKEY returns nothing at all (not even 0). Your copy of DACSFEMMODEL.exe is out of date and needs to be rebuilt.</p></div>
+<h3>The script runs every time DACS starts</h3>
+<div class="sub"><p>It was started without --session. To stop it, open C:\DACS\DACS 3.0 2025\APPSCRIPTS, empty the file DACSFEMMODEL NamedEventIDMacros.XML (leave only its dataroot) and delete the file DACSFEMMODEL NamedEventMacros DACSFEMWINDOW ClaAppCommandEqu_WindowbeforeEvents.XML.</p></div></div>
+<div class="nav"><span></span><a class="nx" href="correcting-journals.html"><small>Next &rarr;</small><b>Correct and repost journals</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

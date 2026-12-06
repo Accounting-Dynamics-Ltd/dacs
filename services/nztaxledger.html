@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nztaxledger - Loading the Tax Add-in and Creating the Tax Services - DACS services guide</title>
+<meta name="description" content="Load the tax add-in and create the tax services.">
+<link rel="stylesheet" href="../css/site.css?v=1">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>nztaxledger - Loading the Tax Add-in and Creating the Tax Services</h1><p>Load the tax add-in and create the tax services.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <b>New Zealand tax add-in</b></p><h3>On this page</h3><ul class="toc"><li><a href="#s0">About this guide</a></li><li><a href="#s1">Loading the TAX add-in</a></li><li><a href="#s2">Creating the TAX services</a></li><li><a href="#s3">How the services behave</a></li><li><a href="#s4">Worked example</a></li></ul></div>
+<div class="card" id="s0"><h2>About this guide</h2>
+<p>nztaxledger is the starting point for every script that works with New Zealand tax returns. When you load the DACS tax add-in, nztaxledger becomes available to your script, and you use it to create the tax services you need: the tax statements, the tax payment schedule, the imputation credit account and the group tax ledger. This guide is for anyone writing a UBS script that uses those services.</p></div>
+<div class="card" id="s1"><h2>Loading the TAX add-in</h2>
+<p>Before a script can use nztaxledger, it must load the tax add-in with this line:</p>
+<div class="code" data-code="addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);"><button class="copy" type="button">Copy</button>addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');</div>
+<p>The three values are:</p>
+<pre class="tbl">1  add-in type     CLA, for a Clarion add-in.
+2  add-in name     the name of the add-in without the leading "dacs" and without ".dll".
+3  add-in folder   the folder that holds the add-in. In a script string every backslash is
+                   written twice.</pre>
+<p>Once this line has run, the name nztaxledger is ready to use in the script.</p>
+<h3>Things to know</h3>
+<ul><li>The add-in stays loaded once it is loaded; there is no command to unload it. DACS closes its services for you when DACS itself closes.</li><li>Scripts must not contain comment lines.</li></ul></div>
+<div class="card" id="s2"><h2>Creating the TAX services</h2>
+<p>nztaxledger has four commands. Each one creates one tax service and gives it a name you then use in the rest of the script. Create only the services your script needs.</p>
+<h3>createincomestatement()</h3>
+<div class="sub"><p>Creates the tax statements service, named nztaxstatements. Use it when your script reads or prints the lines of the tax statement of a return.</p></div>
+<h3>createtaxschedule()</h3>
+<div class="sub"><p>Creates the tax payment schedule service, named nztaxpaymentschedule. Use it when your script works with the Payment Schedule table of a return.</p></div>
+<h3>createimputation()</h3>
+<div class="sub"><p>Creates the imputation credit account service, named nzimputation. Use it when your script works with a company's imputation credit account.</p></div>
+<h3>creategroupledger()</h3>
+<div class="sub"><p>Creates the tax group ledger service, named nzgrouptaxledger, together with its lists. Use it when your script works with the tax movements of a group. The lists are described in <a href="nzgrouptaxledger.html">nzgrouptaxledger</a>, section 12.</p></div>
+<h3>Values</h3>
+<div class="sub"><p>None of the commands take any values. Each returns 1 when the service is ready to use.</p></div>
+<div class="code" data-code="nztaxledger.createimputation();"><button class="copy" type="button">Copy</button>nztaxledger.createimputation();</div>
+<div class="sub"><p>After this line the script can use nzimputation.</p></div></div>
+<div class="card" id="s3"><h2>How the services behave</h2>
+<h3>Each service is created only once</h3>
+<div class="sub"><p>If you run the same command a second time, you do not get a second copy. The command simply returns the service that already exists.</p></div>
+<h3>The same service is shared everywhere</h3>
+<div class="sub"><p>A service is available to every script instance the add-in was loaded for. So the event scripts of a report see the same data as the run script that started it.</p></div>
+<h3>nztaxledger has no fields</h3>
+<div class="sub"><p>nztaxledger only creates services. It has no fields of its own to read or set.</p></div></div>
+<div class="card" id="s4"><h2>Worked example</h2>
+<p>This script loads the tax add-in and creates all four tax services:</p>
+<div class="code" data-code="addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
+nztaxledger.createincomestatement();
+nztaxledger.createtaxschedule();
+nztaxledger.createimputation();
+nztaxledger.creategroupledger();"><button class="copy" type="button">Copy</button>addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');
+nztaxledger.createincomestatement();
+nztaxledger.createtaxschedule();
+nztaxledger.createimputation();
+nztaxledger.creategroupledger();</div>
+<p>After it has run, the script can use nztaxstatements, nztaxpaymentschedule, nzimputation and nzgrouptaxledger.</p></div>
+<div class="nav"><a href="tax-addin.html"><small>&larr; Previous</small><b>The tax add-in</b></a><a class="nx" href="nztaxstatements.html"><small>Next &rarr;</small><b>nztaxstatements</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

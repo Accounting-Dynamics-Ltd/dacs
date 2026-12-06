@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nztaxfiled - The Tax Filing Table - DACS services guide</title>
+<meta name="description" content="The tax return as filed, one line for each account, printed as a table.">
+<link rel="stylesheet" href="../css/site.css?v=1">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>nztaxfiled - The Tax Filing Table</h1><p>The tax return as filed, one line for each account, printed as a table.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <b>New Zealand tax add-in</b></p><h3>On this page</h3><ul class="toc"><li><a href="#s0">About this guide</a></li><li><a href="#s1">Creating the service</a></li><li><a href="#s2">Where the lines come from</a></li><li><a href="#s3">Other commands</a></li><li><a href="#s4">Printing</a></li></ul></div>
+<div class="card" id="s0"><h2>About this guide</h2>
+<p>nztaxfiled holds, for each entity and year, the lines of the tax return as filed: the account, the return line description, the amount filed and the tax note. It prints one table for each entity year, one row for each account, across the page.</p></div>
+<div class="card" id="s1"><h2>Creating the service</h2>
+<div class="code" data-code="addinresult = DACS.ADDIN(&#x27;CLA&#x27;,&#x27;nzincometaxledger&#x27;,&#x27;C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER&#x27;);
+nztaxledger.createtaxfiled();"><button class="copy" type="button">Copy</button>addinresult = DACS.ADDIN('CLA','nzincometaxledger','C:\\DACS\\CLAADDINS\\TAXADDINS\\NZTAXRETURNLEDGER');
+nztaxledger.createtaxfiled();</div>
+<p>createtaxfiled returns 1 when the service exists.</p></div>
+<div class="card" id="s2"><h2>Where the lines come from</h2>
+<h3>loadentity(entityid, entityname, taxyear, path)</h3>
+<div class="sub"><p>Reads two files of the entity year from path (a folder ending in a backslash):</p>
+<pre class="tbl">&lt;entityname&gt; &lt;taxyear&gt; TAXFILED TRIALBALANCE.XML   one line for each account row
+&lt;entityname&gt; &lt;taxyear&gt; SMARTCHART.XML              the description: DescriptionTaxAlias of the account,
+                                                   else the account description of the TAXFILED row</pre>
+<p>The amount filed is OB plus YtdCRDR and the tax note is TaxNotes of the TAXFILED row. Returns the lines made, 0 when the TAXFILED file is not in path. The lines of the entity year are replaced each time.</p></div>
+<h3>add(entityid, taxyear, accountcode, description, filed, note)</h3>
+<div class="sub"><p>Adds a line, or replaces the line of the account. Returns the row.</p></div></div>
+<div class="card" id="s3"><h2>Other commands</h2>
+<pre class="tbl">  entity(entityid, taxyear, headingname)   adds the entity year and puts its lines in focus
+  entities()                               entity years held
+  get(entityid, taxyear, accountcode)      the amount filed of the line
+  count()                                  lines in focus
+  row(rowno)                               puts row rowno in focus
+  free()                                   removes the lines in focus
+  save(path, filename)                     saves the lines in focus; filename empty: &lt;entity name&gt; &lt;year&gt; TaxFiledReport
+  load(path, filename)                     loads the lines in focus
+Fields of the line in focus: entityid, taxyear, accountcode, taxdescription, filedamount, taxnotes.</pre></div>
+<div class="card" id="s4"><h2>Printing</h2>
+<h3>printparagraph(paragraphname, taxyear, startrow, entityid)</h3>
+<div class="sub"><p>Prints the heading New Zealand Tax Filing and, for each entity year of taxyear that holds lines (or entityid only when it is passed), a table: Account (column 2), Return line (3), Filed (4), Tax note (5, wrapped). An entity year with no lines prints nothing. Returns the next free row, startrow when nothing is printed.</p></div>
+<div class="code" data-code="wgui(guievents(&#x27;MULTIENTITYREPORTS&#x27;,&#x27;EVENTS&#x27;,&#x27;PRINTREPORTEND&#x27;,&#x27;&#x27;,&#x27;2020&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;,&#x27;ONCE&#x27;)) {
+   paragraphs.excel.addparagraph(&#x27;TAXSCHEDULE&#x27;, 1, 1);
+   printrow = 1;
+   printrow = nztaxfiled.printparagraph(&#x27;TAXSCHEDULE&#x27;, 2020, printrow);
+   report.command(&#x27;GENERATEPARAGRAPHS&#x27;);
+};"><button class="copy" type="button">Copy</button>wgui(guievents('MULTIENTITYREPORTS','EVENTS','PRINTREPORTEND','','2020','','','','ONCE')) {
+   paragraphs.excel.addparagraph('TAXSCHEDULE', 1, 1);
+   printrow = 1;
+   printrow = nztaxfiled.printparagraph('TAXSCHEDULE', 2020, printrow);
+   report.command('GENERATEPARAGRAPHS');
+};</div></div>
+<div class="nav"><a href="nzgrouptaxledger.html"><small>&larr; Previous</small><b>nzgrouptaxledger</b></a><span></span></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>

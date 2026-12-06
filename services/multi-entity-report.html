@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi Entity Report - Cell Map and Excel Input - DACS services guide</title>
+<meta name="description" content="Column widths, wrapped cells, the printable page and Excel input while the report prints.">
+<link rel="stylesheet" href="../css/site.css?v=1">
+<link rel="icon" type="image/svg+xml" href="../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Multi Entity Report - Cell Map and Excel Input</h1><p>Column widths, wrapped cells, the printable page and Excel input while the report prints.</p></section>
+<main>
+<div class="card"><p style="margin:0;color:#64748b">Part of: <b>Trial balances and reports</b></p><h3>On this page</h3><ul class="toc"><li><a href="#s0">Column widths and wrapped cells</a></li><li><a href="#s1">Printable page</a></li><li><a href="#s2">Excel input while the report prints</a></li></ul></div>
+<div class="card" id="s0"><h2>Column widths and wrapped cells</h2>
+<p>The report records every cell it writes (row, column, characters) and the account code of each detail row. When the report has finished, each column is set to its greatest counted cell plus 2, at most 40, and only the cells the rules name are wrapped.</p>
+<p>Account class of a row: TITLE when the row has no account code (the banner, entity and column heading rows) or its code ends in TITLE; ACCOUNT for every other row. Column keys: a column number, CODE, DESCRIPTION, AMOUNT or *.</p>
+<pre class="tbl">Properties:
+  WIDTH      COUNT or EXCLUDE    whether the cell counts toward its column width
+  WRAP       AUTO, ON or OFF     AUTO wraps a cell whose characters plus 2 exceed the width limit
+  MAXWIDTH   a number            width limit of a column (account key *)</pre>
+<pre class="tbl">Default rules:
+  TITLE  *            WIDTH  EXCLUDE
+  TITLE  *            WRAP   OFF
+  *      DESCRIPTION  WRAP   AUTO</pre>
+<p>A rule is found for a cell in this order: the account code, the account class, then *; each with the column number, the column kind, then *.</p>
+<p>From the main script, before PRINT:</p>
+<div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;CELL&#x27;, account, column, property, value);
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;CELL&#x27;,&#x27;TITLE&#x27;,&#x27;*&#x27;,&#x27;WIDTH&#x27;,&#x27;EXCLUDE&#x27;);"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('CELL', account, column, property, value);
+TRIALBALANCE.CONSOLIDATED.REPORT('CELL','TITLE','*','WIDTH','EXCLUDE');</div>
+<p>From a script on the report's own instance (REPORT('SCRIPT',...) and report events), bound as cellmap:</p>
+<div class="code" data-code="cellmap.rule(account, column, property, value);   add or replace a rule; the rule row
+x = cellmap.get(account, column, property);       the value, &#x27;&#x27; when none
+cellmap.defaults();                                the default rules again
+cellmap.free();                                    remove every rule
+n = cellmap.count();                               rules held
+n = cellmap.cells();                               cells recorded by the report printed last"><button class="copy" type="button">Copy</button>cellmap.rule(account, column, property, value);   add or replace a rule; the rule row
+x = cellmap.get(account, column, property);       the value, '' when none
+cellmap.defaults();                                the default rules again
+cellmap.free();                                    remove every rule
+n = cellmap.count();                               rules held
+n = cellmap.cells();                               cells recorded by the report printed last</div></div>
+<div class="card" id="s1"><h2>Printable page</h2>
+<div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;PAGE&#x27;,&#x27;A4L&#x27;);   A4 landscape, before PRINT; &#x27;A4P&#x27; portrait, &#x27;OFF&#x27; none
+cellmap.page(&#x27;A4L&#x27;);  x = cellmap.page();         the same from a script on the report&#x27;s own instance"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('PAGE','A4L');   A4 landscape, before PRINT; 'A4P' portrait, 'OFF' none
+cellmap.page('A4L');  x = cellmap.page();         the same from a script on the report's own instance</div>
+<p>With a page set:</p>
+<ul><li>the cells of every report paragraph (GENERATEPARAGRAPHS) are recorded with their font size and bold; paragraph rows are of account class PARAGRAPH, account key the paragraph name; default rule PARAGRAPH * WRAP OFF;</li><li>a spill cell is a paragraph cell that is the last cell of its row, not a number and not wrapped by its fragment; it does not count toward its column width;</li><li>a spill cell whose text runs past the printable width (page less 0.7 inch margins: 494 points portrait, 741 landscape) is merged from its column to the last column inside the page, wrapped to that width, and its row set to the measured height x 1.12, at least 15 points;</li><li>the sheet is set to A4 and the orientation of the page.</li></ul>
+<p>Without a page nothing changes: paragraph cells are not recorded.</p></div>
+<div class="card" id="s2"><h2>Excel input while the report prints</h2>
+<div class="code" data-code="TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;EXCEL&#x27;,&#x27;INTERACTIVE&#x27;,&#x27;OFF&#x27;);  the default: Excel ignores mouse and
+                                                                keyboard input; automation calls go on
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;EXCEL&#x27;,&#x27;INTERACTIVE&#x27;,&#x27;ON&#x27;);   Excel takes input while printing
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;EXCEL&#x27;,&#x27;VISIBLE&#x27;,&#x27;OFF&#x27;);      Excel hidden while printing, shown at the end
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;EXCEL&#x27;,&#x27;VISIBLE&#x27;,&#x27;ON&#x27;);       the default
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;EXCEL&#x27;,&#x27;VISIBLE&#x27;,&#x27;HIDDEN&#x27;);   Excel hidden while printing and kept hidden at the end
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;VIEW&#x27;);            after CLOSE: the workbook SAVE wrote last opened in its own
+                                                                visible Excel through the Windows shell
+TRIALBALANCE.CONSOLIDATED.REPORT(&#x27;MSOFFICE&#x27;,&#x27;VIEW&#x27;,&#x27;&lt;file&gt;&#x27;);   that workbook"><button class="copy" type="button">Copy</button>TRIALBALANCE.CONSOLIDATED.REPORT('EXCEL','INTERACTIVE','OFF');  the default: Excel ignores mouse and
+                                                                keyboard input; automation calls go on
+TRIALBALANCE.CONSOLIDATED.REPORT('EXCEL','INTERACTIVE','ON');   Excel takes input while printing
+TRIALBALANCE.CONSOLIDATED.REPORT('EXCEL','VISIBLE','OFF');      Excel hidden while printing, shown at the end
+TRIALBALANCE.CONSOLIDATED.REPORT('EXCEL','VISIBLE','ON');       the default
+TRIALBALANCE.CONSOLIDATED.REPORT('EXCEL','VISIBLE','HIDDEN');   Excel hidden while printing and kept hidden at the end
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','VIEW');            after CLOSE: the workbook SAVE wrote last opened in its own
+                                                                visible Excel through the Windows shell
+TRIALBALANCE.CONSOLIDATED.REPORT('MSOFFICE','VIEW','&lt;file&gt;');   that workbook</div>
+<h3>Running the report unseen</h3>
+<div class="sub"><div class="code" data-code="DACS.OFFICEWALLPAPER(&#x27;HIDE&#x27;);       the MS Office window holding the OLE controls hidden; &#x27;SHOW&#x27; shows it
+DACS.MSOFFICESERVICEBOUND();        the APP module creates its MS Office service and registers it in the"><button class="copy" type="button">Copy</button>DACS.OFFICEWALLPAPER('HIDE');       the MS Office window holding the OLE controls hidden; 'SHOW' shows it
+DACS.MSOFFICESERVICEBOUND();        the APP module creates its MS Office service and registers it in the</div>
+<div class="sub"><p>application service centre (GUICLA, MSOFFICE, CLAMSOFFICESERVICE)</p></div>
+<p>Run order: FINANCIALFOLDER.OPEN; DACS.OFFICEWALLPAPER('HIDE'); DACS.MSOFFICESERVICEBOUND(); ... REPORT('EXCEL','VISIBLE','HIDDEN'); PRINT; SAVE; CLOSE; REPORT('MSOFFICE','VIEW').</p></div>
+<p>Input is given back when the column widths are set and at REPORT('MSOFFICE','CLOSE').</p></div>
+<div class="nav"><a href="correcting-journals.html"><small>&larr; Previous</small><b>Correct and repost journals</b></a><a class="nx" href="tax-addin.html"><small>Next &rarr;</small><b>The tax add-in</b></a></div>
+</main>
+<footer>&copy; Quantum Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>
