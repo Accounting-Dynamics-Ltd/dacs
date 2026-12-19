@@ -13,7 +13,7 @@
 <main>
 <div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Dyna Data Group</b></a></p><p class="intro">An SQL connection is named and opened with its database kind and source. Questions load their answers; commands insert, update or delete. In a script string a backtick stands for a single quote in SQL.</p></div>
 <div class="card"><h2>What you can do</h2><div class="feat-grid"><a class="feat-tile link" href="dd-sql/connect.html"><b>&#128268; Connect</b><span>Name a connection, its kind and its source.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="dd-sql/ask.html"><b>&#10067; Ask</b><span>Run a SELECT and load its rows.</span><i class="more">Read more &rarr;</i></a><a class="feat-tile link" href="dd-sql/change.html"><b>&#9997; Change</b><span>INSERT, UPDATE and DELETE.</span><i class="more">Read more &rarr;</i></a></div></div>
-<div class="card note"><h2>Good to know</h2><ul><li>Tested over an Access database through ODBC.</li></ul></div>
+<div class="card note"><h2>Good to know</h2><ul><li>Works with an Access database through ODBC.</li></ul></div>
 <div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="dynadict.sqlconnect(&#x27;TESTDB&#x27;,&#x27;ACCESS&#x27;,&#x27;SqlData/dlibsqltest.mdb&#x27;);
 dynadict.sqlquery(&#x27;TESTDB&#x27;,&#x27;SELECT ID,NAME,BALANCE FROM CUSTOMER ORDER BY ID&#x27;);
 dynadict.sqlexec(&#x27;TESTDB&#x27;,&#x27;INSERT INTO CUSTOMER (ID,NAME,BALANCE) VALUES (9,`Temp`,1)&#x27;);
