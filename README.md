@@ -11,7 +11,7 @@ DACS, the **Document Automation Accounting Service**, is a general purpose finan
 - **Trial balances**: default, CASH, TAX and TAXFILED trial balances and worksheets
 - **The entity report**: executive summary, statement model, cash and tax, layouts, events, paragraphs, Excel output and report formatting
 - **Dyna Data Group**: enterprise databases from MS SQL Server to Oracle, reached at run time
-- **Country modules - New Zealand**: IR10, PIE and dividends, tax statements, payment schedules, imputation and group tax
+- **Tax Forms - Multi Country**: the countries supported for tax processing in UTCP (New Zealand, Australia, United Kingdom, Sweden, France), each with its own page; New Zealand adds IR10, PIE and dividends, tax statements, payment schedules, imputation and group tax
 - **Tax applications**: UTCP, the Universal Tax Calculator Processor, and the Tax AI Co Pilot
 
 Every page ends with an "Automate it" script example.

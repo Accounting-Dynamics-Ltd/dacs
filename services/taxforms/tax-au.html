@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Australia - DACS services guide</title>
+<meta name="description" content="The Australian individual tax return, built as a UTCP template.">
+<link rel="stylesheet" href="../../css/site.css?v=16">
+<link rel="icon" type="image/svg+xml" href="../../images/brand/ad-icon.svg">
+</head>
+<body>
+<section class="hero"><a class="back" href="../../index.html">&larr; All services</a><span class="brand">Accounting Dynamics</span><h1>Australia</h1><p>The Australian individual tax return, built as a UTCP template.</p></section>
+<main>
+<div class="card"><p style="margin:0 0 10px;color:#64748b">Part of: <a href="index.html"><b>Tax Forms - Multi Country</b></a></p><p class="intro">UTCP holds the tax forms of Australia as templates for the income year, built from the tax authority's own forms, guides and electronic filing specifications. Each template has returns for Example Entities, calculated and prepared for submission. Filing IDs come from the ATO SBR elements.</p><p>The entity's figures reach the return through the smart chart's tax form map and the <a href="../utcp/tax-ai-copilot.html">Tax AI Co Pilot</a>; UTCP then calculates it. See <a href="index.html">Tax Forms - Multi Country</a> for the other countries.</p></div>
+<div class="card"><h2>Tax forms</h2><table class="cmds"><tr><th>Form</th><th>Year</th><th>What it is</th></tr><tr><td><b>ITR</b></td><td>2025</td><td>The individual tax return.</td></tr></table></div>
+<div class="card note"><h2>Good to know</h2><ul><li>A new form or year is added as template data built by script; the program does not change.</li></ul></div>
+<div class="card auto"><h2>&#129302; Automate it</h2><p>This script does the same with no one at the mouse. AI or a scheduled run sends it to DACS, which runs it and closes when the work is done.</p><div class="code" data-code="taxformmanager(&#x27;FORM&#x27;,&#x27;ASSIGN&#x27;,&#x27;AU&#x27;,&#x27;ITR&#x27;,&#x27;&lt;entity&gt;&#x27;,&#x27;2025&#x27;,&#x27;TAXFORM&#x27;);
+taxform.calculate();
+taxformmanager(&#x27;FORM&#x27;,&#x27;SAVE&#x27;,&#x27;AU&#x27;,&#x27;ITR&#x27;,&#x27;&lt;entity&gt;&#x27;,&#x27;2025&#x27;,&#x27;TAXFORM&#x27;);"><button class="copy" type="button">Copy</button>taxformmanager('FORM','ASSIGN','AU','ITR','&lt;entity&gt;','2025','TAXFORM');
+taxform.calculate();
+taxformmanager('FORM','SAVE','AU','ITR','&lt;entity&gt;','2025','TAXFORM');</div></div>
+<details class="card dev"><summary><h2>For script writers</h2><span>Every step on this page can be driven from outside - by AI or a script running commands, with no one at the mouse. The commands are below.</span></summary><table class="cmds"><tr><th>Command</th><th>What it does</th></tr><tr><td><code>taxformmanager(&#x27;FORM&#x27;,&#x27;ASSIGN&#x27;,&#x27;AU&#x27;,&#x27;ITR&#x27;, entity, year, &#x27;TAXFORM&#x27;)</code></td><td>Gives an entity the form.</td></tr><tr><td><code>taxform.calculate()</code></td><td>Calculates the return.</td></tr><tr><td><code>taxformmanager(&#x27;FORM&#x27;,&#x27;SAVE&#x27; / &#x27;SUBMIT&#x27;, ...)</code></td><td>Saves the return or prepares the submission.</td></tr></table></details>
+<div class="nav"><a href="../nz/index.html"><small>&larr; Previous</small><b>New Zealand</b></a><a class="nx" href="tax-uk.html"><small>Next &rarr;</small><b>United Kingdom</b></a></div>
+</main>
+<footer>&copy; Accounting Dynamics Ltd 2026 &middot; DACS, Document Automation Accounting Service &middot; <a href="https://github.com/Accounting-Dynamics-Ltd">Accounting Dynamics Ltd</a></footer>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=b.parentNode.getAttribute('data-code');if(navigator.clipboard){navigator.clipboard.writeText(t);}b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1400);});});
+</script>
+</body>
+</html>
